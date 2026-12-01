@@ -80,6 +80,65 @@ button:disabled{
     font-size:clamp(27px,5vw,52px);
 }
 
+/* NÚT BẮT ĐẦU HÀNH TRÌNH */
+
+.first-screen{
+    top:50%;
+    z-index:50;
+}
+
+.first-screen h1{
+    margin-bottom:18px;
+}
+
+.first-screen p{
+    font-size:clamp(14px,2.5vw,19px);
+    color:#fff7e5;
+    text-shadow:0 0 10px #b8e8ff;
+    margin-bottom:25px;
+}
+
+.start-button{
+    position:relative;
+    padding:17px 35px;
+    margin-top:8px;
+    border:2px solid #ffe5a3;
+    border-radius:40px;
+    background:linear-gradient(135deg,#ffdf9b,#e89b48,#b94b46);
+    color:#351d28;
+    font-size:clamp(16px,2.5vw,21px);
+    font-weight:bold;
+    letter-spacing:1px;
+    box-shadow:
+        0 0 12px #ffe9ad,
+        0 0 28px #ffbd69,
+        0 0 55px #ff8b58;
+    animation:startGlow 1.8s infinite alternate;
+}
+
+.start-button:hover{
+    background:linear-gradient(135deg,#fff1bd,#ffd078,#ed8c72);
+    color:#542638;
+    transform:scale(1.1);
+}
+
+@keyframes startGlow{
+    from{
+        box-shadow:
+            0 0 10px #ffe9ad,
+            0 0 25px #ffbd69,
+            0 0 40px #ff8b58;
+        filter:brightness(1);
+    }
+    to{
+        box-shadow:
+            0 0 20px #fff4ca,
+            0 0 40px #ffc46c,
+            0 0 70px #ff8b58;
+        filter:brightness(1.2);
+    }
+}
+
 /* MOON */
 
 .moon{
@@ -339,8 +398,8 @@ button:disabled{
     z-index:2;
     box-shadow:0 0 25px #fff9;
     color:#633d35;
-    text-align:left;
-    font-family:"Brush Script MT",cursive;
+    text-align:center;
+    font-family:Georgia,serif;
     cursor:pointer;
 }
 
@@ -352,25 +411,56 @@ button:disabled{
     pointer-events:none;
 }
 
-.letter-paper h2{
-    font-size:26px;
+/* NỘI DUNG THƯ ĐƯỢC GIẤU TRÊN TẤM THIỆP */
+
+.letter-content{
+    display:none;
+}
+
+/* DÒNG CHỮ HIỆN TRÊN TẤM THIỆP */
+
+.letter-cover-hint{
+    position:absolute;
+    inset:0;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    gap:14px;
+    padding:25px;
+    color:#963449;
+    font-family:Georgia,serif;
+    font-size:clamp(17px,4vw,22px);
+    font-weight:bold;
+    line-height:1.5;
+    letter-spacing:.5px;
     text-align:center;
-    color:#a52e40;
-    margin:0 0 15px;
-    text-shadow:0 0 8px #ffb3bd;
+    text-shadow:0 1px 1px #fff;
+    z-index:2;
+    animation:coverHintGlow 1.8s infinite alternate;
 }
 
-.letter-paper p{
-    font-size:clamp(16px,3.8vw,20px);
-    line-height:1.6;
-    margin:8px 0;
+.letter-cover-hint span:first-child{
+    font-size:38px;
 }
 
-.letter-paper .signature{
-    text-align:right;
-    color:#a52e40;
-    font-size:23px;
-    margin-top:15px;
+.letter-cover-hint span:last-child{
+    padding:10px 15px;
+    border:1px solid #c9858e;
+    border-radius:25px;
+    background:#fff8;
+    box-shadow:0 0 12px #e7a5ae;
+}
+
+@keyframes coverHintGlow{
+    from{
+        filter:brightness(.95);
+        transform:scale(1);
+    }
+    to{
+        filter:brightness(1.2);
+        transform:scale(1.035);
+    }
 }
 
 /* OPEN ENVELOPE */
@@ -394,18 +484,12 @@ button:disabled{
     transform-origin:center center;
 }
 
-/* QUAN TRỌNG:
-   Đưa tấm thư lên trên mặt trước phong bì
-   để có thể nhìn thấy và bấm vào */
-
 .mailbox.open .letter-paper{
     opacity:1;
     transform:translateY(-145px) scale(1.05);
     z-index:9;
     pointer-events:auto;
 }
-
-/* Mặt trước phong bì không được che tấm thư */
 
 .mailbox.open .env-front{
     z-index:4;
@@ -478,7 +562,7 @@ button:disabled{
     width:min(650px,94vw);
     max-height:88vh;
     overflow-y:auto;
-    padding:clamp(25px,5vw,55px);
+    padding:clamp(35px,5vw,55px);
     background:linear-gradient(135deg,#fffaf0,#f3dfbd);
     border:3px solid #dfbd8d;
     border-radius:9px;
@@ -487,7 +571,7 @@ button:disabled{
         0 0 55px #ffb8c8,
         0 0 100px #ff719b;
     color:#633d35;
-    font-family:"Brush Script MT",cursive;
+    font-family:Georgia,serif;
     animation:letterZoom .5s cubic-bezier(.2,.8,.2,1);
 }
 
@@ -503,22 +587,27 @@ button:disabled{
     position:relative;
     text-align:center;
     color:#a52e40;
-    font-size:clamp(27px,5vw,38px);
+    font-family:Georgia,serif;
+    font-size:clamp(24px,5vw,34px);
+    line-height:1.4;
     margin:5px 0 25px;
     text-shadow:0 0 10px #ffb3bd;
 }
 
 .letter-viewer-paper p{
     position:relative;
-    font-size:clamp(19px,3.2vw,25px);
-    line-height:1.8;
+    font-family:Georgia,serif;
+    font-size:clamp(17px,3.2vw,21px);
+    line-height:1.9;
     margin:15px 0;
+    text-align:left;
 }
 
 .letter-viewer-paper .signature{
     text-align:right;
     color:#a52e40;
-    font-size:clamp(23px,4vw,30px);
+    font-size:clamp(19px,4vw,24px);
+    font-weight:bold;
     margin-top:25px;
 }
 
@@ -541,15 +630,6 @@ button:disabled{
 .letter-close:hover{
     background:#d33e60;
     color:white;
-}
-
-.letter-open-note{
-    position:relative;
-    margin-top:20px;
-    text-align:center;
-    color:#a52e40;
-    font-family:Georgia,serif;
-    font-size:13px;
 }
 
 @keyframes letterZoom{
@@ -795,7 +875,12 @@ button:disabled{
     }
 
     .first-screen{
-        top:61%
+        top:50%;
+    }
+
+    .start-button{
+        padding:15px 25px;
+        font-size:16px;
     }
 
     .mailbox{
@@ -815,13 +900,8 @@ button:disabled{
         padding:20px 16px;
     }
 
-    .letter-paper h2{
-        font-size:23px;
-    }
-
-    .letter-paper p{
-        font-size:16px;
-        line-height:1.5;
+    .letter-cover-hint{
+        font-size:17px;
     }
 
     .letter-hint.highlight{
@@ -839,16 +919,20 @@ button:disabled{
     .letter-viewer-paper{
         width:96vw;
         max-height:90vh;
-        padding:35px 23px;
+        padding:40px 23px 30px;
     }
 
     .letter-viewer-paper p{
-        font-size:19px;
-        line-height:1.7;
+        font-size:17px;
+        line-height:1.8;
     }
 }
 
 @media(max-height:650px){
+
+    .first-screen{
+        top:48%;
+    }
 
     .mailbox{
         top:45%;
@@ -902,7 +986,9 @@ button:disabled{
     <div class="center first-screen">
         <h1 class="red-title">🎄 Merry Christmas 🎄</h1>
         <p>Một món quà nhỏ dành riêng cho Yến Nhi...</p>
-        <button onclick="go(2)">Bắt đầu hành trình ✨</button>
+        <button class="start-button" onclick="go(2)">
+            Bắt đầu hành trình ✨
+        </button>
     </div>
 
     <div class="snow-layer" id="snow1"></div>
@@ -939,35 +1025,46 @@ button:disabled{
 
             <div class="env-back"></div>
 
-            <!-- LÁ THƯ -->
+            <!-- LÁ THƯ: CHỈ HIỆN LỜI MỜI BẤM -->
 
             <div
                 class="letter-paper"
                 id="originalLetter"
                 onclick="openLetterViewer(event)"
-                title="Bấm để xem toàn bộ bức thư"
+                title="Bấm để xem nội dung"
             >
 
-                <h2>Gửi Yến Nhi, ❤️</h2>
+                <div class="letter-cover-hint">
+                    <span>💌</span>
+                    <span>BẤM VÀO ĐỂ XEM NỘI DUNG</span>
+                </div>
 
-                <p>
-                    Chúc Yến Nhi sẽ có một mùa Giáng Sinh
-                    an lành, hạnh phúc và tràn ngập tiếng cười.
-                </p>
+                <!-- Nội dung thật được ẩn trên mặt thiệp -->
 
-                <p>
-                    Chúc Yến Nhi luôn xinh đẹp, gặp thật nhiều
-                    may mắn và có một năm tiếp theo thật tuyệt vời.
-                </p>
+                <div class="letter-content">
 
-                <p>
-                    Mong rằng những điều tốt đẹp nhất sẽ luôn
-                    đến với Yến Nhi.
-                </p>
+                    <h2>Gửi Yến Nhi, ❤️</h2>
 
-                <p class="signature">
-                    Merry Christmas, ❤️
-                </p>
+                    <p>
+                        Chúc Yến Nhi sẽ có một mùa Giáng Sinh
+                        an lành, hạnh phúc và tràn ngập tiếng cười.
+                    </p>
+
+                    <p>
+                        Chúc Yến Nhi luôn xinh đẹp, gặp thật nhiều
+                        may mắn và có một năm tiếp theo thật tuyệt vời.
+                    </p>
+
+                    <p>
+                        Mong rằng những điều tốt đẹp nhất sẽ luôn
+                        đến với Yến Nhi.
+                    </p>
+
+                    <p class="signature">
+                        Merry Christmas, ❤️
+                    </p>
+
+                </div>
 
             </div>
 
@@ -1012,9 +1109,7 @@ button:disabled{
             id="letterViewerPaper"
             onclick="event.stopPropagation()"
         >
-
-            <!-- Nội dung thư được sao chép vào đây bằng JavaScript -->
-
+            <!-- Nội dung thư được đưa vào đây bằng JavaScript -->
         </div>
 
     </div>
@@ -1194,8 +1289,6 @@ async function checkAllImages(){
 
 function go(n){
 
-    // Đóng cửa sổ xem thư nếu đang mở
-
     closeLetterViewer();
 
     document.querySelectorAll(".scene").forEach(scene=>{
@@ -1241,8 +1334,6 @@ function openLetter(){
 
 function openLetterViewer(event){
 
-    // Không để thao tác bấm lan lên phong bì
-
     if(event){
         event.stopPropagation();
     }
@@ -1258,9 +1349,11 @@ function openLetterViewer(event){
         openLetter();
     }
 
-    // Sao chép nguyên nội dung thư vào cửa sổ lớn
+    // Chỉ sao chép phần nội dung thật, không sao chép dòng nhắc bấm
 
-    viewerPaper.innerHTML=original.innerHTML;
+    const content=original.querySelector(".letter-content");
+
+    viewerPaper.innerHTML=content.innerHTML;
 
     // Hiện cửa sổ xem toàn màn hình
 
@@ -1367,8 +1460,6 @@ function showFallingPhotos(){
 
     const area=document.getElementById("fallingPhotos");
 
-    // Xóa ảnh cũ để tránh bị nhân đôi
-
     area.innerHTML="";
 
     photoList=shuffleImages(imagePaths);
@@ -1400,8 +1491,6 @@ async function buildTree(){
     const button=document.getElementById("treeButton");
     const error=document.getElementById("error3");
 
-    // Chống click nhiều lần khi đang tạo
-
     if(building) return;
 
     building=true;
@@ -1429,15 +1518,9 @@ async function buildTree(){
 
         }
 
-        // Mỗi lần tạo lại đều xáo trộn lại ảnh
-
         photoList=shuffleImages(imagePaths);
 
-        // Chuyển đến cảnh cây thông
-
         go(4);
-
-        // Dựng lại từ đầu
 
         renderTree(photoList);
 
@@ -1470,11 +1553,7 @@ function renderTree(photos){
 
     const area=document.getElementById("photoTree");
 
-    // XÓA CÂY CŨ TRƯỚC KHI TẠO CÂY MỚI
-
     area.innerHTML="";
-
-    // Tổng số ảnh = 44
 
     const rows=[1,3,5,7,8,9,11];
 
@@ -1531,8 +1610,6 @@ function renderTree(photos){
             img.style.top=y+"px";
 
             area.appendChild(img);
-
-            // Ảnh lần lượt bay về vị trí
 
             const currentIndex=index;
 
