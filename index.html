@@ -341,6 +341,7 @@ button:disabled{
     color:#633d35;
     text-align:left;
     font-family:"Brush Script MT",cursive;
+    cursor:pointer;
 }
 
 .letter-paper:before{
@@ -378,8 +379,6 @@ button:disabled{
     z-index:90;
 }
 
-/* MỞ NẮP PHONG BÌ */
-
 .mailbox.open .env-flap{
     transform:rotateX(180deg);
     z-index:1;
@@ -390,25 +389,27 @@ button:disabled{
     transform:translate(-50%,-50%) scale(0);
 }
 
-/* PHÓNG TO TOÀN BỘ PHONG BÌ VÀ THIỆP */
-
 .mailbox.open .envelope{
     transform:scale(1.35);
     transform-origin:center center;
 }
 
-/* PHÓNG TO TỜ THƯ BÊN TRONG */
+/* QUAN TRỌNG:
+   Đưa tấm thư lên trên mặt trước phong bì
+   để có thể nhìn thấy và bấm vào */
 
 .mailbox.open .letter-paper{
     opacity:1;
     transform:translateY(-145px) scale(1.05);
-    z-index:7;
+    z-index:9;
+    pointer-events:auto;
 }
 
-/* MẶT TRƯỚC PHONG BÌ */
+/* Mặt trước phong bì không được che tấm thư */
 
 .mailbox.open .env-front{
-    z-index:8;
+    z-index:4;
+    pointer-events:none;
 }
 
 /* DÒNG CHỮ DÀNH TẶNG */
@@ -422,8 +423,6 @@ button:disabled{
     text-shadow:0 0 10px white;
     transition:.5s;
 }
-
-/* CHỮ HỒNG ĐỎ PHÁT SÁNG */
 
 .letter-hint.highlight{
     color:#ffb4d0;
@@ -454,6 +453,114 @@ button:disabled{
     position:absolute;
     bottom:-60px;
     width:100%;
+}
+
+/* CHẾ ĐỘ XEM THIỆP TOÀN MÀN HÌNH */
+
+.letter-viewer{
+    position:absolute;
+    inset:0;
+    z-index:200;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    background:rgba(1,8,23,.88);
+    backdrop-filter:blur(9px);
+}
+
+.letter-viewer.active{
+    display:flex;
+}
+
+.letter-viewer-paper{
+    position:relative;
+    width:min(650px,94vw);
+    max-height:88vh;
+    overflow-y:auto;
+    padding:clamp(25px,5vw,55px);
+    background:linear-gradient(135deg,#fffaf0,#f3dfbd);
+    border:3px solid #dfbd8d;
+    border-radius:9px;
+    box-shadow:
+        0 0 20px #fff8,
+        0 0 55px #ffb8c8,
+        0 0 100px #ff719b;
+    color:#633d35;
+    font-family:"Brush Script MT",cursive;
+    animation:letterZoom .5s cubic-bezier(.2,.8,.2,1);
+}
+
+.letter-viewer-paper:before{
+    content:"";
+    position:absolute;
+    inset:12px;
+    border:1px solid #d9b98b;
+    pointer-events:none;
+}
+
+.letter-viewer-paper h2{
+    position:relative;
+    text-align:center;
+    color:#a52e40;
+    font-size:clamp(27px,5vw,38px);
+    margin:5px 0 25px;
+    text-shadow:0 0 10px #ffb3bd;
+}
+
+.letter-viewer-paper p{
+    position:relative;
+    font-size:clamp(19px,3.2vw,25px);
+    line-height:1.8;
+    margin:15px 0;
+}
+
+.letter-viewer-paper .signature{
+    text-align:right;
+    color:#a52e40;
+    font-size:clamp(23px,4vw,30px);
+    margin-top:25px;
+}
+
+.letter-close{
+    position:absolute;
+    top:12px;
+    right:12px;
+    z-index:5;
+    width:42px;
+    height:42px;
+    padding:0;
+    border:1px solid #ffffffa0;
+    border-radius:50%;
+    background:#8f253c;
+    color:white;
+    font-size:22px;
+    cursor:pointer;
+}
+
+.letter-close:hover{
+    background:#d33e60;
+    color:white;
+}
+
+.letter-open-note{
+    position:relative;
+    margin-top:20px;
+    text-align:center;
+    color:#a52e40;
+    font-family:Georgia,serif;
+    font-size:13px;
+}
+
+@keyframes letterZoom{
+    from{
+        opacity:0;
+        transform:scale(.65) translateY(35px);
+    }
+    to{
+        opacity:1;
+        transform:scale(1) translateY(0);
+    }
 }
 
 /* FALLING PHOTOS */
@@ -695,8 +802,6 @@ button:disabled{
         top:42%;
     }
 
-    /* Phóng to vừa màn hình điện thoại */
-
     .mailbox.open .envelope{
         transform:scale(1.12);
     }
@@ -725,6 +830,21 @@ button:disabled{
 
     .final-text{
         bottom:1%
+    }
+
+    .letter-viewer{
+        padding:12px;
+    }
+
+    .letter-viewer-paper{
+        width:96vw;
+        max-height:90vh;
+        padding:35px 23px;
+    }
+
+    .letter-viewer-paper p{
+        font-size:19px;
+        line-height:1.7;
     }
 }
 
@@ -821,7 +941,12 @@ button:disabled{
 
             <!-- LÁ THƯ -->
 
-            <div class="letter-paper">
+            <div
+                class="letter-paper"
+                id="originalLetter"
+                onclick="openLetterViewer(event)"
+                title="Bấm để xem toàn bộ bức thư"
+            >
 
                 <h2>Gửi Yến Nhi, ❤️</h2>
 
@@ -861,6 +986,34 @@ button:disabled{
             <button onclick="openLetter()">Mở phong bì 💌</button>
 
             <button onclick="go(3)">Tiếp tục ✨</button>
+
+        </div>
+
+    </div>
+
+    <!-- CỬA SỔ XEM THIỆP TOÀN MÀN HÌNH -->
+
+    <div
+        class="letter-viewer"
+        id="letterViewer"
+        onclick="closeLetterViewer()"
+    >
+
+        <button
+            class="letter-close"
+            onclick="closeLetterViewer()"
+            aria-label="Đóng thư"
+        >
+            ×
+        </button>
+
+        <div
+            class="letter-viewer-paper"
+            id="letterViewerPaper"
+            onclick="event.stopPropagation()"
+        >
+
+            <!-- Nội dung thư được sao chép vào đây bằng JavaScript -->
 
         </div>
 
@@ -1041,6 +1194,10 @@ async function checkAllImages(){
 
 function go(n){
 
+    // Đóng cửa sổ xem thư nếu đang mở
+
+    closeLetterViewer();
+
     document.querySelectorAll(".scene").forEach(scene=>{
         scene.classList.remove("active");
     });
@@ -1076,6 +1233,66 @@ function openLetter(){
     hint.classList.add("highlight");
 
 }
+
+
+// =======================================
+// 5.1. MỞ THIỆP TOÀN MÀN HÌNH
+// =======================================
+
+function openLetterViewer(event){
+
+    // Không để thao tác bấm lan lên phong bì
+
+    if(event){
+        event.stopPropagation();
+    }
+
+    const mailbox=document.getElementById("mailbox");
+    const viewer=document.getElementById("letterViewer");
+    const original=document.getElementById("originalLetter");
+    const viewerPaper=document.getElementById("letterViewerPaper");
+
+    // Nếu phong bì chưa mở thì mở trước
+
+    if(!mailbox.classList.contains("open")){
+        openLetter();
+    }
+
+    // Sao chép nguyên nội dung thư vào cửa sổ lớn
+
+    viewerPaper.innerHTML=original.innerHTML;
+
+    // Hiện cửa sổ xem toàn màn hình
+
+    viewer.classList.add("active");
+
+}
+
+
+// =======================================
+// 5.2. ĐÓNG THIỆP TOÀN MÀN HÌNH
+// =======================================
+
+function closeLetterViewer(){
+
+    const viewer=document.getElementById("letterViewer");
+
+    if(viewer){
+        viewer.classList.remove("active");
+    }
+
+}
+
+
+// Nhấn ESC để đóng thư
+
+document.addEventListener("keydown",function(event){
+
+    if(event.key==="Escape"){
+        closeLetterViewer();
+    }
+
+});
 
 
 // =======================================
