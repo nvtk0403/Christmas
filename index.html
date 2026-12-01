@@ -4,240 +4,462 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Merry Christmas - Yến Nhi ❤️</title>
+<title>Christmas for Yến Nhi ❤️</title>
 
 <style>
 *{box-sizing:border-box}
+
 body{
- margin:0;overflow:hidden;
- font-family:Georgia,serif;color:white;
- background:#06152a;
+ margin:0;
+ overflow:hidden;
+ background:#061329;
+ color:white;
+ font-family:Georgia,serif;
 }
+
 .scene{
- position:absolute;inset:0;display:none;overflow:hidden;
- background:linear-gradient(180deg,#061329,#102c50 55%,#c4dcec);
+ position:absolute;
+ inset:0;
+ display:none;
+ overflow:hidden;
+ background:linear-gradient(
+  180deg,#020b20 0%,#102c50 48%,#c5e0f0 100%
+ );
 }
+
 .scene.active{display:block}
 
+/* MẶT TRĂNG */
+
 .moon{
- position:absolute;right:12%;top:7%;
- width:105px;height:105px;border-radius:50%;
- background:#fffde6;
- box-shadow:0 0 35px 15px #fff9,0 0 110px #bdeaff;
+ position:absolute;
+ right:12%;
+ top:7%;
+ width:105px;
+ height:105px;
+ border-radius:50%;
+ background:#fffde4;
+ box-shadow:
+  0 0 30px 12px #fff9,
+  0 0 100px 35px #d5f1ff;
  animation:moonGlow 4s infinite alternate;
 }
+
 @keyframes moonGlow{
- to{box-shadow:0 0 55px 20px white,0 0 140px #c9eaff}
+ to{
+  box-shadow:
+   0 0 50px 20px white,
+   0 0 140px #c9eaff;
+ }
 }
 
-.stars{position:absolute;inset:0}
+/* BẦU TRỜI */
+
+.stars{
+ position:absolute;
+ inset:0;
+ pointer-events:none;
+}
+
 .star{
- position:absolute;color:white;
+ position:absolute;
+ color:white;
  animation:twinkle 2s infinite alternate;
 }
+
 @keyframes twinkle{
- from{opacity:.3;transform:scale(.7)}
- to{opacity:1;transform:scale(1.2)}
+ from{opacity:.2;transform:scale(.7)}
+ to{opacity:1;transform:scale(1.3)}
 }
 
+/* TUYẾT */
+
 .snow-layer{
- position:absolute;inset:0;
- overflow:hidden;pointer-events:none;z-index:12;
+ position:absolute;
+ inset:0;
+ overflow:hidden;
+ pointer-events:none;
+ z-index:12;
 }
+
 .snowflake{
- position:absolute;top:-30px;color:white;
+ position:absolute;
+ top:-30px;
+ color:white;
  text-shadow:0 0 8px white;
  animation:snowFall linear infinite;
 }
+
 @keyframes snowFall{
  0%{transform:translate(0,-5vh) rotate(0)}
- 50%{transform:translate(35px,50vh) rotate(180deg)}
- 100%{transform:translate(-25px,110vh) rotate(360deg)}
+ 50%{transform:translate(40px,50vh) rotate(180deg)}
+ 100%{transform:translate(-30px,110vh) rotate(360deg)}
 }
+
+/* NÚI TUYẾT */
 
 .mountain{
- position:absolute;bottom:12%;
- width:0;height:0;
+ position:absolute;
+ bottom:12%;
+ width:0;
+ height:0;
  border-left:300px solid transparent;
  border-right:300px solid transparent;
- border-bottom:230px solid #e3effb;
- opacity:.7;
+ border-bottom:230px solid #e7f4ff;
+ opacity:.75;
 }
+
 .m1{left:-170px}
-.m2{right:-190px;bottom:15%;transform:scale(1.2)}
+.m2{right:-190px;transform:scale(1.2)}
+
+/* CÂY THÔNG TRẮNG */
 
 .forest{
- position:absolute;bottom:10%;
- width:100%;height:240px;
- display:flex;justify-content:space-around;
+ position:absolute;
+ bottom:10%;
+ width:100%;
+ height:240px;
+ display:flex;
+ justify-content:space-around;
  align-items:flex-end;
 }
+
 .pine{
- position:relative;width:0;height:0;
+ position:relative;
+ width:0;
+ height:0;
  border-left:var(--w) solid transparent;
  border-right:var(--w) solid transparent;
- border-bottom:calc(var(--w)*2.8) solid #f3f9ff;
- filter:drop-shadow(0 0 8px white);
+ border-bottom:calc(var(--w)*2.8) solid #f3faff;
+ filter:drop-shadow(0 0 9px white);
 }
+
 .pine:after{
- content:"";position:absolute;
- left:-4px;top:calc(var(--w)*2.8 - 4px);
- width:8px;height:35px;background:#8498ae;
+ content:"";
+ position:absolute;
+ left:-4px;
+ top:calc(var(--w)*2.8 - 4px);
+ width:8px;
+ height:35px;
+ background:#839bb1;
 }
+
 .pine.small{--w:25px}
 .pine.medium{--w:38px}
 .pine.big{--w:52px}
 
+/* NHÀ TUYẾT */
+
 .village{
- position:absolute;bottom:10%;
- width:100%;height:160px;
- display:flex;align-items:flex-end;
+ position:absolute;
+ bottom:10%;
+ width:100%;
+ height:160px;
+ display:flex;
+ align-items:flex-end;
  justify-content:space-around;
 }
+
 .house{
- position:relative;width:90px;height:80px;
- background:#dce8f4;
+ position:relative;
+ width:90px;
+ height:80px;
+ background:#e3effa;
  box-shadow:0 0 20px #fff8;
 }
+
 .house:before{
- content:"";position:absolute;
- left:-12px;top:-48px;
+ content:"";
+ position:absolute;
+ left:-12px;
+ top:-48px;
  border-left:57px solid transparent;
  border-right:57px solid transparent;
  border-bottom:55px solid white;
- filter:drop-shadow(0 0 5px white);
+ filter:drop-shadow(0 0 6px white);
 }
+
 .house:after{
- content:"";position:absolute;
- width:25px;height:38px;
- left:32px;bottom:0;background:#617b99;
+ content:"";
+ position:absolute;
+ width:25px;
+ height:38px;
+ left:32px;
+ bottom:0;
+ background:#617b99;
 }
+
 .win{
- position:absolute;width:19px;height:20px;
- top:15px;left:10px;
+ position:absolute;
+ width:19px;
+ height:20px;
+ top:15px;
+ left:10px;
  background:#fff2a6;
- box-shadow:0 0 18px #ffe6a0;
+ box-shadow:0 0 20px #ffe6a0;
 }
+
 .win.two{left:60px}
+
 .ground{
- position:absolute;bottom:0;width:100%;
- height:17%;background:#f0f8ff;
+ position:absolute;
+ bottom:0;
+ width:100%;
+ height:17%;
+ background:#f4faff;
  border-radius:50% 50% 0 0;
 }
 
+/* NÚT */
+
 .center{
- position:absolute;z-index:20;
- left:50%;top:77%;transform:translate(-50%,-50%);
- width:90%;text-align:center;
+ position:absolute;
+ z-index:20;
+ left:50%;
+ top:77%;
+ transform:translate(-50%,-50%);
+ width:92%;
+ text-align:center;
 }
+
 h1{
- font-size:clamp(27px,5vw,52px);
+ font-size:clamp(25px,5vw,52px);
  text-shadow:0 0 20px #bceaff;
 }
+
 p{line-height:1.6}
+
 button{
- padding:13px 25px;border:1px solid #fff;
- border-radius:30px;color:white;
+ padding:13px 26px;
+ border:1px solid white;
+ border-radius:30px;
+ color:white;
  background:#ffffff25;
  backdrop-filter:blur(10px);
- font-size:15px;cursor:pointer;
- transition:.3s;margin:5px;
+ font-size:15px;
+ cursor:pointer;
+ transition:.3s;
+ margin:5px;
 }
+
 button:hover{
- background:white;color:#193a5c;
+ background:white;
+ color:#193a5c;
  transform:scale(1.08);
 }
 
+/* THIỆP */
+
 .envelope{
- position:absolute;left:50%;top:-50%;
+ position:absolute;
+ left:50%;
+ top:-50%;
  transform:translateX(-50%);
- width:min(340px,85vw);height:220px;
- background:#fff3dd;color:#9c304b;
+ width:min(340px,85vw);
+ min-height:220px;
+ background:#fff3dd;
+ color:#9c304b;
  border-radius:8px;
- display:flex;align-items:center;
- justify-content:center;flex-direction:column;
- text-align:center;padding:20px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ text-align:center;
+ padding:20px;
  box-shadow:0 0 40px white;
  transition:top 1.7s ease;
  z-index:15;
 }
-.envelope.show{top:28%}
+
+.envelope.show{top:26%}
+
 .envelope.open{
- height:270px;
+ min-height:260px;
  box-shadow:0 0 60px #ffe6a5;
 }
+
 .envelope .message{
- opacity:0;transition:1s;font-size:21px;
+ opacity:0;
+ transition:1s;
+ font-size:21px;
 }
+
 .envelope.open .message{opacity:1}
 
-#fallingPhotos{position:absolute;inset:0}
+/* ẢNH RƠI */
+
+#fallingPhotos{
+ position:absolute;
+ inset:0;
+}
+
 .fall-photo{
  position:absolute;
- width:clamp(48px,7vw,80px);
- height:clamp(60px,9vw,100px);
- object-fit:cover;padding:4px;
+ width:clamp(45px,6vw,75px);
+ height:clamp(55px,8vw,90px);
+ object-fit:cover;
+ padding:4px;
  background:white;
  box-shadow:0 0 15px white;
  animation:fallPhoto linear infinite;
 }
+
 @keyframes fallPhoto{
  0%{transform:translateY(-120px) rotate(-15deg)}
  50%{transform:translateY(50vh) rotate(20deg)}
  100%{transform:translateY(115vh) rotate(360deg)}
 }
 
-#photoTree{position:absolute;inset:0}
-.tree-photo{
+/* CÂY THÔNG ẢNH */
+
+#photoTree{
  position:absolute;
- width:clamp(31px,5vw,56px);
- height:clamp(39px,6vw,69px);
- object-fit:cover;padding:3px;
- background:white;border-radius:3px;
- box-shadow:0 0 12px #fff,0 0 20px #36dcff;
- transition:all 1.5s cubic-bezier(.2,.8,.2,1);
- animation:led 1.3s infinite alternate;
-}
-@keyframes led{
- 0%{filter:brightness(.85);box-shadow:0 0 5px #fff,0 0 8px #00d9ff}
- 100%{filter:brightness(1.25);box-shadow:0 0 15px #fff,0 0 28px #20eaff}
+ inset:0;
 }
 
+.tree-photo{
+ position:absolute;
+ object-fit:cover;
+ padding:3px;
+ background:white;
+ border:1px solid #e8ffff;
+ border-radius:4px;
+ box-shadow:
+  0 0 10px white,
+  0 0 20px #20eaff,
+  0 0 35px #00bfff;
+ opacity:0;
+ transform:scale(.1) rotate(180deg);
+ transition:
+  left 1.3s ease,
+  top 1.3s ease,
+  opacity 1s ease,
+  transform 1.3s ease;
+ animation:led 1.5s infinite alternate;
+}
+
+@keyframes led{
+ from{
+  filter:brightness(.85);
+  box-shadow:0 0 7px white,0 0 12px #00cfff;
+ }
+ to{
+  filter:brightness(1.3);
+  box-shadow:0 0 17px white,0 0 35px #16eaff;
+ }
+}
+
+/* NGÔI SAO */
+
 .top-star{
- position:absolute;top:4%;left:50%;
+ position:absolute;
+ top:3%;
+ left:50%;
  transform:translateX(-50%);
- font-size:65px;color:#fff4a3;
- text-shadow:0 0 15px gold,0 0 40px yellow;
+ font-size:65px;
+ color:#fff4a3;
+ text-shadow:
+  0 0 15px gold,
+  0 0 40px yellow,
+  0 0 70px white;
  animation:starLight 1s infinite alternate;
  z-index:10;
 }
+
 @keyframes starLight{
- to{filter:brightness(2);text-shadow:0 0 40px gold,0 0 80px white}
+ to{
+  filter:brightness(2);
+  transform:translateX(-50%) scale(1.15);
+ }
 }
+
+/* THÂN CÂY */
+
 .trunk{
- position:absolute;bottom:13%;left:50%;
+ position:absolute;
+ bottom:15%;
+ left:50%;
  transform:translateX(-50%);
- width:38px;height:55px;
+ width:36px;
+ height:55px;
  background:linear-gradient(90deg,#60402b,#a77b50,#50301c);
+ box-shadow:0 0 15px #ffe5b0;
 }
+
+/* LỜI CHÚC */
+
 .final-text{
- position:absolute;bottom:2%;left:50%;
+ position:absolute;
+ bottom:2%;
+ left:50%;
  transform:translateX(-50%);
- text-align:center;width:100%;z-index:15;
+ text-align:center;
+ width:100%;
+ z-index:15;
  text-shadow:0 0 12px #fff;
 }
-.final-text h1{font-size:clamp(23px,4vw,40px);margin:5px}
-.final-text p{font-size:14px;margin:4px;color:#fff4cf}
-.final-text .love{color:#ff334f;font-size:17px}
+
+.final-text h1{
+ font-size:clamp(22px,4vw,40px);
+ margin:5px;
+}
+
+.final-text p{
+ font-size:clamp(11px,1.5vw,15px);
+ margin:4px;
+ color:#fff5d5;
+}
+
+.final-text .love{
+ color:#ff334f;
+ font-size:17px;
+}
+
+/* KIỂM TRA ẢNH */
+
+.error-message{
+ position:absolute;
+ top:12px;
+ left:50%;
+ transform:translateX(-50%);
+ background:#8c2539;
+ color:white;
+ padding:10px 15px;
+ border-radius:10px;
+ font:13px Arial;
+ z-index:50;
+ display:none;
+ max-width:90%;
+ text-align:center;
+}
+
+/* MÀN HÌNH NHỎ */
+
+@media(max-width:600px){
+ .moon{
+  width:70px;
+  height:70px;
+ }
+ .house{
+  transform:scale(.7);
+ }
+ .forest{height:180px}
+ .center{top:75%}
+ .final-text{bottom:1%}
+ .final-text p{line-height:1.4}
+}
 </style>
 </head>
 
 <body>
 
-<!-- CẢNH 1: LÀNG TUYẾT -->
+<!-- CẢNH 1: NGÔI LÀNG GIÁNG SINH -->
+
 <section class="scene active" id="scene1">
+
  <div class="moon"></div>
  <div class="stars" id="stars1"></div>
+
  <div class="mountain m1"></div>
  <div class="mountain m2"></div>
 
@@ -250,6 +472,7 @@ button:hover{
   <div class="pine medium"></div>
   <div class="pine big"></div>
   <div class="pine medium"></div>
+  <div class="pine small"></div>
  </div>
 
  <div class="village">
@@ -264,17 +487,20 @@ button:hover{
 
  <div class="center">
   <h1>❄ Merry Christmas ❄</h1>
-  <p>Đêm đông tuyết trắng, một món quà dành riêng cho Yến Nhi...</p>
+  <p>Một món quà nhỏ dành riêng cho Yến Nhi...</p>
   <button onclick="go(2)">Bắt đầu hành trình ✨</button>
  </div>
 
  <div class="snow-layer" id="snow1"></div>
 </section>
 
-<!-- CẢNH 2: THIỆP -->
+
+<!-- CẢNH 2: THIỆP GIÁNG SINH -->
+
 <section class="scene" id="scene2">
+
  <div class="moon"></div>
- <div class="mountain m1"></div>
+ <div class="stars" id="stars2"></div>
 
  <div class="forest">
   <div class="pine small"></div>
@@ -294,8 +520,8 @@ button:hover{
  <div class="envelope" id="envelope">
   <h2>🎄 Merry Christmas 🎄</h2>
   <div class="message">
-   Dành tặng riêng cho Yến Nhi ❤️
-   <p>Một chút yêu thương trong mùa đông này.</p>
+   <strong>Dành tặng riêng cho Yến Nhi</strong>
+   <p>❤️ Một món quà nhỏ với thật nhiều yêu thương.</p>
   </div>
  </div>
 
@@ -303,12 +529,17 @@ button:hover{
   <button onclick="openLetter()">Mở tấm thiệp 💌</button>
   <button onclick="go(3)">Tiếp tục ❄</button>
  </div>
+
  <div class="snow-layer" id="snow2"></div>
 </section>
 
-<!-- CẢNH 3: ẢNH TUYẾT -->
+
+<!-- CẢNH 3: 44 BỨC ẢNH -->
+
 <section class="scene" id="scene3">
+
  <div class="moon"></div>
+
  <div class="forest">
   <div class="pine small"></div>
   <div class="pine medium"></div>
@@ -325,13 +556,18 @@ button:hover{
   <button onclick="buildTree()">Gom thành cây thông 🎄</button>
  </div>
 
+ <div class="error-message" id="error3"></div>
  <div class="snow-layer" id="snow3"></div>
 </section>
 
-<!-- CẢNH 4: CÂY THÔNG -->
+
+<!-- CẢNH 4: CÂY THÔNG KỶ NIỆM -->
+
 <section class="scene" id="scene4">
+
  <div class="moon"></div>
  <div class="stars" id="stars4"></div>
+
  <div class="top-star">★</div>
 
  <div id="photoTree"></div>
@@ -345,35 +581,75 @@ button:hover{
   <p class="love">love u ❤️</p>
  </div>
 
+ <div class="error-message" id="error4"></div>
  <div class="snow-layer" id="snow4"></div>
 </section>
 
+
 <script>
-// ===================================
-// 44 ẢNH - GITHUB
-// ===================================
 
-const imagePaths=Array.from({length:44},(_,i)=>
- `images/${String(i+1).padStart(2,'0')}.jpg`
-);
+// ==========================================
+// 1. ĐƯỜNG DẪN 44 ẢNH
+// ==========================================
 
-function shuffleImages(images){
- const result=[...images];
+// index.html phải nằm cùng cấp với thư mục images
+
+const imagePaths = Array.from({length:44},(_,i)=>{
+ return './images/'+String(i+1).padStart(2,'0')+'.jpg';
+});
+
+// ==========================================
+// 2. XÁO TRỘN ẢNH NGẪU NHIÊN
+// ==========================================
+
+function shuffleImages(arr){
+ const result=[...arr];
+
  for(let i=result.length-1;i>0;i--){
   const j=Math.floor(Math.random()*(i+1));
   [result[i],result[j]]=[result[j],result[i]];
  }
+
  return result;
 }
 
 let randomImages=shuffleImages(imagePaths);
+let loadedImages=[];
 let built=false;
 
-// ===================================
-// CHUYỂN CẢNH
-// ===================================
+// ==========================================
+// 3. KIỂM TRA TẢI 44 ẢNH
+// ==========================================
+
+function preloadImages(){
+ const promises=imagePaths.map(src=>{
+  return new Promise(resolve=>{
+   const img=new Image();
+
+   img.onload=()=>{
+    loadedImages.push(src);
+    resolve({src,ok:true});
+   };
+
+   img.onerror=()=>{
+    resolve({src,ok:false});
+   };
+
+   img.src=src;
+  });
+ });
+
+ return Promise.all(promises);
+}
+
+let imageCheck=preloadImages();
+
+// ==========================================
+// 4. CHUYỂN CẢNH
+// ==========================================
 
 function go(n){
+
  document.querySelectorAll('.scene').forEach(s=>{
   s.classList.remove('active');
  });
@@ -383,163 +659,263 @@ function go(n){
  if(n===2){
   setTimeout(()=>{
    document.getElementById('envelope').classList.add('show');
-  },200);
+  },300);
  }
 
- if(n===3)showFallingPhotos();
- if(n===4&&!built)buildTree();
+ if(n===3){
+  showFallingPhotos();
+ }
+
 }
 
-// ===================================
-// MỞ THIỆP
-// ===================================
+// ==========================================
+// 5. MỞ THIỆP
+// ==========================================
 
 function openLetter(){
  document.getElementById('envelope').classList.add('open');
 }
 
-// ===================================
-// TUYẾT RƠI
-// ===================================
+// ==========================================
+// 6. TUYẾT RƠI LIÊN TỤC
+// ==========================================
 
 function createSnow(id,amount){
+
  const area=document.getElementById(id);
 
  for(let i=0;i<amount;i++){
+
   const flake=document.createElement('span');
+
   flake.className='snowflake';
-  flake.innerHTML=Math.random()>.5?'❄':'•';
+  flake.textContent=Math.random()>.5?'❄':'•';
+
   flake.style.left=Math.random()*100+'%';
-  flake.style.fontSize=(7+Math.random()*17)+'px';
+  flake.style.fontSize=(7+Math.random()*18)+'px';
   flake.style.opacity=.35+Math.random()*.65;
   flake.style.animationDuration=(5+Math.random()*9)+'s';
   flake.style.animationDelay=(-Math.random()*12)+'s';
+
   area.appendChild(flake);
  }
+
 }
 
 ['snow1','snow2','snow3','snow4'].forEach(id=>{
  createSnow(id,120);
 });
 
-// ===================================
-// SAO LẤP LÁNH
-// ===================================
+// ==========================================
+// 7. SAO LẤP LÁNH
+// ==========================================
 
 function createStars(id,amount){
+
  const area=document.getElementById(id);
 
  for(let i=0;i<amount;i++){
-  let s=document.createElement('span');
+
+  const s=document.createElement('span');
+
   s.className='star';
   s.textContent='✦';
+
   s.style.left=Math.random()*100+'%';
   s.style.top=Math.random()*70+'%';
   s.style.fontSize=(5+Math.random()*13)+'px';
   s.style.animationDelay=Math.random()*3+'s';
+
   area.appendChild(s);
  }
+
 }
 
 createStars('stars1',100);
+createStars('stars2',70);
 createStars('stars4',100);
 
-// ===================================
-// ẢNH RƠI NHƯ TUYẾT
-// ===================================
+// ==========================================
+// 8. HIỆU ỨNG 44 ẢNH RƠI
+// ==========================================
 
 function showFallingPhotos(){
+
  const area=document.getElementById('fallingPhotos');
+
  if(area.children.length)return;
 
  randomImages.forEach((src,i)=>{
-  let img=document.createElement('img');
+
+  const img=document.createElement('img');
+
   img.className='fall-photo';
   img.src=src;
+
   img.style.left=Math.random()*94+'%';
   img.style.animationDelay=(Math.random()*7)+'s';
   img.style.animationDuration=(6+Math.random()*6)+'s';
-  img.onerror=()=>img.style.display='none';
+
+  img.onerror=()=>{
+   img.style.display='none';
+  };
+
   area.appendChild(img);
+
  });
+
 }
 
-// ===================================
-// CÂY THÔNG 44 ẢNH
-// ===================================
+// ==========================================
+// 9. TẠO CÂY THÔNG 44 ẢNH
+// ==========================================
 
-function buildTree(){
- if(built){
-  go(4);
+async function buildTree(){
+
+ if(built)return;
+
+ const area=document.getElementById('photoTree');
+
+ area.innerHTML='';
+
+ const button=document.querySelector('#scene3 button');
+ button.disabled=true;
+ button.textContent='Đang tập hợp kỷ niệm...';
+
+ const results=await imageCheck;
+
+ const missing=results.filter(x=>!x.ok);
+
+ if(missing.length>0){
+
+  const error=document.getElementById('error3');
+
+  error.style.display='block';
+
+  error.textContent=
+   'Không tìm thấy '+missing.length+
+   ' ảnh: '+missing.map(x=>x.src.split('/').pop()).join(', ');
+
+  button.disabled=false;
+  button.textContent='Thử lại 🎄';
+
   return;
  }
 
  built=true;
- go(4);
 
- const area=document.getElementById('photoTree');
- area.innerHTML='';
+ // Chuyển sang cảnh cây thông
 
- const photos=shuffleImages(randomImages);
+ document.querySelectorAll('.scene').forEach(s=>{
+  s.classList.remove('active');
+ });
 
- // Tầng trên nhỏ, tầng dưới rộng
- const rows=[1,3,4,5,6,7,8,10];
+ document.getElementById('scene4').classList.add('active');
 
- const maxWidth=Math.min(window.innerWidth*.78,540);
- const top=window.innerHeight*.12;
- const rowHeight=Math.min(window.innerHeight*.072,65);
+ // Xáo trộn 44 ảnh
+
+ const photos=shuffleImages(imagePaths);
+
+ // 7 tầng cây thông: tổng 44 ảnh
+
+ const rows=[1,3,5,7,8,9,11];
+
+ // Kích thước cây thích ứng màn hình
+
+ const maxWidth=Math.min(
+  window.innerWidth*.88,
+  700
+ );
+
+ const photoWidth=Math.min(
+  56,
+  maxWidth/12
+ );
+
+ const photoHeight=photoWidth*1.24;
+
+ const top=Math.max(75,window.innerHeight*.085);
+
+ const rowHeight=Math.min(
+  photoHeight*.95,
+  window.innerHeight*.082
+ );
 
  let index=0;
 
  rows.forEach((count,row)=>{
-  const positions=Array.from(
-   {length:count},(_,i)=>i
-  );
 
-  positions.forEach(col=>{
+  // Độ rộng tăng dần từ trên xuống dưới
+
+  const spread=(row+1)/rows.length;
+
+  const rowWidth=maxWidth*spread;
+
+  for(let col=0;col<count;col++){
+
    const img=document.createElement('img');
+
    img.className='tree-photo';
    img.src=photos[index];
 
-   const spread=(row+1)/rows.length;
+   // Tính vị trí chính giữa từng bức ảnh
+
    const x=count===1?0:
-    (col/(count-1)-.5)*maxWidth*spread;
+    (col/(count-1)-.5)*rowWidth;
 
    const y=top+row*rowHeight;
 
+   img.style.width=photoWidth+'px';
+   img.style.height=photoHeight+'px';
+
    img.style.left=
-    `calc(50% + ${x}px - clamp(15px,2.5vw,28px))`;
+    `calc(50% + ${x}px - ${photoWidth/2}px)`;
 
    img.style.top=y+'px';
-   img.style.opacity=0;
-   img.style.transform='scale(.2) rotate(180deg)';
 
-   img.onerror=()=>img.style.opacity=0;
+   img.onerror=()=>{
+    img.style.display='none';
+   };
 
    area.appendChild(img);
 
+   // Hiệu ứng ảnh bay vào vị trí
+
    setTimeout(()=>{
+
     img.style.opacity=1;
     img.style.transform='scale(1) rotate(0deg)';
-   },index*70+300);
+
+   },index*55+200);
 
    index++;
-  });
+
+  }
+
  });
+
 }
 
-// ===================================
-// TỰ ĐIỀU CHỈNH KHI ĐỔI KÍCH THƯỚC
-// ===================================
+// ==========================================
+// 10. TỰ ĐIỀU CHỈNH KHI ĐỔI MÀN HÌNH
+// ==========================================
 
 window.addEventListener('resize',()=>{
+
  if(built){
+
   const area=document.getElementById('photoTree');
+
   area.innerHTML='';
   built=false;
+
+  // Xây dựng lại cây theo kích thước mới
   buildTree();
+
  }
+
 });
+
 </script>
 
 </body>
