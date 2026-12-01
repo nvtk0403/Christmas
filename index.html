@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Christmas for Yến Nhi ❤️</title>
 
 <style>
@@ -95,12 +96,19 @@ button:disabled{
 }
 
 @keyframes moonGlow{
-    to{box-shadow:0 0 60px 20px white,0 0 140px #c9eaff}
+    to{
+        box-shadow:0 0 60px 20px white,
+                   0 0 140px #c9eaff
+    }
 }
 
 /* STARS */
 
-.stars{position:absolute;inset:0;pointer-events:none}
+.stars{
+    position:absolute;
+    inset:0;
+    pointer-events:none
+}
 
 .star{
     position:absolute;
@@ -312,24 +320,25 @@ button:disabled{
     transition:.5s;
 }
 
-/* LETTER PAPER */
+/* LETTER PAPER - PHÓNG TO */
 
 .letter-paper{
     position:absolute;
     left:4%;
     bottom:5px;
     width:92%;
-    min-height:290px;
-    padding:23px 19px;
-    background:
-        linear-gradient(135deg,#fff9e9,#f6e5c8);
-    border:1px solid #dfc79d;
-    border-radius:5px;
+    min-height:310px;
+    padding:25px 20px;
+    background:linear-gradient(135deg,#fffdf1,#f8e5c5);
+    border:2px solid #e5c18d;
+    border-radius:8px;
     opacity:0;
-    transform:translateY(80px);
-    transition:1s;
+    transform:translateY(80px) scale(.75);
+    transform-origin:center bottom;
+    transition:1s cubic-bezier(.2,.8,.2,1);
     z-index:2;
-    box-shadow:0 0 25px #fff9;
+    box-shadow:0 0 25px #fff9,
+               0 0 45px #ffdca8;
     color:#633d35;
     text-align:left;
     font-family:"Brush Script MT",cursive;
@@ -344,24 +353,27 @@ button:disabled{
 }
 
 .letter-paper h2{
-    font-size:24px;
+    font-size:27px;
     text-align:center;
-    color:#a52e40;
-    margin:0 0 15px;
+    color:#c51e43;
+    margin:0 0 18px;
+    text-shadow:0 0 8px #ffb3bd;
 }
 
 .letter-paper p{
-    font-size:clamp(15px,3.8vw,19px);
-    line-height:1.55;
-    margin:8px 0;
+    font-size:clamp(17px,4vw,21px);
+    line-height:1.65;
+    margin:10px 0;
 }
 
 .letter-paper .signature{
     text-align:right;
     color:#a52e40;
-    font-size:22px;
-    margin-top:15px;
+    font-size:23px;
+    margin-top:18px;
 }
+
+/* OPEN ENVELOPE */
 
 .mailbox.open .env-flap{
     transform:rotateX(180deg);
@@ -373,13 +385,19 @@ button:disabled{
     transform:translate(-50%,-50%) scale(0);
 }
 
+/* HIỆU ỨNG PHÓNG TO LÁ THƯ */
+
 .mailbox.open .letter-paper{
     opacity:1;
-    transform:translateY(-135px);
+    transform:translateY(-145px) scale(1.28);
     z-index:7;
 }
 
-.mailbox.open .env-front{z-index:8}
+.mailbox.open .env-front{
+    z-index:8;
+}
+
+/* DÒNG CHỮ DÀNH TẶNG */
 
 .letter-hint{
     position:absolute;
@@ -388,6 +406,43 @@ button:disabled{
     color:#fff2d2;
     font-size:16px;
     text-shadow:0 0 10px white;
+    transition:.5s;
+}
+
+/* CHỮ NỔI BẬT SAU KHI MỞ THƯ */
+
+.letter-hint.highlight{
+    color:#ffb4d0;
+    font-size:19px;
+    font-weight:bold;
+    letter-spacing:1px;
+    text-shadow:
+        0 0 5px #fff,
+        0 0 12px #ff4f91,
+        0 0 25px #ff1765,
+        0 0 40px #ff0055;
+    animation:hintGlow 1.5s infinite alternate;
+}
+
+@keyframes hintGlow{
+    from{
+        transform:scale(1);
+        filter:brightness(1);
+        text-shadow:
+            0 0 5px white,
+            0 0 12px #ff4f91,
+            0 0 22px #ff1765;
+    }
+
+    to{
+        transform:scale(1.07);
+        filter:brightness(1.5);
+        text-shadow:
+            0 0 8px white,
+            0 0 18px #ff9abb,
+            0 0 35px #ff1765,
+            0 0 50px #ff0055;
+    }
 }
 
 .letter-controls{
@@ -448,8 +503,14 @@ button:disabled{
 }
 
 @keyframes led{
-    from{filter:brightness(.85);box-shadow:0 0 7px white,0 0 12px #00cfff}
-    to{filter:brightness(1.3);box-shadow:0 0 17px white,0 0 35px #16eaff}
+    from{
+        filter:brightness(.85);
+        box-shadow:0 0 7px white,0 0 12px #00cfff
+    }
+    to{
+        filter:brightness(1.3);
+        box-shadow:0 0 17px white,0 0 35px #16eaff
+    }
 }
 
 .top-star{
@@ -465,7 +526,10 @@ button:disabled{
 }
 
 @keyframes starLight{
-    to{filter:brightness(2);transform:translateX(-50%) scale(1.15)}
+    to{
+        filter:brightness(2);
+        transform:translateX(-50%) scale(1.15)
+    }
 }
 
 .trunk{
@@ -548,7 +612,10 @@ button:disabled{
 }
 
 @keyframes flashBurst{
-    to{transform:translate(-50%,-50%) scale(3);opacity:0}
+    to{
+        transform:translate(-50%,-50%) scale(3);
+        opacity:0
+    }
 }
 
 /* FINAL TEXT */
@@ -597,14 +664,70 @@ button:disabled{
     text-align:center;
 }
 
+/* RESPONSIVE */
+
 @media(max-width:600px){
-    .moon{width:70px;height:70px}
-    .house{transform:scale(.7)}
-    .forest{height:180px}
-    .first-screen{top:61%}
-    .mailbox{top:42%}
-    .final-text{bottom:1%}
-    .letter-paper{min-height:275px;padding:20px 16px}
+
+    .moon{
+        width:70px;
+        height:70px
+    }
+
+    .house{
+        transform:scale(.7)
+    }
+
+    .forest{
+        height:180px
+    }
+
+    .first-screen{
+        top:61%
+    }
+
+    .mailbox{
+        top:42%;
+        width:min(340px,85vw);
+    }
+
+    .letter-paper{
+        min-height:290px;
+        padding:20px 16px;
+    }
+
+    .mailbox.open .letter-paper{
+        transform:translateY(-140px) scale(1.13);
+    }
+
+    .letter-paper h2{
+        font-size:23px;
+    }
+
+    .letter-paper p{
+        font-size:16px;
+        line-height:1.5;
+    }
+
+    .letter-hint.highlight{
+        font-size:16px;
+    }
+
+    .final-text{
+        bottom:1%
+    }
+}
+
+@media(max-height:650px){
+
+    .mailbox{
+        top:45%;
+        transform:translate(-50%,-50%) scale(.85);
+    }
+
+    .mailbox.open .letter-paper{
+        transform:translateY(-135px) scale(1.12);
+    }
+
 }
 </style>
 </head>
@@ -681,7 +804,7 @@ button:disabled{
 
             <div class="env-back"></div>
 
-            <!-- LÁ THƯ VIẾT BẰNG HTML -->
+            <!-- LÁ THƯ -->
 
             <div class="letter-paper">
 
@@ -922,16 +1045,19 @@ function go(n){
 
 
 // =======================================
-// 5. MỞ PHONG BÌ
+// 5. MỞ PHONG BÌ VÀ HIỆN LỜI NHẮN
 // =======================================
 
 function openLetter(){
 
-    document.getElementById("mailbox")
-        .classList.add("open");
+    const mailbox=document.getElementById("mailbox");
+    const hint=document.getElementById("letterHint");
 
-    document.getElementById("letterHint")
-        .textContent="Dành tặng riêng cho Yến Nhi ❤️";
+    mailbox.classList.add("open");
+
+    hint.textContent="✨ Dành tặng riêng cho Yến Nhi ❤️";
+
+    hint.classList.add("highlight");
 
 }
 
@@ -1008,7 +1134,6 @@ function showFallingPhotos(){
 
     const area=document.getElementById("fallingPhotos");
 
-    // Xóa ảnh cũ để tránh bị nhân đôi
     area.innerHTML="";
 
     photoList=shuffleImages(imagePaths);
@@ -1040,7 +1165,6 @@ async function buildTree(){
     const button=document.getElementById("treeButton");
     const error=document.getElementById("error3");
 
-    // Chống click nhiều lần khi đang tạo
     if(building) return;
 
     building=true;
@@ -1068,15 +1192,9 @@ async function buildTree(){
 
         }
 
-        // Mỗi lần tạo lại đều xáo trộn lại ảnh
-
         photoList=shuffleImages(imagePaths);
 
-        // Chuyển đến cảnh cây thông
-
         go(4);
-
-        // Dựng lại từ đầu
 
         renderTree(photoList);
 
@@ -1109,11 +1227,7 @@ function renderTree(photos){
 
     const area=document.getElementById("photoTree");
 
-    // XÓA CÂY CŨ TRƯỚC KHI TẠO CÂY MỚI
-
     area.innerHTML="";
-
-    // Tổng số ảnh = 44
 
     const rows=[1,3,5,7,8,9,11];
 
@@ -1170,8 +1284,6 @@ function renderTree(photos){
             img.style.top=y+"px";
 
             area.appendChild(img);
-
-            // Ảnh lần lượt bay về vị trí
 
             const currentIndex=index;
 
