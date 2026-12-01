@@ -275,6 +275,7 @@ button:disabled{
     bottom:65px;
     cursor:pointer;
     filter:drop-shadow(0 0 20px #ffdfb0);
+    transition:transform 1s cubic-bezier(.2,.8,.2,1);
 }
 
 .env-back{
@@ -320,25 +321,23 @@ button:disabled{
     transition:.5s;
 }
 
-/* LETTER PAPER - PHÓNG TO */
+/* LETTER PAPER */
 
 .letter-paper{
     position:absolute;
     left:4%;
     bottom:5px;
     width:92%;
-    min-height:310px;
-    padding:25px 20px;
-    background:linear-gradient(135deg,#fffdf1,#f8e5c5);
-    border:2px solid #e5c18d;
-    border-radius:8px;
+    min-height:290px;
+    padding:23px 19px;
+    background:linear-gradient(135deg,#fff9e9,#f6e5c8);
+    border:1px solid #dfc79d;
+    border-radius:5px;
     opacity:0;
     transform:translateY(80px) scale(.75);
-    transform-origin:center bottom;
     transition:1s cubic-bezier(.2,.8,.2,1);
     z-index:2;
-    box-shadow:0 0 25px #fff9,
-               0 0 45px #ffdca8;
+    box-shadow:0 0 25px #fff9;
     color:#633d35;
     text-align:left;
     font-family:"Brush Script MT",cursive;
@@ -353,27 +352,33 @@ button:disabled{
 }
 
 .letter-paper h2{
-    font-size:27px;
+    font-size:26px;
     text-align:center;
-    color:#c51e43;
-    margin:0 0 18px;
+    color:#a52e40;
+    margin:0 0 15px;
     text-shadow:0 0 8px #ffb3bd;
 }
 
 .letter-paper p{
-    font-size:clamp(17px,4vw,21px);
-    line-height:1.65;
-    margin:10px 0;
+    font-size:clamp(16px,3.8vw,20px);
+    line-height:1.6;
+    margin:8px 0;
 }
 
 .letter-paper .signature{
     text-align:right;
     color:#a52e40;
     font-size:23px;
-    margin-top:18px;
+    margin-top:15px;
 }
 
 /* OPEN ENVELOPE */
+
+.mailbox.open{
+    z-index:90;
+}
+
+/* MỞ NẮP PHONG BÌ */
 
 .mailbox.open .env-flap{
     transform:rotateX(180deg);
@@ -385,13 +390,22 @@ button:disabled{
     transform:translate(-50%,-50%) scale(0);
 }
 
-/* HIỆU ỨNG PHÓNG TO LÁ THƯ */
+/* PHÓNG TO TOÀN BỘ PHONG BÌ VÀ THIỆP */
+
+.mailbox.open .envelope{
+    transform:scale(1.35);
+    transform-origin:center center;
+}
+
+/* PHÓNG TO TỜ THƯ BÊN TRONG */
 
 .mailbox.open .letter-paper{
     opacity:1;
-    transform:translateY(-145px) scale(1.28);
+    transform:translateY(-145px) scale(1.05);
     z-index:7;
 }
+
+/* MẶT TRƯỚC PHONG BÌ */
 
 .mailbox.open .env-front{
     z-index:8;
@@ -409,7 +423,7 @@ button:disabled{
     transition:.5s;
 }
 
-/* CHỮ NỔI BẬT SAU KHI MỞ THƯ */
+/* CHỮ HỒNG ĐỎ PHÁT SÁNG */
 
 .letter-hint.highlight{
     color:#ffb4d0;
@@ -428,20 +442,11 @@ button:disabled{
     from{
         transform:scale(1);
         filter:brightness(1);
-        text-shadow:
-            0 0 5px white,
-            0 0 12px #ff4f91,
-            0 0 22px #ff1765;
     }
 
     to{
         transform:scale(1.07);
         filter:brightness(1.5);
-        text-shadow:
-            0 0 8px white,
-            0 0 18px #ff9abb,
-            0 0 35px #ff1765,
-            0 0 50px #ff0055;
     }
 }
 
@@ -507,6 +512,7 @@ button:disabled{
         filter:brightness(.85);
         box-shadow:0 0 7px white,0 0 12px #00cfff
     }
+
     to{
         filter:brightness(1.3);
         box-shadow:0 0 17px white,0 0 35px #16eaff
@@ -687,16 +693,21 @@ button:disabled{
 
     .mailbox{
         top:42%;
-        width:min(340px,85vw);
     }
 
-    .letter-paper{
-        min-height:290px;
-        padding:20px 16px;
+    /* Phóng to vừa màn hình điện thoại */
+
+    .mailbox.open .envelope{
+        transform:scale(1.12);
     }
 
     .mailbox.open .letter-paper{
-        transform:translateY(-140px) scale(1.13);
+        transform:translateY(-140px) scale(1.05);
+    }
+
+    .letter-paper{
+        min-height:275px;
+        padding:20px 16px;
     }
 
     .letter-paper h2{
@@ -724,8 +735,12 @@ button:disabled{
         transform:translate(-50%,-50%) scale(.85);
     }
 
+    .mailbox.open .envelope{
+        transform:scale(1.15);
+    }
+
     .mailbox.open .letter-paper{
-        transform:translateY(-135px) scale(1.12);
+        transform:translateY(-135px) scale(1);
     }
 
 }
@@ -946,11 +961,12 @@ button:disabled{
 
 // =======================================
 // 1. KHAI BÁO 44 ẢNH
+// TÊN ẢNH: 1.jpg -> 44.jpg
 // =======================================
 
 const imagePaths = Array.from(
     {length:44},
-    (_,i)=>`./Gift/${String(i+1).padStart(2,"0")}.jpg`
+    (_,i)=>`./Gift/${i+1}.jpg`
 );
 
 let built = false;
@@ -1045,7 +1061,7 @@ function go(n){
 
 
 // =======================================
-// 5. MỞ PHONG BÌ VÀ HIỆN LỜI NHẮN
+// 5. MỞ PHONG BÌ
 // =======================================
 
 function openLetter(){
@@ -1134,6 +1150,8 @@ function showFallingPhotos(){
 
     const area=document.getElementById("fallingPhotos");
 
+    // Xóa ảnh cũ để tránh bị nhân đôi
+
     area.innerHTML="";
 
     photoList=shuffleImages(imagePaths);
@@ -1165,6 +1183,8 @@ async function buildTree(){
     const button=document.getElementById("treeButton");
     const error=document.getElementById("error3");
 
+    // Chống click nhiều lần khi đang tạo
+
     if(building) return;
 
     building=true;
@@ -1192,9 +1212,15 @@ async function buildTree(){
 
         }
 
+        // Mỗi lần tạo lại đều xáo trộn lại ảnh
+
         photoList=shuffleImages(imagePaths);
 
+        // Chuyển đến cảnh cây thông
+
         go(4);
+
+        // Dựng lại từ đầu
 
         renderTree(photoList);
 
@@ -1227,7 +1253,11 @@ function renderTree(photos){
 
     const area=document.getElementById("photoTree");
 
+    // XÓA CÂY CŨ TRƯỚC KHI TẠO CÂY MỚI
+
     area.innerHTML="";
+
+    // Tổng số ảnh = 44
 
     const rows=[1,3,5,7,8,9,11];
 
@@ -1284,6 +1314,8 @@ function renderTree(photos){
             img.style.top=y+"px";
 
             area.appendChild(img);
+
+            // Ảnh lần lượt bay về vị trí
 
             const currentIndex=index;
 
