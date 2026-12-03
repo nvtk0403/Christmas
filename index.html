@@ -76,11 +76,10 @@ button:disabled{opacity:.55;cursor:wait}
 .fall-photo{position:absolute;width:clamp(43px,6vw,75px);height:clamp(55px,8vw,90px);object-fit:cover;padding:4px;background:#fff;box-shadow:0 5px 18px #0009;animation:fallPhoto linear infinite}
 @keyframes fallPhoto{0%{transform:translateY(-120px) rotate(-15deg)}50%{transform:translateY(50vh) rotate(20deg)}100%{transform:translateY(115vh) rotate(360deg)}}
 
-/* CÂY THÔNG */
+/* CÂY THÔNG - KHÔNG CÓ THÂN CÂY MÀU NÂU */
 #photoTree{position:absolute;inset:0;z-index:12;pointer-events:none}
 .tree-photo{position:absolute;object-fit:cover;padding:3px;background:#fff;border:1px solid #fff8;border-radius:3px;opacity:0;transform:scale(.1) rotate(160deg);transition:opacity .8s,transform 1.2s cubic-bezier(.2,.8,.2,1),filter .4s;filter:drop-shadow(0 0 6px var(--led-color,#ff1744)) drop-shadow(0 0 14px var(--led-color,#ff1744)) drop-shadow(0 0 22px var(--led-color,#ff1744))}
 .tree-realistic{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);height:min(77vh,760px);width:min(64vw,650px);object-fit:contain;z-index:2;opacity:.32;filter:brightness(.72) saturate(1.1) drop-shadow(0 0 28px #b9e5ff66);pointer-events:none}
-.tree-trunk{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);width:clamp(30px,5vw,58px);height:13vh;min-height:55px;border-radius:7px 7px 2px 2px;z-index:9;background:linear-gradient(90deg,#291b18,#8a5738 38%,#4a2b20 70%,#211817);box-shadow:0 0 18px #0009}
 .top-star{position:absolute;top:2.5%;left:50%;transform:translateX(-50%);font-size:clamp(38px,7vw,68px);color:#fff4a3;text-shadow:0 0 15px gold,0 0 40px yellow,0 0 70px white;animation:starLight 1s infinite alternate;z-index:18}
 @keyframes starLight{to{filter:brightness(2);transform:translateX(-50%) scale(1.15)}}
 .santa-flight{position:absolute;top:15%;left:-310px;z-index:35;white-space:nowrap;font-size:clamp(30px,5vw,52px);animation:santaFly 16s linear infinite;pointer-events:none;filter:drop-shadow(0 3px 8px #000)}
@@ -189,7 +188,7 @@ button:disabled{opacity:.55;cursor:wait}
 <div class="snow-layer" id="snow2"></div>
 </section>
 
-<!-- CẢNH 3: 44 ẢNH KỶ NIỆM -->
+<!-- CẢNH 3: 48 ẢNH KỶ NIỆM -->
 <section class="scene" id="scene3">
 <img class="scene-bg" data-realistic="snow" alt="Rừng thông mùa đông">
 <button class="back-btn" onclick="go(2)">← Quay lại thiệp</button>
@@ -211,7 +210,6 @@ button:disabled{opacity:.55;cursor:wait}
 <div class="top-star">★</div>
 <img class="tree-realistic" id="realisticPine" alt="Cành thông thật phủ tuyết">
 <div id="photoTree"></div>
-<div class="tree-trunk" aria-label="Thân cây thông"></div>
 <div class="santa-flight"><span>🦌🦌🎅🛷</span></div>
 <div id="giftContainer"></div>
 <div class="final-text">
@@ -251,12 +249,12 @@ button:disabled{opacity:.55;cursor:wait}
 <span class="volume-value" id="volumeValue">70%</span>
 </div>
 <div class="music-status" id="musicStatus">Nhấn Phát để nghe nhạc Giáng Sinh</div>
-<audio id="audioPlayer" preload="metadata"></audio>
+<audio id="audioPlayer" preload="auto" playsinline></audio>
 </div>
 
 <script>
 /* CẤU HÌNH TÀI NGUYÊN */
-const imagePaths=Array.from({length:44},(_,i)=>`./Gift/${i+1}.jpg`);
+const imagePaths=Array.from({length:48},(_,i)=>`./Gift/${i+1}.jpg`);
 
 const realisticAssets={
 village:["./Realistic/Village.jpg","./Realistic/Village.jpeg","./Realistic/Village.png","./Realistic/Village.webp","./Realistic/Village.pjg"],
@@ -284,7 +282,7 @@ files:["./Music/mariah.mp3"]
 
 const ledColors=["#ff1744","#ff5722","#ffeb3b","#39e75f","#00bfff","#3f51ff","#a020f0"];
 let built=false,building=false,photoList=[],imageResults=null;
-let giftsTimer=null,treeLedTimer=null,currentTrack=0,isPlaying=false,trackCandidateIndex=0;
+let giftsTimer=null,treeLedTimer=null,currentTrack=0,isPlaying=false;
 const audio=document.getElementById("audioPlayer");
 
 /* TÌM ẢNH THEO ĐƯỜNG DẪN DỰ PHÒNG */
@@ -336,53 +334,40 @@ document.getElementById("playButton").textContent=isPlaying?"❚❚ Tạm dừng
 
 function loadTrack(index,autoplay=false){
 currentTrack=(index+tracks.length)%tracks.length;
-trackCandidateIndex=0;
 updateTrackLabel();
 audio.pause();
 isPlaying=false;
 updatePlayButton();
-tryTrackSource(autoplay);
-}
-
-function tryTrackSource(autoplay){
-const list=tracks[currentTrack].files;
-if(trackCandidateIndex>=list.length){
-setMusicStatus("Không tìm thấy MP3. Hãy kiểm tra tên file trong thư mục Music.");
-isPlaying=false;
-updatePlayButton();
-return;
-}
-audio.src=list[trackCandidateIndex++];
-audio.load();
-
-audio.oncanplay=()=>{
-audio.oncanplay=null;
-if(autoplay)playAudio();
-else setMusicStatus("Sẵn sàng phát: "+tracks[currentTrack].title);
-};
-
-audio.onerror=()=>{
 audio.onerror=null;
-tryTrackSource(autoplay);
-};
+audio.oncanplay=null;
+audio.src=tracks[currentTrack].files[0];
+audio.load();
+setMusicStatus("Đang tải: "+tracks[currentTrack].title+"...");
+if(autoplay)playAudio();
 }
 
 function playAudio(){
-if(!audio.src){loadTrack(currentTrack,false);}
-audio.play().then(()=>{
+if(!audio.getAttribute("src")){
+audio.src=tracks[currentTrack].files[0];
+audio.load();
+}
+const playAttempt=audio.play();
+if(playAttempt&&typeof playAttempt.then==="function"){
+playAttempt.then(()=>{
 isPlaying=true;
 updatePlayButton();
-setMusicStatus("Now Playing: "+tracks[currentTrack].title+" – "+tracks[currentTrack].artist);
-}).catch(()=>{
+setMusicStatus("Đang phát: "+tracks[currentTrack].title+" – "+tracks[currentTrack].artist);
+}).catch(error=>{
 isPlaying=false;
 updatePlayButton();
-setMusicStatus("Không phát được. Kiểm tra file MP3 hoặc nhấn Phát lại.");
+console.warn("Không thể phát nhạc:",error);
+setMusicStatus("Chưa phát được. Hãy kiểm tra file MP3 và bấm Phát lại.");
 });
+}
 }
 
 function togglePlayback(){
 if(audio.paused){
-if(!audio.src){loadTrack(currentTrack,true);return;}
 playAudio();
 }else{
 audio.pause();
@@ -399,6 +384,11 @@ function selectTrack(value){loadTrack(Number(value),true);}
 audio.addEventListener("ended",()=>nextTrack());
 audio.addEventListener("play",()=>{isPlaying=true;updatePlayButton();});
 audio.addEventListener("pause",()=>{isPlaying=false;updatePlayButton();});
+audio.addEventListener("error",()=>{
+isPlaying=false;
+updatePlayButton();
+setMusicStatus("Không tải được MP3: "+tracks[currentTrack].files[0]+". Kiểm tra tên file/thư mục Music.");
+});
 
 function toggleMusicPanel(){
 const player=document.getElementById("musicPlayer");
@@ -414,7 +404,7 @@ document.getElementById("musicCollapse").textContent="−";
 /* CHUYỂN CẢNH */
 function startJourney(){
 go(2);
-if(audio.paused)loadTrack(currentTrack,true);
+if(audio.paused)playAudio();
 }
 
 function go(n){
@@ -535,7 +525,7 @@ area.appendChild(img);
 });
 }
 
-/* CÂY THÔNG 44 ẢNH */
+/* CÂY THÔNG 48 ẢNH */
 function randomLedColor(){
 return ledColors[Math.floor(Math.random()*ledColors.length)];
 }
@@ -604,17 +594,18 @@ function renderTree(photos){
 const area=document.getElementById("photoTree");
 area.innerHTML="";
 
-const rows=[1,3,5,7,8,9,11];
-const maxWidth=Math.min(window.innerWidth*.78,650);
-const photoWidth=Math.min(48,maxWidth/13);
+// Tổng số ảnh: 48. Mỗi hàng được căn giữa để tạo dáng tam giác cân.
+const rows=[1,3,5,7,9,11,12];
+const maxWidth=Math.min(window.innerWidth*.86,760);
+const photoWidth=Math.min(50,maxWidth/14);
 const photoHeight=photoWidth*1.16;
-const top=Math.max(55,window.innerHeight*.055);
-const rowHeight=Math.min(photoHeight*1.03,window.innerHeight*.075);
+const top=Math.max(58,window.innerHeight*.055);
+const rowHeight=Math.min(photoHeight*1.08,window.innerHeight*.082);
 
 let index=0;
 
 rows.forEach((count,row)=>{
-const rowWidth=maxWidth*(row+1)/7;
+const rowWidth=maxWidth*(0.22+0.78*row/(rows.length-1));
 
 for(let col=0;col<count;col++){
 if(index>=photos.length)break;
@@ -624,6 +615,7 @@ img.className="tree-photo";
 img.src=photos[index];
 img.alt=`Ảnh kỷ niệm ${index+1}`;
 
+// Căn đối xứng tuyệt đối, kể cả hàng đáy có 12 ảnh.
 const x=count===1?0:-rowWidth/2+col*(rowWidth/(count-1));
 const y=top+row*rowHeight;
 
@@ -639,12 +631,15 @@ const current=index;
 requestAnimationFrame(()=>setTimeout(()=>{
 img.style.opacity="1";
 img.style.transform="translateY(0) scale(1) rotate(0deg)";
-},current*42));
+},current*35));
 
 index++;
 }
 });
 
+if(index!==48){
+console.warn("Số ảnh đã xếp lên cây:",index,"/ 48");
+}
 startTreeLed();
 }
 
