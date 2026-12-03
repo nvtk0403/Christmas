@@ -109,9 +109,13 @@ button:disabled{opacity:.55;cursor:wait}
 .music-controls button{padding:5px 10px;font:12px Arial,sans-serif;min-width:32px}
 .music-controls .play-btn{background:rgba(226,184,117,.24);border-color:#e9c68e}
 .music-select{min-width:0;max-width:135px;flex:1;padding:6px 7px;border:1px solid #ffffff40;border-radius:8px;background:#101e32;color:white;font:11px Arial}
+.volume-controls{display:flex;align-items:center;gap:8px;margin-top:9px;padding:0 2px}
+.volume-controls button{width:29px;height:27px;min-width:29px;padding:0;font:bold 15px Arial,sans-serif;display:grid;place-items:center}
+.volume-slider{flex:1;min-width:55px;height:5px;accent-color:#e9c68e;cursor:pointer}
+.volume-value{width:37px;text-align:right;font:11px Arial,sans-serif;color:#f2d8a4;font-variant-numeric:tabular-nums}
 .music-status{font:10px Arial,sans-serif;color:#ffd5d5;min-height:12px;margin-top:5px}
 .music-player.minimized{width:auto;padding:8px 10px}
-.music-player.minimized .music-meta,.music-player.minimized .music-controls,.music-player.minimized .music-status{display:none}
+.music-player.minimized .music-meta,.music-player.minimized .music-controls,.music-player.minimized .volume-controls,.music-player.minimized .music-status{display:none}
 .music-player.minimized .music-top{cursor:pointer}
 .music-toggle{position:absolute;right:8px;top:7px;border:0;background:transparent;padding:2px 5px;box-shadow:none;font:12px Arial}
 @media(max-width:600px){
@@ -240,6 +244,12 @@ button:disabled{opacity:.55;cursor:wait}
 <option value="2">All I Want...</option>
 </select>
 </div>
+<div class="volume-controls" aria-label="Điều chỉnh âm lượng">
+<button type="button" onclick="changeVolume(-0.1)" aria-label="Giảm âm lượng">−</button>
+<input class="volume-slider" id="volumeSlider" type="range" min="0" max="1" step="0.01" value="0.7" oninput="setVolume(this.value)" aria-label="Mức âm lượng">
+<button type="button" onclick="changeVolume(0.1)" aria-label="Tăng âm lượng">+</button>
+<span class="volume-value" id="volumeValue">70%</span>
+</div>
 <div class="music-status" id="musicStatus">Nhấn Phát để nghe nhạc Giáng Sinh</div>
 <audio id="audioPlayer" preload="metadata"></audio>
 </div>
@@ -258,29 +268,17 @@ const tracks=[
 {
 title:"We Wish You a Merry Christmas",
 artist:"Instrumental Christmas Music",
-files:[
-"./Music/We Wish You a Merry Christmas - Instrumental Christmas Music.mp3",
-"./Music/We Wish You a Merry Christmas.mp3",
-"./Music/We-Wish-You-a-Merry-Christmas.mp3"
-]
+files:["./Music/christmas.mp3"]
 },
 {
 title:"Em Trang Trí",
 artist:"Ngọt",
-files:[
-"./Music/Ngọt - Em Trang Trí.mp3",
-"./Music/Em Trang Trí - Ngọt.mp3",
-"./Music/Em Trang Tri.mp3"
-]
+files:["./Music/em-trang-tri.mp3"]
 },
 {
 title:"All I Want for Christmas Is You",
 artist:"Mariah Carey",
-files:[
-"./Music/Mariah Carey - All I Want for Christmas Is You.mp3",
-"./Music/All I Want for Christmas Is You.mp3",
-"./Music/Mariah-Carey-All-I-Want-for-Christmas-Is-You.mp3"
-]
+files:["./Music/mariah.mp3"]
 }
 ];
 
@@ -318,6 +316,18 @@ document.getElementById("trackSelect").value=String(currentTrack);
 
 function setMusicStatus(message){
 document.getElementById("musicStatus").textContent=message;
+}
+
+/* ĐIỀU CHỈNH ÂM LƯỢNG */
+function setVolume(value){
+const volume=Math.max(0,Math.min(1,Number(value)));
+audio.volume=volume;
+document.getElementById("volumeSlider").value=String(volume);
+document.getElementById("volumeValue").textContent=Math.round(volume*100)+"%";
+}
+
+function changeVolume(amount){
+setVolume(audio.volume+amount);
 }
 
 function updatePlayButton(){
@@ -729,6 +739,8 @@ audio.pause();
 });
 
 /* KHỞI TẠO */
+audio.volume=0.7;
+setVolume(audio.volume);
 updateTrackLabel();
 updatePlayButton();
 loadTrack(0,false);
