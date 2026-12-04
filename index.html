@@ -9,799 +9,1726 @@
 
 <style>
 :root{
---night:#061426;
---gold:#f6d99a;
---red:#b82e48;
+  --night:#061426;
+  --gold:#f6d99a;
+  --red:#b82e48;
 }
+
 *{box-sizing:border-box}
-html,body{width:100%;height:100%;margin:0}
+
+html,body{
+  width:100%;
+  height:100%;
+  margin:0;
+}
+
 body{
-overflow:hidden;background:var(--night);color:#fff;
-font-family:Georgia,"Times New Roman",serif;
+  overflow:hidden;
+  background:var(--night);
+  color:#fff;
+  font-family:Georgia,"Times New Roman",serif;
 }
+
 button{font:inherit}
+
 .scene{
-position:absolute;inset:0;display:none;overflow:hidden;
-isolation:isolate;background:#071426;
+  position:absolute;
+  inset:0;
+  display:none;
+  overflow:hidden;
+  isolation:isolate;
+  background:#071426;
 }
-.scene.active{display:block;animation:sceneIn 1.1s ease both}
+
+.scene.active{
+  display:block;
+  animation:sceneIn 1.1s ease both;
+}
+
 @keyframes sceneIn{
-from{opacity:0;filter:blur(7px);transform:scale(1.018)}
-to{opacity:1;filter:blur(0);transform:scale(1)}
+  from{opacity:0;filter:blur(7px);transform:scale(1.018)}
+  to{opacity:1;filter:blur(0);transform:scale(1)}
 }
+
 .scene-bg{
-position:absolute;inset:0;width:100%;height:100%;
-object-fit:cover;z-index:-5;filter:brightness(.65) saturate(.9);
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:-5;
+  filter:brightness(.65) saturate(.9);
 }
+
 .scene:after{
-content:"";position:absolute;inset:0;z-index:-4;pointer-events:none;
-background:linear-gradient(180deg,rgba(1,8,22,.24),rgba(2,11,24,.10) 42%,rgba(2,10,22,.62));
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-4;
+  pointer-events:none;
+  background:linear-gradient(
+    180deg,
+    rgba(1,8,22,.24),
+    rgba(2,11,24,.10) 42%,
+    rgba(2,10,22,.62)
+  );
 }
-.scene.active .scene-bg{animation:bgDrift 24s ease-in-out infinite alternate}
+
+.scene.active .scene-bg{
+  animation:bgDrift 24s ease-in-out infinite alternate;
+}
+
 @keyframes bgDrift{
-from{transform:scale(1.02)}
-to{transform:scale(1.09) translate3d(-.5%,.3%,0)}
+  from{transform:scale(1.02)}
+  to{transform:scale(1.09) translate3d(-.5%,.3%,0)}
 }
+
 button{
-border:1px solid rgba(255,255,255,.58);border-radius:999px;
-padding:11px 20px;color:#fff;background:rgba(255,255,255,.12);
-backdrop-filter:blur(12px);box-shadow:0 5px 24px #0004;
-cursor:pointer;transition:transform .25s,background .25s,border-color .25s;
+  border:1px solid rgba(255,255,255,.58);
+  border-radius:999px;
+  padding:11px 20px;
+  color:#fff;
+  background:rgba(255,255,255,.12);
+  backdrop-filter:blur(12px);
+  box-shadow:0 5px 24px #0004;
+  cursor:pointer;
+  transition:transform .25s,background .25s,border-color .25s;
 }
-button:hover{transform:translateY(-2px);background:rgba(255,255,255,.25);border-color:#fff}
-button:disabled{opacity:.55;cursor:wait}
-.back-btn{position:absolute;top:18px;left:18px;z-index:100}
+
+button:hover{
+  transform:translateY(-2px);
+  background:rgba(255,255,255,.25);
+  border-color:#fff;
+}
+
+button:disabled{
+  opacity:.55;
+  cursor:wait;
+}
+
+.back-btn{
+  position:absolute;
+  top:18px;
+  left:18px;
+  z-index:100;
+}
+
 .center{
-position:absolute;left:50%;top:75%;transform:translate(-50%,-50%);
-width:min(94%,760px);text-align:center;z-index:30;
+  position:absolute;
+  left:50%;
+  top:75%;
+  transform:translate(-50%,-50%);
+  width:min(94%,760px);
+  text-align:center;
+  z-index:30;
 }
-.first-screen{top:48%;z-index:50}
+
+.first-screen{
+  top:48%;
+  z-index:50;
+}
+
 .red-title{
-color:#ff5369;font-size:clamp(32px,6vw,68px);letter-spacing:1px;
-text-shadow:0 3px 12px #26040b,0 0 22px #ff345d,0 0 55px #d51e4b;
-margin:0 0 16px;animation:titleGlow 3s ease-in-out infinite alternate;
+  color:#ff5369;
+  font-size:clamp(32px,6vw,68px);
+  letter-spacing:1px;
+  text-shadow:
+    0 3px 12px #26040b,
+    0 0 22px #ff345d,
+    0 0 55px #d51e4b;
+  margin:0 0 16px;
+  animation:titleGlow 3s ease-in-out infinite alternate;
 }
+
 @keyframes titleGlow{
-to{filter:brightness(1.25);text-shadow:0 3px 16px #26040b,0 0 32px #ff345d,0 0 75px #d51e4b}
+  to{
+    filter:brightness(1.25);
+    text-shadow:
+      0 3px 16px #26040b,
+      0 0 32px #ff345d,
+      0 0 75px #d51e4b;
+  }
 }
+
 .first-screen p{
-font-size:clamp(15px,2.2vw,21px);color:#fff3d7;
-text-shadow:0 2px 10px #000;margin:0 0 25px;
+  font-size:clamp(15px,2.2vw,21px);
+  color:#fff3d7;
+  text-shadow:0 2px 10px #000;
+  margin:0 0 25px;
 }
+
 .start-button{
-padding:16px 30px;border:1px solid #ffe9b7;color:#482532;
-font-weight:bold;letter-spacing:.5px;
-background:linear-gradient(135deg,#fff0c6,#e6b36f 55%,#b85a54);
-box-shadow:0 0 18px #ffe2a0,0 0 55px #e6a35b88;
-animation:startGlow 2.2s ease-in-out infinite alternate;
+  padding:16px 30px;
+  border:1px solid #ffe9b7;
+  color:#482532;
+  font-weight:bold;
+  letter-spacing:.5px;
+  background:linear-gradient(135deg,#fff0c6,#e6b36f 55%,#b85a54);
+  box-shadow:0 0 18px #ffe2a0,0 0 55px #e6a35b88;
+  animation:startGlow 2.2s ease-in-out infinite alternate;
 }
+
 @keyframes startGlow{
-to{box-shadow:0 0 28px #fff0c5,0 0 75px #e6a35baa;filter:brightness(1.1)}
+  to{
+    box-shadow:0 0 28px #fff0c5,0 0 75px #e6a35baa;
+    filter:brightness(1.1);
+  }
 }
+
 .moon{
-position:absolute;right:11%;top:8%;width:clamp(55px,8vw,100px);
-aspect-ratio:1;border-radius:50%;z-index:-1;
-background:radial-gradient(circle at 35% 35%,#fffef0,#f5edce 65%,#d6d7d0);
-box-shadow:0 0 35px 12px #e7f3ff66,0 0 110px 35px #b7dcff36;
+  position:absolute;
+  right:11%;
+  top:8%;
+  width:clamp(55px,8vw,100px);
+  aspect-ratio:1;
+  border-radius:50%;
+  z-index:-1;
+  background:radial-gradient(circle at 35% 35%,#fffef0,#f5edce 65%,#d6d7d0);
+  box-shadow:0 0 35px 12px #e7f3ff66,0 0 110px 35px #b7dcff36;
 }
-.stars{position:absolute;inset:0;pointer-events:none;z-index:1}
+
+.stars{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:1;
+}
+
 .star{
-position:absolute;color:#fff7d8;animation:twinkle 2.5s ease-in-out infinite alternate;
-text-shadow:0 0 8px white;
+  position:absolute;
+  color:#fff7d8;
+  animation:twinkle 2.5s ease-in-out infinite alternate;
+  text-shadow:0 0 8px white;
 }
+
 @keyframes twinkle{
-from{opacity:.2;transform:scale(.7)}
-to{opacity:1;transform:scale(1.25)}
+  from{opacity:.2;transform:scale(.7)}
+  to{opacity:1;transform:scale(1.25)}
 }
+
 .snow-layer{
-position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:70;
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:70;
 }
+
 .snowflake{
-position:absolute;top:-35px;color:#fff;text-shadow:0 0 8px #d9efff;
-animation:snowFall linear infinite;will-change:transform;
+  position:absolute;
+  top:-35px;
+  color:#fff;
+  text-shadow:0 0 8px #d9efff;
+  animation:snowFall linear infinite;
+  will-change:transform;
 }
+
 @keyframes snowFall{
-0%{transform:translate3d(0,-5vh,0) rotate(0)}
-50%{transform:translate3d(35px,50vh,0) rotate(180deg)}
-100%{transform:translate3d(-25px,110vh,0) rotate(360deg)}
+  0%{transform:translate3d(0,-5vh,0) rotate(0)}
+  50%{transform:translate3d(35px,50vh,0) rotate(180deg)}
+  100%{transform:translate3d(-25px,110vh,0) rotate(360deg)}
 }
+
 .fog{
-position:absolute;inset:auto -10% 0;height:30%;z-index:0;
-pointer-events:none;background:linear-gradient(0deg,rgba(221,239,255,.22),transparent);
-filter:blur(18px);
+  position:absolute;
+  inset:auto -10% 0;
+  height:30%;
+  z-index:0;
+  pointer-events:none;
+  background:linear-gradient(0deg,rgba(221,239,255,.22),transparent);
+  filter:blur(18px);
 }
 
 /* PHONG BÌ VÀ LÁ THƯ */
+
 .mailbox{
-position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);
-width:min(340px,85vw);height:430px;z-index:30;text-align:center;
+  position:absolute;
+  left:50%;
+  top:45%;
+  transform:translate(-50%,-50%);
+  width:min(340px,85vw);
+  height:430px;
+  z-index:30;
+  text-align:center;
 }
+
 .envelope{
-position:absolute;width:100%;height:210px;bottom:65px;cursor:pointer;
-filter:drop-shadow(0 15px 28px #0009);
-transition:transform 1s cubic-bezier(.2,.8,.2,1);
+  position:absolute;
+  width:100%;
+  height:210px;
+  bottom:65px;
+  cursor:pointer;
+  filter:drop-shadow(0 15px 28px #0009);
+  transition:transform 1s cubic-bezier(.2,.8,.2,1);
 }
+
 .env-back{
-position:absolute;inset:0;background:linear-gradient(135deg,#f9e7cc,#d7b993);
-border-radius:8px;
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg,#f9e7cc,#d7b993);
+  border-radius:8px;
 }
+
 .env-front{
-position:absolute;inset:0;background:linear-gradient(135deg,#c83a52,#8f1d38);
-clip-path:polygon(0 0,50% 65%,100% 0,100% 100%,0 100%);
-z-index:4;border-radius:8px;
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg,#c83a52,#8f1d38);
+  clip-path:polygon(0 0,50% 65%,100% 0,100% 100%,0 100%);
+  z-index:4;
+  border-radius:8px;
 }
+
 .env-flap{
-position:absolute;inset:0;background:linear-gradient(135deg,#ffe5c3,#d8ae83);
-clip-path:polygon(0 0,100% 0,50% 62%);
-transform-origin:top;transition:transform .9s ease;z-index:6;
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg,#ffe5c3,#d8ae83);
+  clip-path:polygon(0 0,100% 0,50% 62%);
+  transform-origin:top;
+  transition:transform .9s ease;
+  z-index:6;
 }
+
 .seal{
-position:absolute;left:50%;top:43%;transform:translate(-50%,-50%);
-width:49px;height:49px;border-radius:50%;
-background:radial-gradient(circle at 35% 30%,#ffced0,#bb2947 65%,#75162b);
-display:grid;place-items:center;font-size:25px;
-box-shadow:0 0 20px #ff8298;z-index:8;transition:.5s;
+  position:absolute;
+  left:50%;
+  top:43%;
+  transform:translate(-50%,-50%);
+  width:49px;
+  height:49px;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#ffced0,#bb2947 65%,#75162b);
+  display:grid;
+  place-items:center;
+  font-size:25px;
+  box-shadow:0 0 20px #ff8298;
+  z-index:8;
+  transition:.5s;
 }
+
 .letter-paper{
-position:absolute;left:4%;bottom:5px;width:92%;min-height:265px;
-padding:20px 17px;background:linear-gradient(135deg,#fffaf0,#f1dfc1);
-border:1px solid #dfc79d;border-radius:5px;opacity:0;
-transform:translateY(80px) scale(.75);
-transition:1s cubic-bezier(.2,.8,.2,1);z-index:2;
-box-shadow:0 10px 35px #0006;color:#633d35;text-align:center;cursor:pointer;
+  position:absolute;
+  left:4%;
+  bottom:5px;
+  width:92%;
+  min-height:265px;
+  padding:20px 17px;
+  background:linear-gradient(135deg,#fffaf0,#f1dfc1);
+  border:1px solid #dfc79d;
+  border-radius:5px;
+  opacity:0;
+  transform:translateY(80px) scale(.75);
+  transition:1s cubic-bezier(.2,.8,.2,1);
+  z-index:2;
+  box-shadow:0 10px 35px #0006;
+  color:#633d35;
+  text-align:center;
+  cursor:pointer;
 }
+
 .letter-paper:before{
-content:"";position:absolute;inset:9px;border:1px solid #d9b98b;pointer-events:none;
+  content:"";
+  position:absolute;
+  inset:9px;
+  border:1px solid #d9b98b;
+  pointer-events:none;
 }
+
 .letter-content{display:none}
+
 .letter-cover-hint{
-position:absolute;inset:0;display:flex;flex-direction:column;
-justify-content:center;align-items:center;gap:14px;padding:25px;
-color:#963449;font-size:clamp(17px,4vw,22px);font-weight:bold;
-line-height:1.5;z-index:2;
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:14px;
+  padding:25px;
+  color:#963449;
+  font-size:clamp(17px,4vw,22px);
+  font-weight:bold;
+  line-height:1.5;
+  z-index:2;
 }
+
 .letter-cover-hint span:first-child{font-size:40px}
+
 .letter-cover-hint span:last-child{
-padding:10px 15px;border:1px solid #c9858e;border-radius:25px;background:#fff9;
+  padding:10px 15px;
+  border:1px solid #c9858e;
+  border-radius:25px;
+  background:#fff9;
 }
-.mailbox.open .env-flap{transform:rotateX(180deg);z-index:1}
-.mailbox.open .seal{opacity:0;transform:translate(-50%,-50%) scale(0)}
+
+.mailbox.open .env-flap{
+  transform:rotateX(180deg);
+  z-index:1;
+}
+
+.mailbox.open .seal{
+  opacity:0;
+  transform:translate(-50%,-50%) scale(0);
+}
+
 .mailbox.open .envelope{transform:scale(1.08)}
+
 .mailbox.open .letter-paper{
-opacity:1;transform:translateY(-128px) scale(.96);z-index:9;pointer-events:auto;
+  opacity:1;
+  transform:translateY(-128px) scale(.96);
+  z-index:9;
+  pointer-events:auto;
 }
-.mailbox.open .env-front{z-index:4;pointer-events:none}
+
+.mailbox.open .env-front{
+  z-index:4;
+  pointer-events:none;
+}
+
 .letter-hint{
-position:absolute;bottom:20px;width:100%;color:#fff2d2;font-size:16px;
-text-shadow:0 2px 10px #000;transition:.5s;
+  position:absolute;
+  bottom:20px;
+  width:100%;
+  color:#fff2d2;
+  font-size:16px;
+  text-shadow:0 2px 10px #000;
+  transition:.5s;
 }
+
 .letter-hint.highlight{
-color:#ffd0dc;font-weight:bold;text-shadow:0 0 12px #ff4f91;
-animation:hintGlow 1.5s infinite alternate;
+  color:#ffd0dc;
+  font-weight:bold;
+  text-shadow:0 0 12px #ff4f91;
+  animation:hintGlow 1.5s infinite alternate;
 }
-@keyframes hintGlow{to{transform:scale(1.06);filter:brightness(1.3)}}
+
+@keyframes hintGlow{
+  to{transform:scale(1.06);filter:brightness(1.3)}
+}
+
 .letter-controls{
-position:absolute;bottom:-60px;width:100%;display:flex;
-justify-content:center;flex-wrap:wrap;gap:5px;
+  position:absolute;
+  bottom:-60px;
+  width:100%;
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:5px;
 }
+
 .letter-viewer{
-position:absolute;inset:0;z-index:200;display:none;
-align-items:center;justify-content:center;padding:20px;
-background:rgba(1,8,23,.88);backdrop-filter:blur(10px);
+  position:absolute;
+  inset:0;
+  z-index:200;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  background:rgba(1,8,23,.88);
+  backdrop-filter:blur(10px);
 }
+
 .letter-viewer.active{display:flex}
+
 .letter-viewer-paper{
-position:relative;width:min(650px,94vw);max-height:88vh;overflow-y:auto;
-padding:clamp(35px,5vw,55px);background:linear-gradient(135deg,#fffaf0,#f3dfbd);
-border:3px solid #dfbd8d;border-radius:9px;box-shadow:0 0 55px #ffb8c855;
-color:#633d35;animation:letterZoom .5s ease;
+  position:relative;
+  width:min(650px,94vw);
+  max-height:88vh;
+  overflow-y:auto;
+  padding:clamp(35px,5vw,55px);
+  background:linear-gradient(135deg,#fffaf0,#f3dfbd);
+  border:3px solid #dfbd8d;
+  border-radius:9px;
+  box-shadow:0 0 55px #ffb8c855;
+  color:#633d35;
+  animation:letterZoom .5s ease;
 }
+
 .letter-viewer-paper:before{
-content:"";position:absolute;inset:12px;border:1px solid #d9b98b;pointer-events:none;
+  content:"";
+  position:absolute;
+  inset:12px;
+  border:1px solid #d9b98b;
+  pointer-events:none;
 }
+
 .letter-viewer-paper h2{
-position:relative;text-align:center;color:#a52e40;
-font-size:clamp(24px,5vw,34px);line-height:1.4;margin:5px 0 25px;
+  position:relative;
+  text-align:center;
+  color:#a52e40;
+  font-size:clamp(24px,5vw,34px);
+  line-height:1.4;
+  margin:5px 0 25px;
 }
+
 .letter-viewer-paper p{
-position:relative;font-size:clamp(17px,3.2vw,21px);
-line-height:1.9;margin:15px 0;text-align:left;
+  position:relative;
+  font-size:clamp(17px,3.2vw,21px);
+  line-height:1.9;
+  margin:15px 0;
+  text-align:left;
 }
+
 .letter-viewer-paper .signature{
-text-align:right;color:#a52e40;font-size:clamp(19px,4vw,24px);
-font-weight:bold;margin-top:25px;
+  text-align:right;
+  color:#a52e40;
+  font-size:clamp(19px,4vw,24px);
+  font-weight:bold;
+  margin-top:25px;
 }
+
 .letter-close{
-position:absolute;top:12px;right:12px;z-index:5;
-width:42px;height:42px;padding:0;background:#8f253c;font-size:22px;
+  position:absolute;
+  top:12px;
+  right:12px;
+  z-index:5;
+  width:42px;
+  height:42px;
+  padding:0;
+  background:#8f253c;
+  font-size:22px;
 }
+
 @keyframes letterZoom{
-from{opacity:0;transform:scale(.7) translateY(30px)}
-to{opacity:1;transform:scale(1) translateY(0)}
+  from{opacity:0;transform:scale(.7) translateY(30px)}
+  to{opacity:1;transform:scale(1) translateY(0)}
 }
 
 /* ẢNH KỶ NIỆM RƠI */
-#fallingPhotos{position:absolute;inset:0;pointer-events:none;z-index:3}
+
+#fallingPhotos{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:3;
+}
+
 .fall-photo{
-position:absolute;width:clamp(43px,6vw,75px);height:clamp(55px,8vw,90px);
-object-fit:cover;padding:4px;background:#fff;box-shadow:0 5px 18px #0009;
-animation:fallPhoto linear infinite;
+  position:absolute;
+  width:clamp(43px,6vw,75px);
+  height:clamp(55px,8vw,90px);
+  object-fit:cover;
+  padding:4px;
+  background:#fff;
+  box-shadow:0 5px 18px #0009;
+  animation:fallPhoto linear infinite;
 }
+
 @keyframes fallPhoto{
-0%{transform:translateY(-120px) rotate(-15deg)}
-50%{transform:translateY(50vh) rotate(20deg)}
-100%{transform:translateY(115vh) rotate(360deg)}
+  0%{transform:translateY(-120px) rotate(-15deg)}
+  50%{transform:translateY(50vh) rotate(20deg)}
+  100%{transform:translateY(115vh) rotate(360deg)}
 }
 
-/* CÂY THÔNG VÀ QUẢ CHÂU ẢNH */
-.tree-realistic{
-position:absolute;left:50%;top:49%;transform:translate(-50%,-50%);
-height:min(94vh,1000px);width:min(88vw,900px);
-object-fit:contain;z-index:4;opacity:.98;
-filter:brightness(.96) saturate(1.12) drop-shadow(0 0 28px #b9e5ff88);
-pointer-events:none;
-}
+/* CÂY THÔNG GHÉP TỪ 50 ẢNH */
+
 #photoTree{
-position:absolute;inset:0;z-index:12;pointer-events:none;
+  position:absolute;
+  inset:0;
+  z-index:12;
+  pointer-events:none;
+  overflow:hidden;
 }
 
-/* Mỗi ảnh là một quả châu */
-.photo-bauble{
-position:absolute;
-display:block;
-border-radius:50%;
-transform:scale(.1) rotate(-35deg);
-opacity:0;
-transition:opacity .7s ease,transform .9s cubic-bezier(.2,.8,.2,1),filter .4s;
-filter:drop-shadow(0 0 5px var(--led-color,#ff1744))
-       drop-shadow(0 0 12px var(--led-color,#ff1744));
+/* Mỗi ảnh là một quả châu tròn */
+
+.tree-photo{
+  position:absolute;
+  display:block;
+  object-fit:cover;
+  border-radius:50%;
+  padding:3px;
+  background:
+    linear-gradient(135deg,#fff6d5,#d9a64b 45%,#fff0b5 70%,#a96a28);
+  border:1px solid #fff0bd;
+  opacity:0;
+  transform:scale(.1) rotate(160deg);
+  transition:
+    opacity .8s ease,
+    transform 1.1s cubic-bezier(.2,.8,.2,1),
+    filter .4s ease;
+  z-index:8;
+  box-shadow:
+    0 0 5px var(--led-color,#ff1744),
+    0 0 12px var(--led-color,#ff1744),
+    0 0 23px rgba(255,255,255,.2);
 }
-.photo-bauble.show{
-opacity:1;transform:scale(1) rotate(var(--tilt,0deg));
+
+/* Viền sáng như quả châu thật */
+
+.tree-photo:after{
+  content:"";
+  position:absolute;
+  inset:3px;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.5);
+  pointer-events:none;
 }
-.photo-bauble img{
-display:block;width:100%;height:100%;object-fit:cover;
-border-radius:50%;border:3px solid #f8df9b;
-box-shadow:inset 0 0 0 2px #fff,0 0 0 2px #9c6729,0 4px 10px #0009;
-background:#fff;
-}
-.photo-bauble:before{
-content:"";position:absolute;left:50%;top:-9px;
-width:2px;height:10px;background:linear-gradient(#fff2bf,#b88942);
-transform:translateX(-50%);z-index:2;
-}
-.photo-bauble:after{
-content:"";position:absolute;left:50%;top:-12px;
-width:8px;height:5px;border:1px solid #ffe5a1;
-border-radius:3px 3px 1px 1px;background:#c99a4b;
-transform:translateX(-50%);z-index:3;
-}
-.photo-bauble:nth-child(3n) img{border-color:#fff0c7}
-.photo-bauble:nth-child(4n) img{border-color:#e9b7a5}
-.photo-bauble:nth-child(5n) img{border-color:#f7e7e4}
 
 .top-star{
-position:absolute;top:1.5%;left:50%;transform:translateX(-50%);
-font-size:clamp(27px,4.5vw,46px);line-height:1;color:#fff4a3;
-text-shadow:0 0 15px gold,0 0 40px yellow,0 0 70px white;
-animation:starLight 1s infinite alternate;z-index:18;pointer-events:none;
+  position:absolute;
+  top:2%;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:clamp(32px,5vw,55px);
+  line-height:1;
+  color:#fff4a3;
+  text-shadow:0 0 15px gold,0 0 40px yellow,0 0 70px white;
+  animation:starLight 1s infinite alternate;
+  z-index:18;
+  pointer-events:none;
 }
+
 @keyframes starLight{
-to{filter:brightness(2);transform:translateX(-50%) scale(1.15)}
+  to{
+    filter:brightness(2);
+    transform:translateX(-50%) scale(1.15);
+  }
 }
+
+/* Thân cây nhỏ ở phía dưới */
+
+.tree-trunk{
+  position:absolute;
+  left:50%;
+  bottom:5%;
+  transform:translateX(-50%);
+  width:clamp(30px,5vw,55px);
+  height:clamp(55px,9vh,90px);
+  border-radius:5px 5px 2px 2px;
+  background:linear-gradient(90deg,#4a2616,#9b6035 45%,#4a2616);
+  box-shadow:0 0 15px #0008;
+  z-index:5;
+  pointer-events:none;
+}
+
+.tree-base-glow{
+  position:absolute;
+  left:50%;
+  bottom:3%;
+  transform:translateX(-50%);
+  width:min(70vw,500px);
+  height:35px;
+  border-radius:50%;
+  background:radial-gradient(ellipse,#b9e8ff55,transparent 70%);
+  filter:blur(10px);
+  z-index:4;
+  pointer-events:none;
+}
+
 .santa-flight{
-position:absolute;top:15%;left:-310px;z-index:35;white-space:nowrap;
-font-size:clamp(30px,5vw,52px);animation:santaFly 16s linear infinite;
-pointer-events:none;filter:drop-shadow(0 3px 8px #000);
+  position:absolute;
+  top:15%;
+  left:-310px;
+  z-index:35;
+  white-space:nowrap;
+  font-size:clamp(30px,5vw,52px);
+  animation:santaFly 16s linear infinite;
+  pointer-events:none;
+  filter:drop-shadow(0 3px 8px #000);
 }
+
 @keyframes santaFly{
-0%{left:-310px;transform:translateY(0)}
-25%{transform:translateY(-22px)}
-50%{transform:translateY(5px)}
-75%{transform:translateY(-20px)}
-100%{left:110%;transform:translateY(0)}
+  0%{left:-310px;transform:translateY(0)}
+  25%{transform:translateY(-22px)}
+  50%{transform:translateY(5px)}
+  75%{transform:translateY(-20px)}
+  100%{left:110%;transform:translateY(0)}
 }
-#giftContainer{position:absolute;inset:0;z-index:40;pointer-events:none}
+
+/* QUÀ GIÁNG SINH */
+
+#giftContainer{
+  position:absolute;
+  inset:0;
+  z-index:40;
+  pointer-events:none;
+}
+
 .flying-gift{
-position:absolute;font-size:35px;cursor:pointer;pointer-events:auto;
-animation:giftDrop 3.4s ease-in forwards;filter:drop-shadow(0 0 12px gold);
+  position:absolute;
+  font-size:35px;
+  cursor:pointer;
+  pointer-events:auto;
+  animation:giftDrop 3.4s ease-in forwards;
+  filter:drop-shadow(0 0 12px gold);
 }
+
 @keyframes giftDrop{
-0%{transform:translateY(0) rotate(0) scale(.6);opacity:0}
-10%{opacity:1}
-100%{transform:translateY(75vh) rotate(400deg) scale(1);opacity:1}
+  0%{transform:translateY(0) rotate(0) scale(.6);opacity:0}
+  10%{opacity:1}
+  100%{transform:translateY(75vh) rotate(400deg) scale(1);opacity:1}
 }
+
 .gift-particle{
-position:absolute;pointer-events:none;font-size:20px;
-animation:particleBurst 1.5s ease-out forwards;
+  position:absolute;
+  pointer-events:none;
+  font-size:20px;
+  animation:particleBurst 1.5s ease-out forwards;
 }
+
 @keyframes particleBurst{
-0%{transform:translate(0,0) scale(.3);opacity:1}
-100%{transform:translate(var(--dx),var(--dy)) scale(1.5);opacity:0}
+  0%{transform:translate(0,0) scale(.3);opacity:1}
+  100%{transform:translate(var(--dx),var(--dy)) scale(1.5);opacity:0}
 }
+
 .gift-flash{
-position:absolute;width:20px;height:20px;border-radius:50%;
-background:#fff8b0;box-shadow:0 0 20px 15px #fff5a0,0 0 70px 35px #ffd36c;
-transform:translate(-50%,-50%) scale(.1);
-animation:flashBurst .7s ease-out forwards;pointer-events:none;
+  position:absolute;
+  width:20px;
+  height:20px;
+  border-radius:50%;
+  background:#fff8b0;
+  box-shadow:0 0 20px 15px #fff5a0,0 0 70px 35px #ffd36c;
+  transform:translate(-50%,-50%) scale(.1);
+  animation:flashBurst .7s ease-out forwards;
+  pointer-events:none;
 }
+
 @keyframes flashBurst{
-to{transform:translate(-50%,-50%) scale(3);opacity:0}
+  to{transform:translate(-50%,-50%) scale(3);opacity:0}
 }
-.final-text{
-position:absolute;bottom:1.5%;left:50%;transform:translateX(-50%);
-text-align:center;width:min(96%,900px);z-index:45;
-text-shadow:0 2px 12px #000,0 0 12px #fff8;pointer-events:none;
-}
-.final-text h1{font-size:clamp(21px,4vw,39px);margin:4px;color:#ffe8b8}
-.final-text p{font-size:clamp(10px,1.4vw,14px);margin:4px;color:#fff5d5}
-.final-text .love{color:#ff718c;font-size:17px}
+
 .error-message{
-position:absolute;top:65px;left:50%;transform:translateX(-50%);
-background:#8c2539;color:white;padding:10px 15px;border-radius:10px;
-font:13px Arial;z-index:110;display:none;max-width:90%;text-align:center;
+  position:absolute;
+  top:65px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#8c2539;
+  color:white;
+  padding:10px 15px;
+  border-radius:10px;
+  font:13px Arial;
+  z-index:110;
+  display:none;
+  max-width:90%;
+  text-align:center;
 }
 
 /* RESPONSIVE */
+
 @media(max-width:600px){
-.moon{right:9%;top:7%}
-.mailbox{top:42%}
-.mailbox.open .envelope{transform:scale(1.03)}
-.mailbox.open .letter-paper{transform:translateY(-122px) scale(.92)}
-.letter-paper{min-height:250px;padding:17px 14px}
-.letter-viewer{padding:12px}
-.letter-viewer-paper{width:96vw;max-height:90vh;padding:40px 23px 30px}
-.letter-viewer-paper p{font-size:17px;line-height:1.8}
-.tree-realistic{width:115vw;height:91vh;top:47%}
-.final-text{bottom:2%;padding-bottom:65px}
-.photo-bauble img{border-width:2px}
+
+  .moon{
+    right:9%;
+    top:7%;
+  }
+
+  .mailbox{top:42%}
+
+  .mailbox.open .envelope{transform:scale(1.03)}
+
+  .mailbox.open .letter-paper{
+    transform:translateY(-122px) scale(.92);
+  }
+
+  .letter-paper{
+    min-height:250px;
+    padding:17px 14px;
+  }
+
+  .letter-viewer{padding:12px}
+
+  .letter-viewer-paper{
+    width:96vw;
+    max-height:90vh;
+    padding:40px 23px 30px;
+  }
+
+  .letter-viewer-paper p{
+    font-size:17px;
+    line-height:1.8;
+  }
+
+  .tree-trunk{bottom:4%}
 }
+
 @media(max-height:650px){
-.first-screen{top:46%}
-.mailbox{top:44%;transform:translate(-50%,-50%) scale(.82)}
-.mailbox.open .letter-paper{transform:translateY(-130px) scale(.95)}
-.tree-realistic{height:88vh}
+
+  .first-screen{top:46%}
+
+  .mailbox{
+    top:44%;
+    transform:translate(-50%,-50%) scale(.82);
+  }
+
+  .mailbox.open .letter-paper{
+    transform:translateY(-130px) scale(.95);
+  }
 }
+
 @media(prefers-reduced-motion:reduce){
-*,*:before,*:after{
-animation-duration:.01ms!important;animation-iteration-count:1!important;
-scroll-behavior:auto!important;transition-duration:.01ms!important;
-}
+
+  *,*:before,*:after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    scroll-behavior:auto!important;
+    transition-duration:.01ms!important;
+  }
 }
 </style>
 </head>
 
 <body>
 
+<!-- CẢNH 1: LÀNG TUYẾT -->
+
 <section class="scene active" id="scene1">
-<img class="scene-bg" data-realistic="village" alt="Làng phủ tuyết trong đêm Giáng Sinh">
-<div class="moon"></div><div class="stars" id="stars1"></div><div class="fog"></div>
-<div class="center first-screen">
-<h1 class="red-title">🎄 Merry Christmas 🎄</h1>
-<p>Một món quà nhỏ dành riêng cho Yến Nhi...</p>
-<button class="start-button" onclick="startJourney()">Bắt đầu hành trình ✨</button>
-</div>
-<div class="snow-layer" id="snow1"></div>
+
+  <img class="scene-bg" data-realistic="village" alt="Làng phủ tuyết trong đêm Giáng Sinh">
+
+  <div class="moon"></div>
+  <div class="stars" id="stars1"></div>
+  <div class="fog"></div>
+
+  <div class="center first-screen">
+
+    <h1 class="red-title">🎄 Merry Christmas 🎄</h1>
+
+    <p>Một món quà nhỏ dành riêng cho Yến Nhi...</p>
+
+    <button class="start-button" onclick="startJourney()">
+      Bắt đầu hành trình ✨
+    </button>
+
+  </div>
+
+  <div class="snow-layer" id="snow1"></div>
+
 </section>
+
+
+<!-- CẢNH 2: PHONG BÌ VÀ LÁ THƯ -->
 
 <section class="scene" id="scene2">
-<img class="scene-bg" data-realistic="snow" alt="Rừng thông phủ tuyết">
-<button class="back-btn" onclick="go(1)">← Quay lại</button>
-<div class="moon"></div><div class="stars" id="stars2"></div><div class="fog"></div>
-<div class="mailbox" id="mailbox">
-<div class="envelope" onclick="openLetter()">
-<div class="env-back"></div>
-<div class="letter-paper" id="originalLetter" onclick="openLetterViewer(event)" title="Bấm để xem nội dung">
-<div class="letter-cover-hint"><span>💌</span><span>BẤM VÀO ĐỂ XEM NỘI DUNG</span></div>
-<div class="letter-content">
-<h2>Gửi Yến Nhi, ❤️</h2>
-<p>Chúc Yến Nhi sẽ có một mùa Giáng Sinh an lành, hạnh phúc và tràn ngập tiếng cười.</p>
-<p>Chúc Yến Nhi luôn xinh đẹp, gặp thật nhiều may mắn và có một năm tiếp theo thật tuyệt vời.</p>
-<p>Mong rằng những điều tốt đẹp nhất sẽ luôn đến với Yến Nhi.</p>
-<p class="signature">Merry Christmas, ❤️</p>
-</div>
-</div>
-<div class="env-flap"></div><div class="env-front"></div><div class="seal">❤️</div>
-</div>
-<div class="letter-hint" id="letterHint">💌 Một bức thư dành riêng cho Yến Nhi</div>
-<div class="letter-controls">
-<button onclick="openLetter()">Mở phong bì 💌</button>
-<button onclick="go(3)">Tiếp tục ✨</button>
-</div>
-</div>
-<div class="letter-viewer" id="letterViewer" onclick="closeLetterViewer()">
-<button class="letter-close" onclick="closeLetterViewer()" aria-label="Đóng thư">×</button>
-<div class="letter-viewer-paper" id="letterViewerPaper" onclick="event.stopPropagation()"></div>
-</div>
-<div class="snow-layer" id="snow2"></div>
+
+  <img class="scene-bg" data-realistic="snow" alt="Rừng thông phủ tuyết">
+
+  <button class="back-btn" onclick="go(1)">← Quay lại</button>
+
+  <div class="moon"></div>
+  <div class="stars" id="stars2"></div>
+  <div class="fog"></div>
+
+  <div class="mailbox" id="mailbox">
+
+    <div class="envelope" onclick="openLetter()">
+
+      <div class="env-back"></div>
+
+      <div class="letter-paper" id="originalLetter" onclick="openLetterViewer(event)" title="Bấm để xem nội dung">
+
+        <div class="letter-cover-hint">
+          <span>💌</span>
+          <span>BẤM VÀO ĐỂ XEM NỘI DUNG</span>
+        </div>
+
+        <div class="letter-content">
+
+          <h2>Gửi Yến Nhi, ❤️</h2>
+
+          <p>
+            Chúc Yến Nhi sẽ có một mùa Giáng Sinh an lành,
+            hạnh phúc và tràn ngập tiếng cười.
+          </p>
+
+          <p>
+            Chúc Yến Nhi luôn xinh đẹp, gặp thật nhiều may mắn
+            và có một năm tiếp theo thật tuyệt vời.
+          </p>
+
+          <p>
+            Mong rằng những điều tốt đẹp nhất sẽ luôn đến với Yến Nhi.
+          </p>
+
+          <p class="signature">Merry Christmas, ❤️</p>
+
+        </div>
+      </div>
+
+      <div class="env-flap"></div>
+      <div class="env-front"></div>
+      <div class="seal">❤️</div>
+
+    </div>
+
+    <div class="letter-hint" id="letterHint">
+      💌 Một bức thư dành riêng cho Yến Nhi
+    </div>
+
+    <div class="letter-controls">
+
+      <button onclick="openLetter()">Mở phong bì 💌</button>
+
+      <button onclick="go(3)">Tiếp tục ✨</button>
+
+    </div>
+
+  </div>
+
+  <div class="letter-viewer" id="letterViewer" onclick="closeLetterViewer()">
+
+    <button class="letter-close" onclick="closeLetterViewer()" aria-label="Đóng thư">×</button>
+
+    <div class="letter-viewer-paper" id="letterViewerPaper" onclick="event.stopPropagation()"></div>
+
+  </div>
+
+  <div class="snow-layer" id="snow2"></div>
+
 </section>
+
+
+<!-- CẢNH 3: 50 ẢNH KỶ NIỆM -->
 
 <section class="scene" id="scene3">
-<img class="scene-bg" data-realistic="snow" alt="Rừng thông mùa đông">
-<button class="back-btn" onclick="go(2)">← Quay lại thiệp</button>
-<div class="moon"></div><div class="stars" id="stars3"></div>
-<div id="fallingPhotos"></div>
-<div class="center" style="top:86%">
-<p style="font-size:clamp(16px,2.5vw,22px);text-shadow:0 2px 12px #000">Những khoảnh khắc được lưu giữ...</p>
-<button id="treeButton" onclick="buildTree()" style="font-size:23px;background:#ffffff20;box-shadow:0 0 22px #fff5">✨ 🎄 ✨</button>
-</div>
-<div class="error-message" id="error3"></div>
-<div class="snow-layer" id="snow3"></div>
+
+  <img class="scene-bg" data-realistic="snow" alt="Rừng thông mùa đông">
+
+  <button class="back-btn" onclick="go(2)">← Quay lại thiệp</button>
+
+  <div class="moon"></div>
+  <div class="stars" id="stars3"></div>
+
+  <div id="fallingPhotos"></div>
+
+  <div class="center" style="top:86%">
+
+    <p style="font-size:clamp(16px,2.5vw,22px);text-shadow:0 2px 12px #000">
+      Những khoảnh khắc được lưu giữ...
+    </p>
+
+    <button id="treeButton" onclick="buildTree()" style="font-size:23px;background:#ffffff20;box-shadow:0 0 22px #fff5">
+      ✨ 🎄 ✨
+    </button>
+
+  </div>
+
+  <div class="error-message" id="error3"></div>
+
+  <div class="snow-layer" id="snow3"></div>
+
 </section>
+
+
+<!-- CẢNH 4: CÂY THÔNG TẠO TỪ 50 ẢNH -->
 
 <section class="scene" id="scene4">
-<img class="scene-bg" data-realistic="snow" alt="Rừng thông tuyết đêm">
-<button class="back-btn" onclick="go(3)">← Quay lại ảnh</button>
-<div class="moon"></div><div class="stars" id="stars4"></div>
-<div class="top-star">★</div>
-<img class="tree-realistic" id="realisticPine" alt="Cây thông Giáng Sinh">
-<div id="photoTree"></div>
-<div class="santa-flight"><span>🦌🦌🎅🛷</span></div>
-<div id="giftContainer"></div>
-<div class="final-text">
-<h1>🎄 Merry Christmas 🎄</h1>
-<p>Chúc Yến Nhi có một mùa Giáng Sinh thật an lành và hạnh phúc.</p>
-<p>Mong Yến Nhi luôn vui vẻ, luôn mỉm cười và gặp thật nhiều điều tốt đẹp.</p>
-<p>Cảm ơn Yến Nhi vì đã xuất hiện trong những kỷ niệm tuyệt đẹp này.</p>
-<p class="love">love u ❤️</p>
-</div>
-<div class="snow-layer" id="snow4"></div>
+
+  <img class="scene-bg" data-realistic="snow" alt="Rừng thông tuyết đêm">
+
+  <button class="back-btn" onclick="go(3)">← Quay lại ảnh</button>
+
+  <div class="moon"></div>
+  <div class="stars" id="stars4"></div>
+
+  <div class="top-star">★</div>
+
+  <div class="tree-base-glow"></div>
+  <div class="tree-trunk"></div>
+
+  <div id="photoTree"></div>
+
+  <div class="santa-flight">
+    <span>🦌🦌🎅🛷</span>
+  </div>
+
+  <div id="giftContainer"></div>
+
+  <div class="snow-layer" id="snow4"></div>
+
 </section>
 
+
 <script>
-/* TÀI NGUYÊN */
-const imagePaths=Array.from({length:50},(_,i)=>`./Gift/${i+1}.jpg`);
 
-const realisticAssets={
-village:[
-"./Realistic/Village.jpg","./Realistic/Village.jpeg",
-"./Realistic/Village.png","./Realistic/Village.webp","./Realistic/Village.pjg"
-],
-snow:[
-"./Realistic/Snow.jpg","./Realistic/Snow.jpeg",
-"./Realistic/Snow.png","./Realistic/Snow.webp","./Realistic/Snow.pjg"
-],
-pine:[
-"./Realistic/Pine Tree.jpg","./Realistic/Pine Tree.jpeg",
-"./Realistic/Pine Tree.png","./Realistic/Pine Tree.webp","./Realistic/Pine Tree.pjg"
-]
-};
+/* CẤU HÌNH TÀI NGUYÊN */
 
-const ledColors=["#ff1744","#ff5722","#ffeb3b","#39e75f","#00bfff","#3f51ff","#a020f0"];
-let built=false,building=false,photoList=[],imageResults=null;
-let giftsTimer=null,treeLedTimer=null,resizeTimer=null;
+const TOTAL_PHOTOS=50;
 
-function setImageWithFallback(img,paths,onFail){
-let index=0;
-const tryNext=()=>{
-if(index>=paths.length){if(onFail)onFail();return}
-img.onerror=()=>{index++;tryNext()};
-img.onload=()=>{img.dataset.loaded="true"};
-img.src=paths[index++];
-};
-tryNext();
-}
+const imageExtensions=["jpg","jpeg","png","webp"];
 
-document.querySelectorAll("[data-realistic]").forEach(img=>{
-const key=img.dataset.realistic;
-setImageWithFallback(img,realisticAssets[key],()=>console.warn("Không tìm thấy ảnh nền:",key));
-});
-
-setImageWithFallback(
-document.getElementById("realisticPine"),
-realisticAssets.pine,
-()=>console.warn("Không tìm thấy ảnh Realistic/Pine Tree")
+const imagePaths=Array.from(
+  {length:TOTAL_PHOTOS},
+  (_,i)=>`./Gift/${i+1}`
 );
 
-function startJourney(){go(2)}
+const realisticAssets={
+
+  village:[
+    "./Realistic/Village.jpg",
+    "./Realistic/Village.jpeg",
+    "./Realistic/Village.png",
+    "./Realistic/Village.webp",
+    "./Realistic/Village.pjg"
+  ],
+
+  snow:[
+    "./Realistic/Snow 2.jpg",
+    "./Realistic/Snow 2.jpeg",
+    "./Realistic/Snow 2.png",
+    "./Realistic/Snow 2.webp",
+    "./Realistic/Snow 2.pjg"
+  ]
+
+};
+
+const ledColors=[
+  "#ff1744",
+  "#ff5722",
+  "#ffeb3b",
+  "#39e75f",
+  "#00bfff",
+  "#3f51ff",
+  "#a020f0"
+];
+
+let built=false;
+let building=false;
+let photoList=[];
+let imageResults=null;
+
+let giftsTimer=null;
+let treeLedTimer=null;
+let resizeTimer=null;
+
+
+/* TÌM ẢNH THEO ĐƯỜNG DẪN DỰ PHÒNG */
+
+function setImageWithFallback(img,paths,onFail){
+
+  let index=0;
+
+  const tryNext=()=>{
+
+    if(index>=paths.length){
+      if(onFail)onFail();
+      return;
+    }
+
+    img.onerror=()=>{
+      index++;
+      tryNext();
+    };
+
+    img.onload=()=>{
+      img.dataset.loaded="true";
+    };
+
+    img.src=paths[index++];
+
+  };
+
+  tryNext();
+
+}
+
+
+/* TẢI ẢNH NỀN */
+
+document.querySelectorAll("[data-realistic]").forEach(img=>{
+
+  const key=img.dataset.realistic;
+
+  setImageWithFallback(
+    img,
+    realisticAssets[key],
+    ()=>console.warn("Không tìm thấy ảnh nền:",key)
+  );
+
+});
+
+
+/* TÌM ĐỊNH DẠNG ẢNH CỦA 50 TẤM */
+
+function findPhoto(number){
+
+  return new Promise(resolve=>{
+
+    let extIndex=0;
+
+    const img=new Image();
+
+    const tryNext=()=>{
+
+      if(extIndex>=imageExtensions.length){
+        resolve({number,ok:false,src:null});
+        return;
+      }
+
+      const src=`./Gift/${number}.${imageExtensions[extIndex]}`;
+
+      extIndex++;
+
+      img.onload=()=>{
+        resolve({number,ok:true,src});
+      };
+
+      img.onerror=tryNext;
+
+      img.src=src;
+
+    };
+
+    tryNext();
+
+  });
+
+}
+
+
+async function checkAllImages(){
+
+  if(imageResults)return imageResults;
+
+  imageResults=await Promise.all(
+    Array.from(
+      {length:TOTAL_PHOTOS},
+      (_,i)=>findPhoto(i+1)
+    )
+  );
+
+  return imageResults;
+
+}
+
+
+/* CHUYỂN CẢNH */
+
+function startJourney(){
+  go(2);
+}
 
 function go(n){
-closeLetterViewer();
-document.querySelectorAll(".scene").forEach(scene=>scene.classList.remove("active"));
-document.getElementById("scene"+n).classList.add("active");
-if(n===3)showFallingPhotos();
-if(n===4){
-startGifts();
-if(document.querySelector("#photoTree .photo-bauble"))startTreeLed();
-}else{
-stopGifts();stopTreeLed();
-}
+
+  closeLetterViewer();
+
+  document.querySelectorAll(".scene").forEach(scene=>{
+    scene.classList.remove("active");
+  });
+
+  document.getElementById("scene"+n).classList.add("active");
+
+  if(n===3){
+    showFallingPhotos();
+  }
+
+  if(n===4){
+
+    startGifts();
+
+    if(document.querySelector("#photoTree .tree-photo")){
+      startTreeLed();
+    }
+
+  }else{
+
+    stopGifts();
+    stopTreeLed();
+
+  }
+
 }
 
+
+/* PHONG BÌ VÀ LÁ THƯ */
+
 function openLetter(){
-document.getElementById("mailbox").classList.add("open");
-const hint=document.getElementById("letterHint");
-hint.textContent="✨ Dành tặng riêng cho Yến Nhi ❤️";
-hint.classList.add("highlight");
+
+  document.getElementById("mailbox").classList.add("open");
+
+  const hint=document.getElementById("letterHint");
+
+  hint.textContent="✨ Dành tặng riêng cho Yến Nhi ❤️";
+
+  hint.classList.add("highlight");
+
 }
 
 function openLetterViewer(event){
-if(event)event.stopPropagation();
-openLetter();
-const content=document.querySelector("#originalLetter .letter-content");
-document.getElementById("letterViewerPaper").innerHTML=content.innerHTML;
-document.getElementById("letterViewer").classList.add("active");
+
+  if(event)event.stopPropagation();
+
+  openLetter();
+
+  const content=document.querySelector("#originalLetter .letter-content");
+
+  document.getElementById("letterViewerPaper").innerHTML=content.innerHTML;
+
+  document.getElementById("letterViewer").classList.add("active");
+
 }
 
 function closeLetterViewer(){
-document.getElementById("letterViewer").classList.remove("active");
+
+  document.getElementById("letterViewer").classList.remove("active");
+
 }
 
 document.addEventListener("keydown",event=>{
-if(event.key==="Escape")closeLetterViewer();
+
+  if(event.key==="Escape"){
+    closeLetterViewer();
+  }
+
 });
 
+
+/* TUYẾT RƠI */
+
 function createSnow(id,amount){
-const area=document.getElementById(id);
-for(let i=0;i<amount;i++){
-const flake=document.createElement("span");
-flake.className="snowflake";
-flake.textContent=Math.random()>.52?"❄":"·";
-flake.style.left=Math.random()*100+"%";
-flake.style.fontSize=(6+Math.random()*17)+"px";
-flake.style.opacity=.25+Math.random()*.7;
-flake.style.animationDuration=(6+Math.random()*12)+"s";
-flake.style.animationDelay=(-Math.random()*16)+"s";
-area.appendChild(flake);
+
+  const area=document.getElementById(id);
+
+  for(let i=0;i<amount;i++){
+
+    const flake=document.createElement("span");
+
+    flake.className="snowflake";
+
+    flake.textContent=Math.random()>.52?"❄":"·";
+
+    flake.style.left=Math.random()*100+"%";
+
+    flake.style.fontSize=(6+Math.random()*17)+"px";
+
+    flake.style.opacity=.25+Math.random()*.7;
+
+    flake.style.animationDuration=(6+Math.random()*12)+"s";
+
+    flake.style.animationDelay=(-Math.random()*16)+"s";
+
+    area.appendChild(flake);
+
+  }
+
 }
-}
-["snow1","snow2","snow3","snow4"].forEach(id=>createSnow(id,125));
+
+["snow1","snow2","snow3","snow4"].forEach(id=>{
+  createSnow(id,125);
+});
+
+
+/* SAO TRÊN BẦU TRỜI */
 
 function createStars(id,amount){
-const area=document.getElementById(id);
-for(let i=0;i<amount;i++){
-const star=document.createElement("span");
-star.className="star";star.textContent="✦";
-star.style.left=Math.random()*100+"%";
-star.style.top=Math.random()*72+"%";
-star.style.fontSize=(5+Math.random()*12)+"px";
-star.style.animationDelay=Math.random()*4+"s";
-area.appendChild(star);
+
+  const area=document.getElementById(id);
+
+  for(let i=0;i<amount;i++){
+
+    const star=document.createElement("span");
+
+    star.className="star";
+
+    star.textContent="✦";
+
+    star.style.left=Math.random()*100+"%";
+
+    star.style.top=Math.random()*72+"%";
+
+    star.style.fontSize=(5+Math.random()*12)+"px";
+
+    star.style.animationDelay=Math.random()*4+"s";
+
+    area.appendChild(star);
+
+  }
+
 }
-}
+
 createStars("stars1",90);
 createStars("stars2",75);
 createStars("stars3",75);
 createStars("stars4",95);
 
+
+/* XÁO TRỘN ẢNH */
+
 function shuffleImages(arr){
-const result=[...arr];
-for(let i=result.length-1;i>0;i--){
-const j=Math.floor(Math.random()*(i+1));
-[result[i],result[j]]=[result[j],result[i]];
-}
-return result;
+
+  const result=[...arr];
+
+  for(let i=result.length-1;i>0;i--){
+
+    const j=Math.floor(Math.random()*(i+1));
+
+    [result[i],result[j]]=[result[j],result[i]];
+
+  }
+
+  return result;
+
 }
 
-function loadImage(src){
-return new Promise(resolve=>{
-const img=new Image();
-img.onload=()=>resolve({src,ok:true});
-img.onerror=()=>resolve({src,ok:false});
-img.src=src;
-});
-}
 
-async function checkAllImages(){
-if(imageResults)return imageResults;
-imageResults=await Promise.all(imagePaths.map(src=>loadImage(src)));
-return imageResults;
-}
+/* ẢNH KỶ NIỆM RƠI */
 
 function showFallingPhotos(){
-const area=document.getElementById("fallingPhotos");
-area.innerHTML="";
-photoList=shuffleImages(imagePaths);
-photoList.forEach(src=>{
-const img=document.createElement("img");
-img.className="fall-photo";
-img.src=src;
-img.style.left=Math.random()*94+"%";
-img.style.animationDelay=Math.random()*8+"s";
-img.style.animationDuration=(8+Math.random()*8)+"s";
-area.appendChild(img);
-});
+
+  const area=document.getElementById("fallingPhotos");
+
+  area.innerHTML="";
+
+  if(!photoList.length)return;
+
+  const shuffled=shuffleImages(photoList);
+
+  shuffled.forEach(src=>{
+
+    const img=document.createElement("img");
+
+    img.className="fall-photo";
+
+    img.src=src;
+
+    img.style.left=Math.random()*94+"%";
+
+    img.style.animationDelay=Math.random()*8+"s";
+
+    img.style.animationDuration=(8+Math.random()*8)+"s";
+
+    area.appendChild(img);
+
+  });
+
 }
 
+
+/* ĐÈN LED TRÊN CÂY THÔNG */
+
 function randomLedColor(){
-return ledColors[Math.floor(Math.random()*ledColors.length)];
+
+  return ledColors[
+    Math.floor(Math.random()*ledColors.length)
+  ];
+
 }
 
 function changeTreeLed(){
-document.querySelectorAll("#photoTree .photo-bauble").forEach(item=>{
-item.style.setProperty("--led-color",randomLedColor());
-});
+
+  document.querySelectorAll("#photoTree .tree-photo").forEach(img=>{
+
+    img.style.setProperty("--led-color",randomLedColor());
+
+  });
+
 }
 
 function startTreeLed(){
-stopTreeLed();
-changeTreeLed();
-treeLedTimer=setInterval(()=>{
-document.querySelectorAll("#photoTree .photo-bauble").forEach(item=>{
-if(Math.random()>.18)item.style.setProperty("--led-color",randomLedColor());
-});
-},650);
+
+  stopTreeLed();
+
+  changeTreeLed();
+
+  treeLedTimer=setInterval(()=>{
+
+    document.querySelectorAll("#photoTree .tree-photo").forEach(img=>{
+
+      if(Math.random()>.18){
+
+        img.style.setProperty("--led-color",randomLedColor());
+
+      }
+
+    });
+
+  },430);
+
 }
 
 function stopTreeLed(){
-if(treeLedTimer){clearInterval(treeLedTimer);treeLedTimer=null}
+
+  if(treeLedTimer){
+
+    clearInterval(treeLedTimer);
+
+    treeLedTimer=null;
+
+  }
+
 }
 
-/* BỐ CỤC 50 QUẢ CHÂU ẢNH */
+
+/* TẠO CÂY THÔNG TỪ 50 ẢNH */
+
 async function buildTree(){
-if(building)return;
-building=true;
-const button=document.getElementById("treeButton");
-const error=document.getElementById("error3");
-button.disabled=true;error.style.display="none";
 
-try{
-const results=await checkAllImages();
-const missing=results.filter(item=>!item.ok);
-if(missing.length){
-error.style.display="block";
-error.textContent="Không tìm thấy ảnh: "+missing.map(item=>item.src.split("/").pop()).join(", ");
-return;
-}
-photoList=shuffleImages(imagePaths);
-go(4);
-renderTree(photoList);
-built=true;
-}catch(err){
-console.error(err);
-error.style.display="block";
-error.textContent="Có lỗi khi tải ảnh. Vui lòng thử lại.";
-go(3);
-}finally{
-building=false;button.disabled=false;
-}
+  if(building)return;
+
+  building=true;
+
+  const button=document.getElementById("treeButton");
+
+  const error=document.getElementById("error3");
+
+  button.disabled=true;
+
+  error.style.display="none";
+
+  try{
+
+    const results=await checkAllImages();
+
+    const missing=results.filter(item=>!item.ok);
+
+    if(missing.length){
+
+      error.style.display="block";
+
+      error.textContent="Không tìm thấy ảnh: "+
+        missing.map(item=>item.number+".jpg").join(", ");
+
+      return;
+
+    }
+
+    photoList=shuffleImages(
+      results.map(item=>item.src)
+    );
+
+    go(4);
+
+    renderTree(photoList);
+
+    built=true;
+
+  }catch(err){
+
+    console.error(err);
+
+    error.style.display="block";
+
+    error.textContent="Có lỗi khi tải ảnh. Vui lòng thử lại.";
+
+    go(3);
+
+  }finally{
+
+    building=false;
+
+    button.disabled=false;
+
+  }
+
 }
 
-/*
-50 vị trí được chia thành nhiều tầng so le.
-Các quả châu không nằm trên một đường thẳng,
-mà lệch nhẹ để trông giống cách trang trí cây thật.
-*/
-function createBaublePositions(){
-const rows=[
-{count:1,y:.13,width:.06},
-{count:3,y:.22,width:.25},
-{count:4,y:.31,width:.40},
-{count:5,y:.40,width:.55},
-{count:6,y:.49,width:.68},
-{count:7,y:.58,width:.79},
-{count:7,y:.67,width:.88},
-{count:8,y:.76,width:.96},
-{count:9,y:.84,width:1.00}
-];
 
-const positions=[];
-rows.forEach((row,rowIndex)=>{
-for(let i=0;i<row.count;i++){
-const baseX=row.count===1?0:(i/(row.count-1)-.5)*row.width;
-const stagger=(rowIndex%2===0?-.012:.012);
-const jitter=(Math.random()-.5)*.025;
-positions.push({
-x:baseX+stagger+jitter,
-y:row.y+(Math.random()-.5)*.018,
-size:.82+Math.random()*.36,
-tilt:(Math.random()-.5)*12
-});
-}
-});
-return positions;
-}
+/* TẠO BỐ CỤC 50 QUẢ CHÂU THÀNH HÌNH CÂY THÔNG */
 
 function renderTree(photos){
-const area=document.getElementById("photoTree");
-area.innerHTML="";
 
-const isMobile=window.innerWidth<=600;
-const treeWidth=isMobile?window.innerWidth*.92:Math.min(window.innerWidth*.70,760);
-const treeHeight=isMobile?window.innerHeight*.76:window.innerHeight*.80;
-const centerX=window.innerWidth/2;
-const centerY=window.innerHeight*.49;
+  const area=document.getElementById("photoTree");
 
-const positions=createBaublePositions();
+  area.innerHTML="";
 
-photos.forEach((src,index)=>{
-const pos=positions[index];
-if(!pos)return;
+  /*
+    50 ảnh chia thành 7 tầng:
 
-const sizeBase=isMobile?42:54;
-const size=Math.round(sizeBase*pos.size);
-const x=centerX+(pos.x*treeWidth);
-const y=centerY-treeHeight*.43+(pos.y*treeHeight);
+    Tầng 1: 1 ảnh
+    Tầng 2: 3 ảnh
+    Tầng 3: 5 ảnh
+    Tầng 4: 7 ảnh
+    Tầng 5: 9 ảnh
+    Tầng 6: 11 ảnh
+    Tầng 7: 14 ảnh
 
-const bauble=document.createElement("div");
-bauble.className="photo-bauble";
-bauble.style.width=size+"px";
-bauble.style.height=size+"px";
-bauble.style.left=(x-size/2)+"px";
-bauble.style.top=(y-size/2)+"px";
-bauble.style.setProperty("--tilt",pos.tilt+"deg");
-bauble.style.setProperty("--led-color",randomLedColor());
+    Tổng cộng: 50 ảnh.
 
-const img=document.createElement("img");
-img.src=src;
-img.alt=`Ảnh kỷ niệm ${index+1}`;
-img.loading="eager";
-bauble.appendChild(img);
-area.appendChild(bauble);
+    Kích thước quả châu thay đổi ngẫu nhiên,
+    nhưng vẫn giữ đủ lớn để nhìn thấy ảnh.
+  */
 
-setTimeout(()=>bauble.classList.add("show"),index*45);
-});
+  const rows=[1,3,5,7,9,11,14];
 
-startTreeLed();
+  const viewportW=window.innerWidth;
+  const viewportH=window.innerHeight;
+
+  const isMobile=viewportW<=600;
+
+  // Chiều rộng tổng thể của cây.
+  const treeWidth=isMobile
+    ?Math.min(viewportW*0.96,520)
+    :Math.min(viewportW*0.68,720);
+
+  // Khu vực cây thông chiếm gần hết chiều cao màn hình.
+  const treeTop=viewportH*0.105;
+
+  const treeHeight=Math.min(
+    viewportH*0.76,
+    690
+  );
+
+  const rowGap=treeHeight/6.65;
+
+  let index=0;
+
+  rows.forEach((count,row)=>{
+
+    // Độ rộng từng tầng tăng dần từ trên xuống dưới.
+    const spread=treeWidth*(0.035+row*0.145);
+
+    // Mỗi tầng có độ lệch nhỏ để bố cục tự nhiên.
+    const rowOffset=(Math.random()-.5)*5;
+
+    for(let col=0;col<count;col++){
+
+      if(index>=photos.length)break;
+
+      const img=document.createElement("img");
+
+      img.className="tree-photo";
+
+      img.src=photos[index];
+
+      img.alt=`Quả châu kỷ niệm ${index+1}`;
+
+      // Kích thước ngẫu nhiên, không quá nhỏ.
+      const baseSize=isMobile?43:55;
+
+      const randomSize=baseSize*(0.82+Math.random()*0.38);
+
+      const photoSize=Math.round(
+        Math.max(isMobile?35:43,randomSize)
+      );
+
+      // Tọa độ ngang được trải đều theo từng tầng.
+      let x;
+
+      if(count===1){
+
+        x=0;
+
+      }else{
+
+        x=-spread/2+col*(spread/(count-1));
+
+      }
+
+      // Tọa độ dọc.
+      let y=treeTop+row*rowGap;
+
+      // Tạo độ tự nhiên nhẹ nhưng vẫn giữ hình tam giác.
+      x+=rowOffset+(Math.random()-.5)*7;
+
+      y+=(Math.random()-.5)*10;
+
+      // Căn giữa ảnh tại vị trí đã tính.
+      img.style.width=photoSize+"px";
+      img.style.height=photoSize+"px";
+
+      img.style.left=
+        `calc(50% + ${x}px - ${photoSize/2}px)`;
+
+      img.style.top=
+        `${y}px`;
+
+      img.style.setProperty(
+        "--led-color",
+        randomLedColor()
+      );
+
+      area.appendChild(img);
+
+      // Hiệu ứng từng quả châu xuất hiện.
+      const current=index;
+
+      requestAnimationFrame(()=>{
+
+        setTimeout(()=>{
+
+          img.style.opacity="1";
+
+          img.style.transform=
+            "translateY(0) scale(1) rotate(0deg)";
+
+        },current*45);
+
+      });
+
+      index++;
+
+    }
+
+  });
+
+  if(index!==50){
+
+    console.warn("Số ảnh đã xếp lên cây:",index,"/ 50");
+
+  }
+
+  startTreeLed();
+
 }
+
+
+/* TỰ ĐỘNG SẮP XẾP LẠI KHI ĐỔI KÍCH THƯỚC */
 
 function rebuildTree(){
-if(photoList.length&&document.getElementById("scene4").classList.contains("active")){
-renderTree(photoList);
-}
+
+  if(
+    photoList.length&&
+    document.getElementById("scene4").classList.contains("active")
+  ){
+
+    renderTree(photoList);
+
+  }
+
 }
 
+
+/* QUÀ GIÁNG SINH */
+
 function startGifts(){
-if(giftsTimer)return;
-giftsTimer=setInterval(dropGift,2100);
+
+  if(giftsTimer)return;
+
+  giftsTimer=setInterval(dropGift,2100);
+
 }
 
 function stopGifts(){
-if(giftsTimer){clearInterval(giftsTimer);giftsTimer=null}
+
+  if(giftsTimer){
+
+    clearInterval(giftsTimer);
+
+    giftsTimer=null;
+
+  }
+
 }
 
 function dropGift(){
-const container=document.getElementById("giftContainer");
-const gift=document.createElement("div");
-gift.className="flying-gift";
-gift.textContent=["🎁","🎁","🎀"][Math.floor(Math.random()*3)];
-gift.style.left=(12+Math.random()*76)+"%";
-gift.style.top="13%";
-container.appendChild(gift);
 
-let exploded=false;
-function openGift(){
-if(exploded)return;
-exploded=true;
-const rect=gift.getBoundingClientRect();
-burstGift(rect.left+rect.width/2,rect.top+rect.height/2);
-gift.remove();
+  const container=document.getElementById("giftContainer");
+
+  const gift=document.createElement("div");
+
+  gift.className="flying-gift";
+
+  gift.textContent=["🎁","🎁","🎀"][
+    Math.floor(Math.random()*3)
+  ];
+
+  gift.style.left=(12+Math.random()*76)+"%";
+
+  gift.style.top="13%";
+
+  container.appendChild(gift);
+
+  let exploded=false;
+
+  function openGift(){
+
+    if(exploded)return;
+
+    exploded=true;
+
+    const rect=gift.getBoundingClientRect();
+
+    burstGift(
+      rect.left+rect.width/2,
+      rect.top+rect.height/2
+    );
+
+    gift.remove();
+
+  }
+
+  gift.addEventListener("animationend",openGift);
+
+  gift.addEventListener("click",openGift);
+
 }
-gift.addEventListener("animationend",openGift);
-gift.addEventListener("click",openGift);
-}
+
+
+/* HIỆU ỨNG MỞ QUÀ */
 
 function burstGift(x,y){
-const container=document.getElementById("giftContainer");
-const flash=document.createElement("div");
-flash.className="gift-flash";
-flash.style.left=x+"px";flash.style.top=y+"px";
-container.appendChild(flash);
-setTimeout(()=>flash.remove(),800);
 
-const particles=["✨","⭐","❄","💛","🎀","🌟"];
-for(let i=0;i<22;i++){
-const p=document.createElement("span");
-p.className="gift-particle";
-p.textContent=particles[Math.floor(Math.random()*particles.length)];
-p.style.left=x+"px";p.style.top=y+"px";
-const angle=Math.random()*Math.PI*2;
-const distance=45+Math.random()*125;
-p.style.setProperty("--dx",Math.cos(angle)*distance+"px");
-p.style.setProperty("--dy",Math.sin(angle)*distance+"px");
-container.appendChild(p);
-setTimeout(()=>p.remove(),1600);
+  const container=document.getElementById("giftContainer");
+
+  const flash=document.createElement("div");
+
+  flash.className="gift-flash";
+
+  flash.style.left=x+"px";
+
+  flash.style.top=y+"px";
+
+  container.appendChild(flash);
+
+  setTimeout(()=>flash.remove(),800);
+
+  const particles=["✨","⭐","❄","💛","🎀","🌟"];
+
+  for(let i=0;i<22;i++){
+
+    const p=document.createElement("span");
+
+    p.className="gift-particle";
+
+    p.textContent=particles[
+      Math.floor(Math.random()*particles.length)
+    ];
+
+    p.style.left=x+"px";
+
+    p.style.top=y+"px";
+
+    const angle=Math.random()*Math.PI*2;
+
+    const distance=45+Math.random()*125;
+
+    p.style.setProperty(
+      "--dx",
+      Math.cos(angle)*distance+"px"
+    );
+
+    p.style.setProperty(
+      "--dy",
+      Math.sin(angle)*distance+"px"
+    );
+
+    container.appendChild(p);
+
+    setTimeout(()=>p.remove(),1600);
+
+  }
+
 }
-}
+
+
+/* TỰ ĐỘNG ĐIỀU CHỈNH CÂY THÔNG */
 
 window.addEventListener("resize",()=>{
-clearTimeout(resizeTimer);
-resizeTimer=setTimeout(()=>{if(built)rebuildTree()},250);
+
+  clearTimeout(resizeTimer);
+
+  resizeTimer=setTimeout(()=>{
+
+    if(built)rebuildTree();
+
+  },250);
+
 });
 
+
+/* DỌN HIỆU ỨNG KHI ĐÓNG TRANG */
+
 window.addEventListener("beforeunload",()=>{
-stopTreeLed();stopGifts();
+
+  stopTreeLed();
+
+  stopGifts();
+
 });
+
+
+/* KHỞI TẠO */
+
 </script>
+
 </body>
 </html>
