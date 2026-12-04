@@ -98,12 +98,14 @@ to{opacity:1;transform:scale(1.25)}
 
 /* TUYẾT 2D */
 .snow-layer{
-position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:70;
+position:absolute;inset:0;overflow:hidden;
+pointer-events:none;z-index:70;
 }
 .snowflake{
 position:absolute;top:-35px;color:white;
-text-shadow:0 0 8px #d9efff;
-animation:snowFall linear infinite;will-change:transform;
+text-shadow:0 0 8px #d9efff,0 0 15px #ffffff;
+animation:snowFall linear infinite;
+will-change:transform;
 }
 @keyframes snowFall{
 0%{transform:translate3d(0,-5vh,0) rotate(0)}
@@ -452,11 +454,12 @@ document.addEventListener("keydown",event=>{
 if(event.key==="Escape")closeLetterViewer();
 });
 
-/* 5. TUYẾT 2D */
+/* 5. TUYẾT 2D - CẢ 4 CẢNH */
 function createSnow(id,amount){
 const area=document.getElementById(id);
 if(!area||area.dataset.created==="true")return;
 area.dataset.created="true";
+
 for(let i=0;i<amount;i++){
 const flake=document.createElement("span");
 flake.className="snowflake";
@@ -470,9 +473,11 @@ flake.style.filter=`blur(${Math.random()*.5}px)`;
 area.appendChild(flake);
 }
 }
-["snow1","snow2","snow3"].forEach(id=>createSnow(id,125));
-/* Cảnh 4 được thêm tuyết riêng, dày hơn */
-createSnow("snow4",190);
+
+/* Tăng tuyết đồng đều ở cả 4 cảnh */
+["snow1","snow2","snow3","snow4"].forEach(id=>{
+createSnow(id,240);
+});
 
 /* 6. SAO */
 function createStars(id,amount){
@@ -554,18 +559,22 @@ const button=document.getElementById("treeButton");
 const error=document.getElementById("error3");
 button.disabled=true;
 error.style.display="none";
+
 try{
 const results=await checkAllImages();
 const missing=results.filter(item=>!item.ok);
+
 if(missing.length){
 error.style.display="block";
 error.textContent="Không tìm thấy ảnh: "+missing.map(item=>item.src.split("/").pop()).join(", ");
 return;
 }
+
 photoList=[...imagePaths];
 go(4);
 renderTree(photoList);
 built=true;
+
 if(threeReady){
 setTimeout(()=>createConfettiBurst(0,0,4,260),500);
 setTimeout(()=>{
@@ -573,6 +582,7 @@ createConfettiBurst(-2,1,3,100);
 createConfettiBurst(2,1,3,100);
 },1100);
 }
+
 }catch(err){
 console.error(err);
 error.style.display="block";
@@ -587,6 +597,7 @@ button.disabled=false;
 function renderTree(photos){
 const area=document.getElementById("photoTree");
 area.innerHTML="";
+
 const rows=[1,3,5,7,9,11,14];
 const viewportW=window.innerWidth,viewportH=window.innerHeight;
 const photoW=Math.min(52,Math.max(34,viewportW*.052));
@@ -598,11 +609,15 @@ const scale=Math.min(1,(viewportW*.94)/maxRowWidth);
 const finalW=photoW*scale,finalH=photoH*scale,gapX=horizontalGap*scale,gapY=verticalGap;
 const totalHeight=6*gapY+finalH;
 const startY=Math.max(80,(viewportH-totalHeight)/2-5);
+
 let index=0;
+
 rows.forEach((count,row)=>{
 const rowWidth=(count-1)*gapX+finalW;
+
 for(let col=0;col<count;col++){
 if(index>=photos.length)break;
+
 const img=document.createElement("img");
 img.className="tree-photo";
 img.src=photos[index];
@@ -612,15 +627,19 @@ img.style.height=finalH+"px";
 img.style.left=((viewportW-rowWidth)/2+col*gapX)+"px";
 img.style.top=(startY+row*gapY)+"px";
 img.style.setProperty("--led-color",randomLedColor());
+
 area.appendChild(img);
+
 const current=index;
 setTimeout(()=>{
 img.style.opacity="1";
 img.style.transform="scale(1) rotate(0deg)";
 },current*35);
+
 index++;
 }
 });
+
 if(index!==50)console.warn("Số ảnh đã xếp:",index,"/ 50");
 }
 
@@ -660,6 +679,7 @@ return addMesh(parent,geometry,material(color),0,0,0);
 /* 12. TUẦN LỘC 3D */
 function createReindeer(){
 const deer=new THREE.Group();
+
 sphere(deer,0,0,0,.58,.34,.27,"#9b542b");
 sphere(deer,-.02,-.12,.01,.43,.21,.28,"#d58a4b");
 cylinder(deer,.32,.13,0,.53,.58,0,.16,"#9b542b");
@@ -668,18 +688,24 @@ sphere(deer,.77,.51,.02,.2,.14,.2,"#e6b47c");
 sphere(deer,.94,.55,.025,.075,.075,.075,"#38201b");
 sphere(deer,.66,.7,.22,.045,.055,.025,"#17151a");
 sphere(deer,.66,.7,-.22,.045,.055,.025,"#17151a");
-const ear1=sphere(deer,.39,.76,.2,.13,.065,.07,"#b66a37");ear1.rotation.z=.5;
-const ear2=sphere(deer,.39,.76,-.2,.13,.065,.07,"#b66a37");ear2.rotation.z=.5;
+
+const ear1=sphere(deer,.39,.76,.2,.13,.065,.07,"#b66a37");
+ear1.rotation.z=.5;
+const ear2=sphere(deer,.39,.76,-.2,.13,.065,.07,"#b66a37");
+ear2.rotation.z=.5;
+
 tube(deer,[[.48,.84,.08],[.37,1.08,.08],[.25,1.18,.08],[.20,1.38,.08]],.035,"#e8c99b");
 tube(deer,[[.37,1.08,.08],[.48,1.23,.08],[.49,1.38,.08]],.028,"#e8c99b");
 tube(deer,[[.48,.84,-.08],[.37,1.08,-.08],[.25,1.18,-.08],[.20,1.38,-.08]],.035,"#e8c99b");
 tube(deer,[[.37,1.08,-.08],[.48,1.23,-.08],[.49,1.38,-.08]],.028,"#e8c99b");
+
 const legs=[[-.38,-.22,.17],[.28,-.22,.17],[-.38,-.22,-.17],[.28,-.22,-.17]];
 legs.forEach((p,i)=>{
 const offset=i%2===0?-.03:.05;
 cylinder(deer,p[0],p[1],p[2],p[0]+offset,-.63,p[2],.055,"#9b542b");
 sphere(deer,p[0]+offset,-.66,p[2],.09,.055,.09,"#30251f");
 });
+
 sphere(deer,-.58,.1,0,.13,.09,.11,"#e9d4b8");
 sphere(deer,.05,.31,.27,.075,.075,.055,"#f7c84b");
 return deer;
@@ -688,37 +714,48 @@ return deer;
 /* 13. ÔNG GIÀ NOEL 3D */
 function createSanta(){
 const santa=new THREE.Group();
+
 const body=addMesh(santa,new THREE.CylinderGeometry(.48,.57,.8,24),material("#c92336"),0,0,0);
 body.scale.set(1,.9,.72);
+
 const belt=addMesh(santa,new THREE.CylinderGeometry(.49,.49,.12,24),material("#f6e6d3"),0,-.18,0);
 belt.scale.z=.73;
+
 const belt2=addMesh(santa,new THREE.CylinderGeometry(.5,.5,.1,24),material("#30251f"),0,-.29,0);
 belt2.scale.z=.73;
+
 addMesh(santa,new THREE.BoxGeometry(.19,.16,.08),material("#f3c65c"),0,-.29,.38);
 sphere(santa,0,.68,0,.42,.43,.38,"#f0bd91");
 sphere(santa,0,.39,.22,.37,.32,.23,"#fff1df");
 sphere(santa,-.22,.49,.2,.17,.2,.16,"#fff1df");
 sphere(santa,.22,.49,.2,.17,.2,.16,"#fff1df");
+
 const beard=addMesh(santa,new THREE.ConeGeometry(.24,.5,16),material("#fff1df"),0,.16,.19);
 beard.rotation.x=-.15;
+
 sphere(santa,0,.68,.39,.105,.09,.08,"#e9a17c");
 sphere(santa,-.14,.79,.33,.045,.05,.025,"#29202a");
 sphere(santa,.14,.79,.33,.045,.05,.025,"#29202a");
 sphere(santa,-.14,.9,.32,.11,.035,.025,"#fff1df");
 sphere(santa,.14,.9,.32,.11,.035,.025,"#fff1df");
+
 const hat=addMesh(santa,new THREE.ConeGeometry(.36,.72,24),material("#c92336"),0,1.18,0);
 hat.rotation.z=-.12;
+
 addMesh(santa,new THREE.CylinderGeometry(.4,.4,.13,24),material("#fff1df"),0,.94,0);
 sphere(santa,-.12,1.53,.01,.13,.13,.13,"#fff1df");
+
 cylinder(santa,-.36,.27,0,-.66,-.05,.12,.13,"#c92336");
 cylinder(santa,.36,.27,0,.66,-.05,.12,.13,"#c92336");
 sphere(santa,-.67,-.08,.12,.13,.13,.13,"#fff1df");
 sphere(santa,.67,-.08,.12,.13,.13,.13,"#fff1df");
+
 cylinder(santa,-.2,-.4,0,-.2,-.68,.05,.14,"#30251f");
 cylinder(santa,.2,-.4,0,.2,-.68,.05,.14,"#30251f");
 sphere(santa,-.2,-.69,.1,.18,.1,.23,"#30251f");
 sphere(santa,.2,-.69,.1,.18,.1,.23,"#30251f");
 sphere(santa,-.48,.15,-.18,.3,.35,.3,"#a91f36");
+
 return santa;
 }
 
@@ -727,22 +764,31 @@ function createSleigh(){
 const sleigh=new THREE.Group();
 const red=material("#b51e35",.35,.18);
 const seatMat=material("#67202a");
+
 const body=addMesh(sleigh,new THREE.BoxGeometry(1.8,.48,.95),red,0,0,0);
 body.rotation.z=-.08;
+
 const back=addMesh(sleigh,new THREE.BoxGeometry(.22,.85,.95),red,-.78,.48,0);
 back.rotation.z=-.15;
+
 const front=addMesh(sleigh,new THREE.BoxGeometry(.18,.52,.95),red,.83,.2,0);
 front.rotation.z=.15;
+
 addMesh(sleigh,new THREE.BoxGeometry(.85,.18,.72),seatMat,-.1,.34,0);
+
 const seatBack=addMesh(sleigh,new THREE.BoxGeometry(.95,.16,.72),red,-.38,.65,0);
 seatBack.rotation.z=-.2;
+
 for(let i=0;i<5;i++)sphere(sleigh,-.65+i*.32,-.02,.49,.055,.055,.035,"#f4c65c");
+
 tube(sleigh,[[-1.1,-.42,.43],[-.9,-.52,.43],[-.45,-.55,.43],[.45,-.55,.43],[.95,-.43,.43],[1.1,-.18,.43]],.055,"#f4c65c");
 tube(sleigh,[[-1.1,-.42,-.43],[-.9,-.52,-.43],[-.45,-.55,-.43],[.45,-.55,-.43],[.95,-.43,-.43],[1.1,-.18,-.43]],.055,"#f4c65c");
+
 cylinder(sleigh,-.65,-.43,.43,-.65,-.08,.43,.035,"#e4b24e");
 cylinder(sleigh,.65,-.43,.43,.65,-.08,.43,.035,"#e4b24e");
 cylinder(sleigh,-.65,-.43,-.43,-.65,-.08,-.43,.035,"#e4b24e");
 cylinder(sleigh,.65,-.43,-.43,.65,-.08,-.43,.035,"#e4b24e");
+
 tube(sleigh,[[-.85,.25,.49],[-.65,.31,.49],[.45,.31,.49],[.86,.2,.49]],.035,"#f4c65c");
 return sleigh;
 }
@@ -752,53 +798,61 @@ function createGift(color,ribbonColor,size){
 const gift=new THREE.Group();
 const boxMat=material(color,.32,.12);
 const ribbonMat=material(ribbonColor,.3,.35);
+
 addMesh(gift,new THREE.BoxGeometry(size,size*.75,size*.8),boxMat,0,size*.38,0);
 addMesh(gift,new THREE.BoxGeometry(size*1.08,size*.16,size*.88),boxMat,0,size*.82,0);
 addMesh(gift,new THREE.BoxGeometry(size*.17,size*.94,size*.84),ribbonMat,0,size*.43,0);
 addMesh(gift,new THREE.BoxGeometry(size*1.05,size*.13,size*.16),ribbonMat,0,size*.82,0);
+
 const bowLeft=addMesh(gift,new THREE.TorusGeometry(size*.15,size*.045,8,18),ribbonMat,-size*.13,size*.98,0);
-bowLeft.rotation.y=.8;bowLeft.rotation.x=.5;
+bowLeft.rotation.y=.8;
+bowLeft.rotation.x=.5;
+
 const bowRight=addMesh(gift,new THREE.TorusGeometry(size*.15,size*.045,8,18),ribbonMat,size*.13,size*.98,0);
-bowRight.rotation.y=-.8;bowRight.rotation.x=-.5;
+bowRight.rotation.y=-.8;
+bowRight.rotation.x=-.5;
+
 sphere(gift,0,size*.97,0,size*.075,size*.075,size*.075,ribbonColor);
 return gift;
 }
 
-/* 16. QUÀ TRANG TRÍ - CHỈ Ở HAI GÓC DƯỚI */
+/* 16. QUÀ TRANG TRÍ - ĐẨY SÁT HAI GÓC DƯỚI */
 function createGiftCollection(){
 const colors=[
-["#bd2038","#f8d36c"],["#176a4b","#f6d37a"],
-["#d69a35","#b51e36"],["#8e2040","#f6e5ca"],
-["#24628c","#f5d36d"],["#e3e0d5","#b51e36"],
-["#a52c75","#f5d36d"],["#247b8a","#fff0cf"]
+["#bd2038","#f8d36c"],
+["#176a4b","#f6d37a"],
+["#d69a35","#b51e36"],
+["#8e2040","#f6e5ca"],
+["#24628c","#f5d36d"],
+["#e3e0d5","#b51e36"]
 ];
 
-/*
-Không đặt quà ở giữa cây.
-Hai cụm quà được đặt sát hai mép và sát đáy màn hình.
-Trên màn hình nhỏ, quà được thu nhỏ để tránh che ảnh.
-*/
 giftCollection=new THREE.Group();
 threeScene.add(giftCollection);
 
 const designs=[
-{side:-1,dx:0,dy:0,s:.62,c:0},
-{side:-1,dx:.55,dy:0,s:.48,c:1},
-{side:-1,dx:.16,dy:.48,s:.43,c:2},
-{side:-1,dx:.85,dy:.03,s:.36,c:3},
-{side:-1,dx:.65,dy:.42,s:.34,c:4},
-{side:1,dx:0,dy:0,s:.62,c:1},
-{side:1,dx:-.55,dy:0,s:.48,c:2},
-{side:1,dx:-.16,dy:.48,s:.43,c:3},
-{side:1,dx:-.85,dy:.03,s:.36,c:4},
-{side:1,dx:-.65,dy:.42,s:.34,c:5}
+{side:-1,dx:0,dy:0,s:.48,c:0},
+{side:-1,dx:.48,dy:0,s:.38,c:1},
+{side:-1,dx:.18,dy:.35,s:.32,c:2},
+{side:-1,dx:.85,dy:0,s:.29,c:3},
+
+{side:1,dx:0,dy:0,s:.48,c:1},
+{side:1,dx:-.48,dy:0,s:.38,c:2},
+{side:1,dx:-.18,dy:.35,s:.32,c:3},
+{side:1,dx:-.85,dy:0,s:.29,c:4}
 ];
 
 designs.forEach((item,index)=>{
 const palette=colors[item.c];
 const gift=createGift(palette[0],palette[1],item.s);
-gift.userData={side:item.side,dx:item.dx,dy:item.dy};
-gift.rotation.y=index%2===0?.12:-.12;
+
+gift.userData={
+side:item.side,
+dx:item.dx,
+dy:item.dy
+};
+
+gift.rotation.y=index%2===0?.15:-.15;
 giftCollection.add(gift);
 });
 
@@ -807,18 +861,24 @@ positionGiftCollection();
 
 function positionGiftCollection(){
 if(!giftCollection)return;
+
 const half=viewWidth/2;
 const smallScreen=viewWidth<9;
+
+/* Ẩn toàn bộ quà trang trí khi màn hình hẹp */
+giftCollection.visible=!smallScreen;
+
 giftCollection.children.forEach(gift=>{
 const {side,dx,dy}=gift.userData;
-const edge=Math.max(1.7,half-.43);
-const scale=smallScreen?.72:1;
-gift.scale.setScalar(scale);
+const edge=half-.22;
+
 gift.position.set(
-side*(edge-Math.abs(dx)*scale),
--4.17+dy*scale,
+side*(edge-Math.abs(dx)),
+-4.38+dy,
 -1.1
 );
+
+gift.scale.setScalar(1);
 });
 }
 
@@ -826,18 +886,23 @@ side*(edge-Math.abs(dx)*scale),
 function createSnowGround(){
 const ground=new THREE.Group();
 const groundMat=new THREE.MeshStandardMaterial({color:"#dceeff",roughness:.92,metalness:0});
+
 const base=addMesh(ground,new THREE.BoxGeometry(22,.5,10),groundMat,0,-4.85,1.2);
 base.receiveShadow=true;
+
 const snowTop=addMesh(ground,new THREE.BoxGeometry(22,.17,10),material("#f3f8ff",.9),0,-4.51,1.2);
 snowTop.receiveShadow=true;
+
 for(let i=0;i<22;i++){
 const mound=addMesh(ground,new THREE.SphereGeometry(.35+Math.random()*.45,16,12),
 material("#eaf5ff",1),-10+Math.random()*20,-4.48+Math.random()*.09,-1+Math.random()*4);
 mound.scale.y=.3;
 }
+
 const groundLight=new THREE.PointLight(0xb7dfff,1.7,16);
 groundLight.position.set(0,-3.7,3);
 ground.add(groundLight);
+
 threeScene.add(ground);
 }
 
@@ -847,17 +912,21 @@ const count=1000;
 const geometry=new THREE.BufferGeometry();
 const positions=new Float32Array(count*3);
 snowSpeeds=[];
+
 for(let i=0;i<count;i++){
 positions[i*3]=(Math.random()-.5)*viewWidth*1.8;
 positions[i*3+1]=-5+Math.random()*12;
 positions[i*3+2]=Math.random()*9-3;
 snowSpeeds.push(.8+Math.random()*2.2);
 }
+
 geometry.setAttribute("position",new THREE.BufferAttribute(positions,3));
+
 const snowMaterial=new THREE.PointsMaterial({
 color:0xffffff,size:.12,transparent:true,opacity:.9,
 sizeAttenuation:true,depthWrite:false
 });
+
 snowParticles=new THREE.Points(geometry,snowMaterial);
 threeScene.add(snowParticles);
 }
@@ -866,25 +935,29 @@ threeScene.add(snowParticles);
 function createConfettiBurst(x,y,z,count=180){
 for(let i=0;i<count;i++){
 const color=confettiColors[Math.floor(Math.random()*confettiColors.length)];
+
 const mat=new THREE.MeshBasicMaterial({
 color,side:THREE.DoubleSide,transparent:true,opacity:1,depthWrite:false
 });
+
 const geometry=new THREE.BoxGeometry(
 .055+Math.random()*.075,
 .10+Math.random()*.15,
 .018
 );
+
 const particle=new THREE.Mesh(geometry,mat);
+
 particle.position.set(
 x+(Math.random()-.5)*.18,
 y+(Math.random()-.5)*.18,
 z+(Math.random()-.5)*.18
 );
 
-/* Phân bố vận tốc theo nhiều hướng, ưu tiên bung mạnh lên trên */
 const angle=Math.random()*Math.PI*2;
 const horizontal=3.0+Math.random()*5.5;
 const upward=2.0+Math.random()*6.5;
+
 const velocity=new THREE.Vector3(
 Math.cos(angle)*horizontal,
 upward,
@@ -892,6 +965,7 @@ Math.sin(angle)*horizontal
 );
 
 threeScene.add(particle);
+
 confettiParticles.push({
 object:particle,
 velocity,
@@ -908,14 +982,19 @@ life:2.8+Math.random()*2.2
 function animateConfetti(delta){
 for(let i=confettiParticles.length-1;i>=0;i--){
 const item=confettiParticles[i],p=item.object;
+
 item.velocity.y-=6.8*delta;
 item.velocity.multiplyScalar(.995);
 p.position.addScaledVector(item.velocity,delta);
+
 p.rotation.x+=item.rotation.x*delta;
 p.rotation.y+=item.rotation.y*delta;
 p.rotation.z+=item.rotation.z*delta;
+
 item.life-=delta;
+
 if(item.life<.8)p.material.opacity=Math.max(0,item.life/.8);
+
 if(item.life<=0||p.position.y<-6){
 threeScene.remove(p);
 p.geometry.dispose();
@@ -923,6 +1002,7 @@ p.material.dispose();
 confettiParticles.splice(i,1);
 }
 }
+
 while(confettiParticles.length>1500){
 const old=confettiParticles.shift();
 threeScene.remove(old.object);
@@ -931,16 +1011,18 @@ old.object.material.dispose();
 }
 }
 
-/* Hiệu ứng lóe sáng và vòng nổ khi quà chạm đất */
+/* HIỆU ỨNG LÓE SÁNG VÀ VÒNG NỔ */
 function createExplosionFlash(x,y,z){
 const flashMaterial=new THREE.MeshBasicMaterial({
 color:0xfff0a8,transparent:true,opacity:.9,
 side:THREE.DoubleSide,depthWrite:false
 });
+
 const flash=new THREE.Mesh(
 new THREE.SphereGeometry(.16,16,12),
 flashMaterial
 );
+
 flash.position.set(x,y,z);
 threeScene.add(flash);
 
@@ -948,10 +1030,12 @@ const ringMaterial=new THREE.MeshBasicMaterial({
 color:0xffd76a,transparent:true,opacity:.95,
 side:THREE.DoubleSide,depthWrite:false
 });
+
 const ring=new THREE.Mesh(
 new THREE.TorusGeometry(.18,.035,8,32),
 ringMaterial
 );
+
 ring.position.set(x,y,z);
 threeScene.add(ring);
 
@@ -961,18 +1045,26 @@ explosionEffects.push({flash,ring,life:.55,maxLife:.55});
 function animateExplosionEffects(delta){
 for(let i=explosionEffects.length-1;i>=0;i--){
 const effect=explosionEffects[i];
+
 effect.life-=delta;
+
 const progress=1-effect.life/effect.maxLife;
+
 effect.flash.scale.setScalar(1+progress*5);
 effect.ring.scale.setScalar(1+progress*7);
+
 effect.flash.material.opacity=Math.max(0,effect.life/effect.maxLife);
 effect.ring.material.opacity=Math.max(0,effect.life/effect.maxLife);
+
 if(effect.life<=0){
 threeScene.remove(effect.flash,effect.ring);
+
 effect.flash.geometry.dispose();
 effect.flash.material.dispose();
+
 effect.ring.geometry.dispose();
 effect.ring.material.dispose();
+
 explosionEffects.splice(i,1);
 }
 }
@@ -981,15 +1073,18 @@ explosionEffects.splice(i,1);
 /* 20. ÔNG GIÀ NOEL VÀ XE TUẦN LỘC */
 function createSantaFlight(){
 santaGroup=new THREE.Group();
+
 const sleigh=createSleigh();
 sleigh.position.set(-1.65,-.15,0);
 santaGroup.add(sleigh);
+
 const santa=createSanta();
 santa.position.set(-1.75,.35,0);
 santa.scale.setScalar(.72);
 santaGroup.add(santa);
 
 const deerPositions=[[-.1,-.05,0],[1.1,-.05,0],[2.3,-.05,0]];
+
 deerPositions.forEach((position,index)=>{
 const deer=createReindeer();
 deer.position.set(position[0],position[1],position[2]);
@@ -1001,29 +1096,41 @@ tube(santaGroup,[[-.75,-.25,.15],[-.3,-.2,.15],[.05,-.1,.15]],.025,"#e6bd64");
 tube(santaGroup,[[-.75,-.25,-.15],[-.3,-.2,-.15],[.05,-.1,-.15]],.025,"#e6bd64");
 tube(santaGroup,[[.2,-.1,.15],[.7,-.15,.15],[1.15,-.1,.15]],.018,"#e6bd64");
 tube(santaGroup,[[1.3,-.1,.15],[1.8,-.15,.15],[2.35,-.1,.15]],.018,"#e6bd64");
+
 sphere(santaGroup,-.35,-.05,.2,.09,.09,.09,"#f6c84d");
 sphere(santaGroup,1.1,-.05,.2,.07,.07,.07,"#f6c84d");
+
 const noseLight=new THREE.PointLight("#ff4242",1.2,2);
 noseLight.position.set(3.05,.3,.3);
 santaGroup.add(noseLight);
+
 threeScene.add(santaGroup);
 }
 
 /* 21. SANTA THẢ HỘP QUÀ */
 function dropGiftFromSanta(){
 if(!santaGroup)return;
+
 const palette=[
-["#bd2038","#f8d36c"],["#176a4b","#f6d37a"],
-["#d69a35","#b51e36"],["#8e2040","#f6e5ca"],
-["#24628c","#f5d36d"],["#a52c75","#f5d36d"]
+["#bd2038","#f8d36c"],
+["#176a4b","#f6d37a"],
+["#d69a35","#b51e36"],
+["#8e2040","#f6e5ca"],
+["#24628c","#f5d36d"],
+["#a52c75","#f5d36d"]
 ];
+
 const color=palette[Math.floor(Math.random()*palette.length)];
 const gift=createGift(color[0],color[1],.38+Math.random()*.18);
+
 const worldPosition=new THREE.Vector3(-1.6,-.5,.5);
 santaGroup.localToWorld(worldPosition);
+
 gift.position.copy(worldPosition);
 gift.rotation.set(0,0,0);
+
 threeScene.add(gift);
+
 fallingGifts.push({
 object:gift,
 speed:2.1+Math.random()*.8,
@@ -1031,13 +1138,17 @@ landed:false
 });
 }
 
-/* Dọn toàn bộ hình học của hộp quà sau vụ nổ */
+/* DỌN HÌNH HỌC HỘP QUÀ SAU VỤ NỔ */
 function disposeGift(gift){
 gift.traverse(child=>{
 if(child.geometry)child.geometry.dispose();
+
 if(child.material){
-if(Array.isArray(child.material))child.material.forEach(m=>m.dispose());
-else child.material.dispose();
+if(Array.isArray(child.material)){
+child.material.forEach(m=>m.dispose());
+}else{
+child.material.dispose();
+}
 }
 });
 }
@@ -1046,6 +1157,7 @@ else child.material.dispose();
 function animateFallingGifts(delta){
 for(let i=fallingGifts.length-1;i>=0;i--){
 const item=fallingGifts[i];
+
 if(item.landed)continue;
 
 item.object.position.y-=item.speed*delta;
@@ -1057,13 +1169,16 @@ const x=item.object.position.x;
 const y=-3.85;
 const z=item.object.position.z;
 
-/* Vụ nổ lớn ngay tại vị trí hộp quà */
+/* Bung pháo giấy mạnh ra xung quanh */
 createConfettiBurst(x,y,z,145);
+
+/* Chớp sáng và vòng nổ */
 createExplosionFlash(x,y,z);
 
-/* Hộp quà biến mất để tạo cảm giác bị bung nổ */
+/* Hộp quà biến mất ngay khi phát nổ */
 threeScene.remove(item.object);
 disposeGift(item.object);
+
 item.landed=true;
 fallingGifts.splice(i,1);
 }
@@ -1073,9 +1188,11 @@ fallingGifts.splice(i,1);
 /* 23. KHỞI TẠO THREE.JS */
 function initThree(){
 const canvas=document.getElementById("threeCanvas");
+
 renderer=new THREE.WebGLRenderer({
 canvas,alpha:true,antialias:true,powerPreference:"high-performance"
 });
+
 renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
 renderer.setSize(window.innerWidth,window.innerHeight);
 renderer.setClearColor(0x000000,0);
@@ -1084,21 +1201,26 @@ renderer.toneMapping=THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure=1.25;
 
 threeScene=new THREE.Scene();
+
 camera=new THREE.OrthographicCamera(-8,8,5,-5,.1,100);
 camera.position.set(0,0,20);
 camera.lookAt(0,0,0);
 
 const ambient=new THREE.HemisphereLight(0xc9e6ff,0x392338,2.1);
 threeScene.add(ambient);
+
 const keyLight=new THREE.DirectionalLight(0xffe2b5,3);
 keyLight.position.set(-5,9,10);
 threeScene.add(keyLight);
+
 const blueLight=new THREE.DirectionalLight(0x80baff,1.2);
 blueLight.position.set(7,4,-5);
 threeScene.add(blueLight);
+
 const warmLight=new THREE.PointLight(0xffc66d,1.5,15);
 warmLight.position.set(0,-3,5);
 threeScene.add(warmLight);
+
 const glowLight=new THREE.PointLight(0xffd58a,1.1,18);
 glowLight.position.set(0,-1,4);
 threeScene.add(glowLight);
@@ -1110,6 +1232,7 @@ create3DSnow();
 
 clock=new THREE.Clock();
 threeReady=true;
+
 resizeThree();
 animateThree();
 }
@@ -1117,24 +1240,31 @@ animateThree();
 /* 24. RESPONSIVE CAMERA */
 function resizeThree(){
 if(!renderer||!camera)return;
+
 const width=window.innerWidth,height=window.innerHeight,aspect=width/height;
+
 viewHeight=10;
 viewWidth=viewHeight*aspect;
+
 camera.left=-viewWidth/2;
 camera.right=viewWidth/2;
 camera.top=viewHeight/2;
 camera.bottom=-viewHeight/2;
+
 camera.updateProjectionMatrix();
 renderer.setSize(width,height);
+
 positionGiftCollection();
 
 if(snowParticles){
 const positions=snowParticles.geometry.attributes.position.array;
+
 for(let i=0;i<snowSpeeds.length;i++){
 if(Math.abs(positions[i*3])>viewWidth/2){
 positions[i*3]=(Math.random()-.5)*viewWidth;
 }
 }
+
 snowParticles.geometry.attributes.position.needsUpdate=true;
 }
 }
@@ -1142,50 +1272,62 @@ snowParticles.geometry.attributes.position.needsUpdate=true;
 /* 25. HOẠT ẢNH 3D */
 function animateThree(){
 requestAnimationFrame(animateThree);
+
 if(!threeReady)return;
+
 const delta=Math.min(clock.getDelta(),.05);
 const elapsed=clock.elapsedTime;
 
 if(threeActive){
-/* Tuyết 3D */
+
+/* TUYẾT 3D */
 if(snowParticles){
 const positions=snowParticles.geometry.attributes.position.array;
+
 for(let i=0;i<snowSpeeds.length;i++){
 positions[i*3+1]-=snowSpeeds[i]*delta;
 positions[i*3]+=Math.sin(elapsed+i)*.002;
+
 if(positions[i*3+1]<-5){
 positions[i*3+1]=5+Math.random()*2;
 positions[i*3]=(Math.random()-.5)*viewWidth*1.8;
 }
 }
+
 snowParticles.geometry.attributes.position.needsUpdate=true;
 }
 
-/* Santa bay ngang */
+/* SANTA BAY NGANG */
 santaProgress+=delta/19;
+
 if(santaProgress>1)santaProgress=0;
+
 const startX=-viewWidth/2-4.5;
 const endX=viewWidth/2+4.5;
+
 santaGroup.position.x=startX+(endX-startX)*santaProgress;
 santaGroup.position.y=2.75+Math.sin(elapsed*2.2)*.18;
 santaGroup.rotation.z=Math.sin(elapsed*1.7)*.025;
 
-/* Tuần lộc nhấp nhô */
+/* TUẦN LỘC NHẤP NHÔ */
 santaGroup.children.forEach((child,index)=>{
-if(index>=2&&index<=4)child.rotation.z=Math.sin(elapsed*7+index)*.06;
+if(index>=2&&index<=4){
+child.rotation.z=Math.sin(elapsed*7+index)*.06;
+}
 });
 
-/* Santa thả quà theo chu kỳ */
+/* SANTA THẢ QUÀ */
 giftDropClock+=delta;
+
 if(giftDropClock>=3.2){
 dropGiftFromSanta();
 giftDropClock=0;
 }
 
-/* Quà rơi và phát nổ khi chạm đất */
+/* QUÀ RƠI VÀ PHÁT NỔ */
 animateFallingGifts(delta);
 
-/* Confetti và hiệu ứng lóe sáng */
+/* PHÁO GIẤY VÀ HIỆU ỨNG NỔ */
 animateConfetti(delta);
 animateExplosionEffects(delta);
 
@@ -1199,11 +1341,15 @@ if(photoList.length&&document.getElementById("scene4").classList.contains("activ
 renderTree(photoList);
 }
 }
+
 let resizeTimer;
+
 window.addEventListener("resize",()=>{
 clearTimeout(resizeTimer);
+
 resizeTimer=setTimeout(()=>{
 resizeThree();
+
 if(built)rebuildTree();
 },180);
 });
@@ -1213,6 +1359,7 @@ try{
 initThree();
 }catch(error){
 console.error("Không thể khởi tạo Three.js:",error);
+
 const errorBox=document.getElementById("error3");
 errorBox.style.display="block";
 errorBox.textContent="Không thể tải cảnh 3D. Hãy kiểm tra kết nối Internet hoặc trình duyệt.";
@@ -1225,6 +1372,7 @@ window.openLetter=openLetter;
 window.openLetterViewer=openLetterViewer;
 window.closeLetterViewer=closeLetterViewer;
 window.buildTree=buildTree;
+
 </script>
 </body>
 </html>
