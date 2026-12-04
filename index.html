@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -10,7 +11,6 @@
 :root{
     --night:#061426;
     --gold:#f6d99a;
-    --red:#b82e48;
 }
 
 *{box-sizing:border-box}
@@ -131,10 +131,7 @@ button:disabled{
     color:#ff5369;
     font-size:clamp(32px,6vw,68px);
     letter-spacing:1px;
-    text-shadow:
-        0 3px 12px #26040b,
-        0 0 22px #ff345d,
-        0 0 55px #d51e4b;
+    text-shadow:0 3px 12px #26040b,0 0 22px #ff345d,0 0 55px #d51e4b;
     margin:0 0 16px;
     animation:titleGlow 3s ease-in-out infinite alternate;
 }
@@ -142,10 +139,7 @@ button:disabled{
 @keyframes titleGlow{
     to{
         filter:brightness(1.25);
-        text-shadow:
-            0 3px 16px #26040b,
-            0 0 32px #ff345d,
-            0 0 75px #d51e4b;
+        text-shadow:0 3px 16px #26040b,0 0 32px #ff345d,0 0 75px #d51e4b;
     }
 }
 
@@ -492,7 +486,7 @@ button:disabled{
     to{opacity:1;transform:scale(1) translateY(0)}
 }
 
-/* ẢNH KỶ NIỆM */
+/* ẢNH RƠI */
 
 #fallingPhotos{
     position:absolute;
@@ -518,7 +512,7 @@ button:disabled{
     100%{transform:translateY(115vh) rotate(360deg)}
 }
 
-/* CÂY THÔNG TRANG TRÍ BẰNG ẢNH */
+/* CÂY THÔNG VÀ 50 QUẢ CHÂU ẢNH */
 
 #photoTree{
     position:absolute;
@@ -527,28 +521,47 @@ button:disabled{
     pointer-events:none;
 }
 
-/* Ảnh kỷ niệm */
+/* Mỗi ảnh trở thành một quả châu tròn */
 
 .tree-photo{
     position:absolute;
+    display:block;
     object-fit:cover;
+    aspect-ratio:1/1;
+    border-radius:50%;
     padding:2px;
-    background:#fff;
-    border:1px solid #fff;
-    border-radius:4px;
+    background:linear-gradient(145deg,#fff8d8,#d9b66e,#fff);
+    border:1px solid rgba(255,255,255,.9);
     opacity:0;
     transform:scale(.1) rotate(160deg);
     transition:
-        opacity .8s,
-        transform 1.2s cubic-bezier(.2,.8,.2,1),
-        filter .4s;
+        opacity .7s ease,
+        transform 1s cubic-bezier(.2,.8,.2,1),
+        filter .4s ease;
     z-index:8;
-    filter:
-        drop-shadow(0 0 5px var(--led-color,#ff1744))
-        drop-shadow(0 0 11px var(--led-color,#ff1744));
+    box-shadow:
+        0 0 5px var(--led-color,#ff1744),
+        0 0 12px var(--led-color,#ff1744),
+        0 0 22px rgba(255,255,255,.35),
+        inset 0 0 5px rgba(255,255,255,.8);
 }
 
-/* CÂY THÔNG PINE TREE */
+/* Ánh sáng nhỏ ở mép quả châu */
+
+.tree-photo:after{
+    content:"";
+    position:absolute;
+    width:25%;
+    height:25%;
+    top:13%;
+    left:19%;
+    border-radius:50%;
+    background:rgba(255,255,255,.55);
+    filter:blur(2px);
+    pointer-events:none;
+}
+
+/* CÂY PINE TREE Ở GIỮA */
 
 .tree-realistic{
     position:absolute;
@@ -897,7 +910,7 @@ button:disabled{
 </section>
 
 
-<!-- CẢNH 3: 48 ẢNH KỶ NIỆM -->
+<!-- CẢNH 3: 50 ẢNH KỶ NIỆM -->
 
 <section class="scene" id="scene3">
 
@@ -929,7 +942,7 @@ button:disabled{
 </section>
 
 
-<!-- CẢNH 4: CÂY THÔNG TRANG TRÍ BẰNG ẢNH -->
+<!-- CẢNH 4: CÂY THÔNG 50 QUẢ CHÂU ẢNH -->
 
 <section class="scene" id="scene4">
 
@@ -973,10 +986,10 @@ button:disabled{
 
 <script>
 
-/* CẤU HÌNH TÀI NGUYÊN */
+/* CẤU HÌNH 50 ẢNH */
 
 const imagePaths=Array.from(
-    {length:48},
+    {length:50},
     (_,i)=>`./Gift/${i+1}.jpg`
 );
 
@@ -1008,14 +1021,16 @@ const realisticAssets={
 
 };
 
+/* LED ĐỎ - HỒNG - TÍM */
+
 const ledColors=[
     "#ff1744",
-    "#ff5722",
-    "#ffeb3b",
-    "#39e75f",
-    "#00bfff",
-    "#3f51ff",
-    "#a020f0"
+    "#ff3158",
+    "#ff4f91",
+    "#e91e63",
+    "#d500f9",
+    "#a020f0",
+    "#7c4dff"
 ];
 
 let built=false;
@@ -1073,7 +1088,7 @@ document.querySelectorAll("[data-realistic]").forEach(img=>{
 });
 
 
-/* TẢI ẢNH PINE TREE */
+/* TẢI CÂY PINE TREE */
 
 setImageWithFallback(
     document.getElementById("realisticPine"),
@@ -1294,7 +1309,7 @@ function showFallingPhotos(){
 }
 
 
-/* ĐÈN LED TRÊN CÂY THÔNG */
+/* LED TRÊN CÂY THÔNG */
 
 function randomLedColor(){
 
@@ -1349,7 +1364,7 @@ function stopTreeLed(){
 }
 
 
-/* TẠO CÂY THÔNG TỪ 48 ẢNH */
+/* TẠO CÂY THÔNG TỪ 50 ẢNH */
 
 async function buildTree(){
 
@@ -1382,7 +1397,7 @@ async function buildTree(){
 
         }
 
-        // GIỮ NGUYÊN THỨ TỰ 1.jpg ĐẾN 48.jpg.
+        // Giữ nguyên thứ tự 1.jpg đến 50.jpg.
         photoList=[...imagePaths];
 
         go(4);
@@ -1412,7 +1427,7 @@ async function buildTree(){
 }
 
 
-/* XẾP 48 ẢNH KHÍT THEO DÁNG CÂY THÔNG */
+/* PHÂN BỐ 50 QUẢ CHÂU TRÊN CÂY THÔNG */
 
 function renderTree(photos){
 
@@ -1421,66 +1436,89 @@ function renderTree(photos){
     area.innerHTML="";
 
     /*
-        48 ẢNH ĐƯỢC CHIA THÀNH 7 TẦNG:
+       50 QUẢ CHÂU ĐƯỢC CHIA THÀNH 10 TẦNG:
 
-        Tầng 1:  1 ảnh
-        Tầng 2:  3 ảnh
-        Tầng 3:  5 ảnh
-        Tầng 4:  7 ảnh
-        Tầng 5:  9 ảnh
-        Tầng 6: 10 ảnh
-        Tầng 7: 13 ảnh
+       Tầng 1:  1 quả
+       Tầng 2:  2 quả
+       Tầng 3:  3 quả
+       Tầng 4:  4 quả
+       Tầng 5:  5 quả
+       Tầng 6:  6 quả
+       Tầng 7:  7 quả
+       Tầng 8:  7 quả
+       Tầng 9:  8 quả
+       Tầng 10: 7 quả
 
-        Tổng cộng: 48 ảnh.
+       Tổng cộng: 50 quả châu.
 
-        Ảnh được xếp lần lượt từ 1 đến 48.
+       Ảnh được giữ nguyên thứ tự từ 1 đến 50.
     */
 
-    const rows=[1,3,5,7,9,10,13];
+    const rows=[1,2,3,4,5,6,7,7,8,7];
 
-    const viewportW=window.innerWidth;
-
-    const viewportH=window.innerHeight;
-
-    // Chiều rộng ảnh thích hợp cho từng loại màn hình.
-    const photoW=Math.min(
-        48,
-        Math.max(23,viewportW*0.042)
-    );
-
-    const photoH=photoW*1.12;
-
-    // Khoảng bắt đầu của ảnh, chừa chỗ cho ngôi sao.
-    const top=viewportH*0.145;
-
-    // Khoảng cách dọc giữa các tầng.
-    const rowGap=Math.min(
-        photoH*1.08,
-        viewportH*0.095
-    );
-
-    // Độ rộng từng tầng theo dáng tam giác.
-    const widths=[
+    // Độ rộng tăng dần từ đỉnh xuống đáy.
+    const spreads=[
         0,
-        0.17,
-        0.29,
-        0.42,
-        0.55,
-        0.69,
-        0.84
+        0.16,
+        0.27,
+        0.38,
+        0.49,
+        0.60,
+        0.70,
+        0.79,
+        0.87,
+        0.93
     ];
 
-    // Kích thước vùng ảnh cây thông.
-    const treeWidth=viewportW<=600
-        ?viewportW*0.94
+    const viewportW=window.innerWidth;
+    const viewportH=window.innerHeight;
+
+    const isMobile=viewportW<=600;
+
+    // Kích thước cây khớp với CSS của Pine Tree.
+    const treeWidth=isMobile
+        ?viewportW
         :Math.min(viewportW*0.72,720);
+
+    let treeHeight;
+    let treeCenterY;
+
+    if(isMobile){
+
+        treeHeight=viewportH*0.78;
+        treeCenterY=viewportH*0.47;
+
+    }else{
+
+        treeHeight=Math.min(viewportH*0.84,850);
+        treeCenterY=viewportH*0.49;
+
+    }
+
+    if(viewportH<=650){
+        treeHeight=viewportH*0.76;
+    }
+
+    // Mép trên của ảnh cây thông.
+    const treeTop=treeCenterY-treeHeight/2;
+
+    // Kích thước quả châu.
+    const ballSize=Math.min(
+        isMobile?37:49,
+        Math.max(isMobile?25:32,treeWidth*0.064)
+    );
+
+    // Bắt đầu đặt quả châu dưới ngôi sao.
+    const firstY=0.13;
+
+    // Khoảng cách dọc giữa các tầng.
+    const verticalGap=0.078;
 
     let index=0;
 
     rows.forEach((count,row)=>{
 
-        // Độ rộng của tầng hiện tại.
-        const spread=treeWidth*widths[row];
+        const spread=treeWidth*spreads[row];
 
         for(let col=0;col<count;col++){
 
@@ -1492,29 +1530,55 @@ function renderTree(photos){
 
             img.src=photos[index];
 
-            img.alt=`Ảnh kỷ niệm ${index+1}`;
+            img.alt=`Quả châu kỷ niệm ${index+1}`;
 
-            // Căn giữa ảnh ở tầng đầu tiên.
-            const x=count===1
-                ?0
-                :-spread/2+col*(spread/(count-1));
+            // Tạo vị trí so le tự nhiên.
+            let x;
 
-            // Vị trí theo chiều dọc.
-            const y=top+row*rowGap;
+            if(count===1){
 
-            img.style.width=photoW+"px";
+                x=0;
 
-            img.style.height=photoH+"px";
+            }else{
+
+                x=-spread/2+(col/(count-1))*spread;
+
+            }
+
+            // Xê dịch nhẹ để không tạo cảm giác quá máy móc.
+            const alternating=(col%2===0?-1:1);
+
+            const horizontalJitter=
+                count===1?0:alternating*treeWidth*0.006;
+
+            const verticalJitter=
+                ((col%3)-1)*treeHeight*0.006;
+
+            x+=horizontalJitter;
+
+            const y=
+                treeTop+
+                treeHeight*(firstY+row*verticalGap)+
+                verticalJitter;
+
+            // Đặt quả châu chính xác theo tâm.
+            img.style.width=ballSize+"px";
+            img.style.height=ballSize+"px";
 
             img.style.left=
-                `calc(50% + ${x}px - ${photoW/2}px)`;
+                (viewportW/2+x-ballSize/2)+"px";
 
-            img.style.top=y+"px";
+            img.style.top=
+                (y-ballSize/2)+"px";
 
             img.style.setProperty(
                 "--led-color",
                 randomLedColor()
             );
+
+            // Xoay nhẹ từng quả châu cho tự nhiên.
+            img.style.rotate=
+                `${(col%2===0?-1:1)*(3+(row%3)*2)}deg`;
 
             area.appendChild(img);
 
@@ -1525,8 +1589,7 @@ function renderTree(photos){
 
                 img.style.opacity="1";
 
-                img.style.transform=
-                    "translateY(0) scale(1) rotate(0deg)";
+                img.style.transform="scale(1) rotate(0deg)";
 
             },current*35);
 
@@ -1536,15 +1599,7 @@ function renderTree(photos){
 
     });
 
-    if(index!==48){
-
-        console.warn(
-            "Số ảnh đã xếp lên cây:",
-            index,
-            "/ 48"
-        );
-
-    }
+    console.log("Đã xếp",index,"quả châu lên cây thông.");
 
     startTreeLed();
 
@@ -1690,7 +1745,7 @@ function burstGift(x,y){
 }
 
 
-/* TỰ ĐỘNG ĐIỀU CHỈNH CÂY THÔNG */
+/* TỰ ĐỘNG ĐIỀU CHỈNH KHI ĐỔI KÍCH THƯỚC MÀN HÌNH */
 
 let resizeTimer;
 
@@ -1716,9 +1771,6 @@ window.addEventListener("beforeunload",()=>{
     stopGifts();
 
 });
-
-
-/* KHỞI TẠO */
 
 </script>
 
