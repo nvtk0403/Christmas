@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -109,7 +109,23 @@ button:disabled{opacity:.55;cursor:wait}
 @keyframes subtitleIn{to{opacity:1}}
 #finaleButton:disabled{opacity:.5}
 
+/* BẢNG ĐIỀU KHIỂN ÂM LƯỢNG */
+#volumePanel{
+  position:fixed;right:18px;bottom:18px;z-index:300;
+  display:flex;align-items:center;gap:9px;
+  padding:9px 13px;border:1px solid rgba(255,255,255,.35);
+  border-radius:30px;background:rgba(5,18,38,.82);
+  backdrop-filter:blur(12px);box-shadow:0 5px 25px #0006;
+}
+#volumePanel button{
+  width:36px;height:36px;padding:0;font-size:17px;
+  border:0;box-shadow:none;background:transparent;
+}
+#volumeSlider{width:105px;accent-color:#f6d99a;cursor:pointer}
+#volumeText{min-width:35px;font:12px Arial,sans-serif;color:#fff2d2}
+
 @media(max-width:600px){
+#volumePanel{right:10px;bottom:10px;transform:scale(.9);transform-origin:bottom right}
 .moon{right:9%;top:7%}
 .mailbox{top:42%}
 .mailbox.open .envelope{transform:scale(1.03)}
@@ -201,6 +217,13 @@ button:disabled{opacity:.55;cursor:wait}
 <div class="snow-layer" id="snow4"></div>
 </section>
 
+<div id="volumePanel" aria-label="Điều chỉnh âm lượng">
+  <button id="muteButton" type="button" onclick="toggleMute()" aria-label="Bật hoặc tắt âm thanh">🔊</button>
+  <input id="volumeSlider" type="range" min="0" max="100" value="70"
+         aria-label="Âm lượng" oninput="setMasterVolume(this.value)">
+  <span id="volumeText">70%</span>
+</div>
+
 <script type="module">
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
 
@@ -221,6 +244,88 @@ let confettiParticles=[],explosionEffects=[];
 let giftDropClock=0,santaProgress=0,giftCollection=null;
 let finaleStarted=false,finaleFlightProgress=0,finaleFlightActive=false;
 let santaVoicePlayed=false;
+
+/* HỆ THỐNG ÂM THANH */
+const musicFiles = {
+  santa: "./Music/Santa.mp3",
+  christmas: "./Music/Christmas.mp3",
+  ngot: "./Music/Ngot.mp3",
+  mariah: "./Music/Mariah.mp3"
+};
+
+const santaAudio = new Audio(musicFiles.santa);
+const christmasAudio = new Audio(musicFiles.christmas);
+const ngotAudio = new Audio(musicFiles.ngot);
+const mariahAudio = new Audio(musicFiles.mariah);
+
+const musicPlaylist = [christmasAudio, ngotAudio, mariahAudio];
+let playlistStarted = false;
+let masterVolume = 0.70;
+let isMuted = false;
+
+[santaAudio, ...musicPlaylist].forEach(audio => {
+  audio.preload = "auto";
+  audio.volume = masterVolume;
+});
+
+function setMasterVolume(value) {
+  masterVolume = Math.max(0, Math.min(1, Number(value) / 100));
+  const effectiveVolume = isMuted ? 0 : masterVolume;
+
+  [santaAudio, ...musicPlaylist].forEach(audio => {
+    audio.volume = effectiveVolume;
+  });
+
+  if (masterGain) masterGain.gain.value = effectiveVolume;
+
+  const text = document.getElementById("volumeText");
+  const button = document.getElementById("muteButton");
+  if (text) text.textContent = Math.round(masterVolume * 100) + "%";
+  if (button) button.textContent = isMuted || masterVolume === 0 ? "🔇" : "🔊";
+}
+
+function toggleMute() {
+  isMuted = !isMuted;
+  setMasterVolume(document.getElementById("volumeSlider").value);
+}
+
+function playPlaylist(index) {
+  if (index >= musicPlaylist.length) return;
+
+  const audio = musicPlaylist[index];
+  audio.volume = isMuted ? 0 : masterVolume;
+  audio.currentTime = 0;
+
+  audio.onended = () => {
+    audio.onended = null;
+    playPlaylist(index + 1);
+  };
+
+  audio.onerror = () => {
+    console.warn("Không thể tải file nhạc:", audio.src);
+    audio.onended = null;
+    playPlaylist(index + 1);
+  };
+
+  audio.play().catch(error => {
+    console.warn("Trình duyệt không thể phát nhạc:", error);
+  });
+}
+
+function startMusicPlaylist() {
+  if (playlistStarted) return;
+  playlistStarted = true;
+  playPlaylist(0);
+}
+
+function playSantaSound() {
+  santaAudio.pause();
+  santaAudio.currentTime = 0;
+  santaAudio.volume = isMuted ? 0 : masterVolume;
+  santaAudio.play().catch(error => {
+    console.warn("Không thể phát file Santa:", error);
+  });
+}
 
 /* ẢNH NỀN */
 function setImageWithFallback(img,paths,onFail){
@@ -260,6 +365,9 @@ document.getElementById("mailbox").classList.add("open");
 const hint=document.getElementById("letterHint");
 hint.textContent="✨ Dành tặng riêng cho Yến Nhi ❤️";
 hint.classList.add("highlight");
+
+/* Chỉ bắt đầu danh sách nhạc sau thao tác mở thư đầu tiên */
+startMusicPlaylist();
 }
 function openLetterViewer(event){
 if(event)event.stopPropagation();
@@ -705,11 +813,17 @@ item.landed=true;fallingGifts.splice(i,1);
 
 /* ÂM THANH CHUÔNG TUẦN LỘC - KHÔNG CẦN FILE MP3 */
 let audioContext=null;
+let masterGain=null;
 function playSleighSound(){
 try{
 const AudioCtx=window.AudioContext||window.webkitAudioContext;
 if(!AudioCtx)return;
-if(!audioContext)audioContext=new AudioCtx();
+if(!audioContext){
+audioContext=new AudioCtx();
+masterGain=audioContext.createGain();
+masterGain.gain.value=isMuted?0:masterVolume;
+masterGain.connect(audioContext.destination);
+}
 if(audioContext.state==="suspended")audioContext.resume();
 
 const now=audioContext.currentTime;
@@ -723,7 +837,7 @@ oscillator.frequency.setValueAtTime(frequency,start);
 gain.gain.setValueAtTime(.0001,start);
 gain.gain.exponentialRampToValueAtTime(.12,start+.025);
 gain.gain.exponentialRampToValueAtTime(.0001,start+.55);
-oscillator.connect(gain);gain.connect(audioContext.destination);
+oscillator.connect(gain);gain.connect(masterGain);
 oscillator.start(start);oscillator.stop(start+.58);
 });
 [880,1174,1396,1760,1396,1174].forEach((frequency,index)=>{
@@ -734,33 +848,15 @@ oscillator.type="triangle";oscillator.frequency.value=frequency;
 gain.gain.setValueAtTime(.0001,start);
 gain.gain.exponentialRampToValueAtTime(.045,start+.02);
 gain.gain.exponentialRampToValueAtTime(.0001,start+.42);
-oscillator.connect(gain);gain.connect(audioContext.destination);
+oscillator.connect(gain);gain.connect(masterGain);
 oscillator.start(start);oscillator.stop(start+.45);
 });
 }catch(error){console.warn("Không thể phát âm thanh:",error)}
 }
 
-/* GIỌNG NÓI ÔNG GIÀ NOEL */
+/* SOUND ÔNG GIÀ NOEL */
 function speakSanta(){
-if(!("speechSynthesis" in window))return;
-try{
-window.speechSynthesis.cancel();
-const message=new SpeechSynthesisUtterance("Ho, ho, ho! Merry Christmas!");
-message.lang="en-US";
-message.rate=.82;
-message.pitch=.72;
-message.volume=1;
-
-const voices=window.speechSynthesis.getVoices();
-const santaVoice=
-voices.find(voice=>voice.lang.toLowerCase()==="en-us")||
-voices.find(voice=>voice.lang.toLowerCase().startsWith("en"));
-
-if(santaVoice)message.voice=santaVoice;
-window.speechSynthesis.speak(message);
-}catch(error){
-console.warn("Không thể phát giọng nói:",error);
-}
+  playSantaSound();
 }
 
 /* HIỆU ỨNG CÂY THÔNG PHÁT NỔ VÀ ẢNH RƠI */
@@ -948,6 +1044,8 @@ window.openLetterViewer=openLetterViewer;
 window.closeLetterViewer=closeLetterViewer;
 window.buildTree=buildTree;
 window.startFinale=startFinale;
+window.setMasterVolume=setMasterVolume;
+window.toggleMute=toggleMute;
 </script>
 </body>
 </html>
