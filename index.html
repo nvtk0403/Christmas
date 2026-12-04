@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#071426">
-<title>❤️ Món Quà Nhỏ Cho Yến Nhi ❤️</title>
+<title>Giáng Sinh dành cho Yến Nhi ❤️</title>
 
 <style>
 :root{
@@ -25,7 +25,7 @@ margin:0;
 body{
 overflow:hidden;
 background:var(--night);
-color:#fff;
+color:white;
 font-family:Georgia,"Times New Roman",serif;
 }
 
@@ -42,11 +42,11 @@ background:#071426;
 
 .scene.active{
 display:block;
-animation:sceneIn 1.1s ease both;
+animation:sceneIn 1s ease both;
 }
 
 @keyframes sceneIn{
-from{opacity:0;filter:blur(7px);transform:scale(1.018)}
+from{opacity:0;filter:blur(6px);transform:scale(1.015)}
 to{opacity:1;filter:blur(0);transform:scale(1)}
 }
 
@@ -87,18 +87,18 @@ button{
 border:1px solid rgba(255,255,255,.58);
 border-radius:999px;
 padding:11px 20px;
-color:#fff;
+color:white;
 background:rgba(255,255,255,.12);
 backdrop-filter:blur(12px);
 box-shadow:0 5px 24px #0004;
 cursor:pointer;
-transition:transform .25s,background .25s,border-color .25s;
+transition:.25s;
 }
 
 button:hover{
 transform:translateY(-2px);
 background:rgba(255,255,255,.25);
-border-color:#fff;
+border-color:white;
 }
 
 button:disabled{
@@ -200,6 +200,8 @@ from{opacity:.2;transform:scale(.7)}
 to{opacity:1;transform:scale(1.25)}
 }
 
+/* Tuyết 2D cho ba cảnh đầu */
+
 .snow-layer{
 position:absolute;
 inset:0;
@@ -211,7 +213,7 @@ z-index:70;
 .snowflake{
 position:absolute;
 top:-35px;
-color:#fff;
+color:white;
 text-shadow:0 0 8px #d9efff;
 animation:snowFall linear infinite;
 will-change:transform;
@@ -233,7 +235,7 @@ background:linear-gradient(0deg,rgba(221,239,255,.22),transparent);
 filter:blur(18px);
 }
 
-/* PHONG BÌ VÀ LÁ THƯ */
+/* PHONG BÌ */
 
 .mailbox{
 position:absolute;
@@ -487,7 +489,7 @@ from{opacity:0;transform:scale(.7) translateY(30px)}
 to{opacity:1;transform:scale(1) translateY(0)}
 }
 
-/* ẢNH KỶ NIỆM RƠI */
+/* ẢNH RƠI */
 
 #fallingPhotos{
 position:absolute;
@@ -502,7 +504,7 @@ width:clamp(43px,6vw,75px);
 height:clamp(55px,8vw,90px);
 object-fit:cover;
 padding:4px;
-background:#fff;
+background:white;
 box-shadow:0 5px 18px #0009;
 animation:fallPhoto linear infinite;
 }
@@ -526,7 +528,7 @@ pointer-events:none;
 position:absolute;
 object-fit:cover;
 padding:3px;
-background:#fff;
+background:white;
 border:1px solid rgba(255,255,255,.95);
 border-radius:3px;
 box-shadow:
@@ -552,7 +554,7 @@ line-height:1;
 color:#fff4a3;
 text-shadow:0 0 15px gold,0 0 40px yellow,0 0 70px white;
 animation:starLight 1s infinite alternate;
-z-index:18;
+z-index:20;
 pointer-events:none;
 }
 
@@ -563,7 +565,7 @@ transform:translateX(-50%) scale(1.15);
 }
 }
 
-/* KHUNG 3D */
+/* CANVAS 3D Ở PHÍA TRƯỚC CÂY */
 
 #threeCanvas{
 position:absolute;
@@ -571,11 +573,11 @@ inset:0;
 width:100%;
 height:100%;
 display:block;
-z-index:10;
+z-index:14;
 pointer-events:none;
 }
 
-/* HIỆU ỨNG TRANG TRÍ */
+/* NÚT VÀ THÔNG BÁO */
 
 .error-message{
 position:absolute;
@@ -596,6 +598,7 @@ text-align:center;
 @media(max-width:600px){
 
 .moon{right:9%;top:7%}
+
 .mailbox{top:42%}
 
 .mailbox.open .envelope{transform:scale(1.03)}
@@ -644,7 +647,6 @@ transform:translateY(-130px) scale(.95);
 *,*:before,*:after{
 animation-duration:.01ms!important;
 animation-iteration-count:1!important;
-scroll-behavior:auto!important;
 transition-duration:.01ms!important;
 }
 
@@ -654,7 +656,7 @@ transition-duration:.01ms!important;
 
 <body>
 
-<!-- CẢNH 1: LÀNG TUYẾT -->
+<!-- CẢNH 1 -->
 
 <section class="scene active" id="scene1">
 
@@ -681,7 +683,7 @@ Bắt đầu hành trình ✨
 </section>
 
 
-<!-- CẢNH 2: PHONG BÌ VÀ LÁ THƯ -->
+<!-- CẢNH 2 -->
 
 <section class="scene" id="scene2">
 
@@ -740,11 +742,8 @@ Mong rằng những điều tốt đẹp nhất sẽ luôn đến với Yến Nh
 </div>
 
 <div class="letter-controls">
-
 <button onclick="openLetter()">Mở phong bì 💌</button>
-
 <button onclick="go(3)">Tiếp tục ✨</button>
-
 </div>
 
 </div>
@@ -762,7 +761,7 @@ Mong rằng những điều tốt đẹp nhất sẽ luôn đến với Yến Nh
 </section>
 
 
-<!-- CẢNH 3: 50 ẢNH KỶ NIỆM -->
+<!-- CẢNH 3 -->
 
 <section class="scene" id="scene3">
 
@@ -794,7 +793,7 @@ Những khoảnh khắc được lưu giữ...
 </section>
 
 
-<!-- CẢNH 4: CÂY THÔNG VÀ SÂN KHẤU 3D -->
+<!-- CẢNH 4 -->
 
 <section class="scene" id="scene4">
 
@@ -805,13 +804,11 @@ Những khoảnh khắc được lưu giữ...
 <div class="moon"></div>
 <div class="stars" id="stars4"></div>
 
-<div class="top-star">★</div>
-
-<!-- Three.js sẽ tạo khung cảnh 3D tại đây -->
 <canvas id="threeCanvas"></canvas>
 
-<!-- Cây thông ghép từ 50 ảnh -->
 <div id="photoTree"></div>
+
+<div class="top-star">★</div>
 
 <div class="snow-layer" id="snow4"></div>
 
@@ -826,9 +823,9 @@ import * as THREE from
 "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
 
 
-/* ==========================================
-   1. CẤU HÌNH DỰ ÁN
-========================================== */
+/* =====================================
+   1. CẤU HÌNH
+===================================== */
 
 const imagePaths=Array.from(
 {length:50},
@@ -865,36 +862,51 @@ const ledColors=[
 
 let built=false;
 let building=false;
-let photoList=[];
 let imageResults=null;
+let photoList=[];
+
 let treeLedTimer=null;
 
-let threeReady=false;
-let threeActive=false;
-let santaGroup=null;
 let renderer=null;
 let camera=null;
 let threeScene=null;
 let clock=null;
-let giftGroups=[];
+
+let threeReady=false;
+let threeActive=false;
 
 let viewWidth=15;
 let viewHeight=10;
 
+let santaGroup=null;
 
-/* ==========================================
+let giftGroups=[];
+let fallingGifts=[];
+
+let snowParticles=null;
+let snowSpeeds=[];
+
+let lastGiftDrop=0;
+
+let giftDropClock=0;
+
+
+/* =====================================
    2. ẢNH NỀN
-========================================== */
+===================================== */
 
 function setImageWithFallback(img,paths,onFail){
 
 let index=0;
 
-const tryNext=()=>{
+function tryNext(){
 
 if(index>=paths.length){
+
 if(onFail)onFail();
+
 return;
+
 }
 
 img.onerror=()=>{
@@ -908,7 +920,7 @@ img.dataset.loaded="true";
 
 img.src=paths[index++];
 
-};
+}
 
 tryNext();
 
@@ -927,9 +939,9 @@ realisticAssets[key],
 });
 
 
-/* ==========================================
+/* =====================================
    3. CHUYỂN CẢNH
-========================================== */
+===================================== */
 
 function startJourney(){
 go(2);
@@ -967,9 +979,9 @@ stopTreeLed();
 }
 
 
-/* ==========================================
+/* =====================================
    4. PHONG BÌ VÀ LÁ THƯ
-========================================== */
+===================================== */
 
 function openLetter(){
 
@@ -1012,9 +1024,9 @@ closeLetterViewer();
 });
 
 
-/* ==========================================
-   5. TUYẾT RƠI
-========================================== */
+/* =====================================
+   5. TUYẾT 2D
+===================================== */
 
 function createSnow(id,amount){
 
@@ -1044,14 +1056,14 @@ area.appendChild(flake);
 
 }
 
-["snow1","snow2","snow3","snow4"].forEach(id=>{
+["snow1","snow2","snow3"].forEach(id=>{
 createSnow(id,125);
 });
 
 
-/* ==========================================
+/* =====================================
    6. SAO TRÊN BẦU TRỜI
-========================================== */
+===================================== */
 
 function createStars(id,amount){
 
@@ -1085,9 +1097,9 @@ createStars("stars3",75);
 createStars("stars4",95);
 
 
-/* ==========================================
-   7. KIỂM TRA 50 ẢNH
-========================================== */
+/* =====================================
+   7. KIỂM TRA ẢNH
+===================================== */
 
 function loadImage(src){
 
@@ -1118,9 +1130,9 @@ return imageResults;
 }
 
 
-/* ==========================================
+/* =====================================
    8. ẢNH KỶ NIỆM RƠI
-========================================== */
+===================================== */
 
 function showFallingPhotos(){
 
@@ -1151,9 +1163,9 @@ area.appendChild(img);
 }
 
 
-/* ==========================================
+/* =====================================
    9. LED CÂY THÔNG
-========================================== */
+===================================== */
 
 function randomLedColor(){
 
@@ -1208,9 +1220,9 @@ treeLedTimer=null;
 }
 
 
-/* ==========================================
-   10. DỰNG CÂY THÔNG TỪ 50 ẢNH
-========================================== */
+/* =====================================
+   10. DỰNG CÂY THÔNG 50 ẢNH
+===================================== */
 
 async function buildTree(){
 
@@ -1277,11 +1289,6 @@ function renderTree(photos){
 const area=document.getElementById("photoTree");
 
 area.innerHTML="";
-
-/*
-50 ảnh:
-1 + 3 + 5 + 7 + 9 + 11 + 14 = 50
-*/
 
 const rows=[1,3,5,7,9,11,14];
 
@@ -1351,10 +1358,7 @@ img.style.left=x+"px";
 
 img.style.top=y+"px";
 
-img.style.setProperty(
-"--led-color",
-randomLedColor()
-);
+img.style.setProperty("--led-color",randomLedColor());
 
 area.appendChild(img);
 
@@ -1378,16 +1382,12 @@ if(index!==50){
 console.warn("Số ảnh đã xếp:",index,"/ 50");
 }
 
-if(threeReady){
-startTreeLed();
-}
-
 }
 
 
-/* ==========================================
-   11. CÁC HÀM HỖ TRỢ DỰNG 3D
-========================================== */
+/* =====================================
+   11. VẬT LIỆU VÀ HÌNH HỌC 3D
+===================================== */
 
 function material(color,roughness=.65,metalness=.02){
 
@@ -1476,27 +1476,17 @@ material(color),
 }
 
 
-/* ==========================================
-   12. TẠO MÔ HÌNH TUẦN LỘC 3D
-========================================== */
+/* =====================================
+   12. TUẦN LỘC 3D
+===================================== */
 
 function createReindeer(){
 
 const deer=new THREE.Group();
 
-const brown=material("#9b542b");
-const lightBrown=material("#d58a4b");
-const darkBrown=material("#53301f");
-const hoofMat=material("#30251f");
-const antlerMat=material("#e8c99b");
-const black=material("#17151a");
-const white=material("#fff5e9");
-
 /* Thân */
 
 sphere(deer,0,0,0,.58,.34,.27,"#9b542b");
-
-/* Bụng */
 
 sphere(deer,-.02,-.12,.01,.43,.21,.28,"#d58a4b");
 
@@ -1508,11 +1498,7 @@ cylinder(deer,.32,.13,0,.53,.58,0,.16,"#9b542b");
 
 sphere(deer,.57,.62,0,.27,.3,.25,"#b66a37");
 
-/* Mõm */
-
 sphere(deer,.77,.51,.02,.2,.14,.2,"#e6b47c");
-
-/* Mũi */
 
 sphere(deer,.94,.55,.025,.075,.075,.075,"#38201b");
 
@@ -1558,7 +1544,7 @@ tube(deer,[
 [.49,1.38,-.08]
 ],.028,"#e8c99b");
 
-/* Bốn chân */
+/* Chân */
 
 const legs=[
 [-.38,-.22,.17],
@@ -1588,11 +1574,9 @@ p[0]+offset,-.66,p[2],
 
 });
 
-/* Đuôi */
+/* Đuôi và chuông */
 
 sphere(deer,-.58,.1,0,.13,.09,.11,"#e9d4b8");
-
-/* Chuông nhỏ */
 
 sphere(deer,.05,.31,.27,.075,.075,.055,"#f7c84b");
 
@@ -1601,27 +1585,20 @@ return deer;
 }
 
 
-/* ==========================================
-   13. TẠO ÔNG GIÀ NOEL 3D
-========================================== */
+/* =====================================
+   13. ÔNG GIÀ NOEL 3D
+===================================== */
 
 function createSanta(){
 
 const santa=new THREE.Group();
-
-const red=material("#c92336");
-const darkRed=material("#83192a");
-const white=material("#fff1df");
-const skin=material("#f0bd91");
-const gold=material("#f3c65c");
-const black=material("#24202a");
 
 /* Thân áo */
 
 const body=addMesh(
 santa,
 new THREE.CylinderGeometry(.48,.57,.8,24),
-red,
+material("#c92336"),
 0,0,0
 );
 
@@ -1649,12 +1626,12 @@ material("#30251f"),
 
 belt2.scale.z=.73;
 
-/* Khóa vàng */
+/* Khóa */
 
-const buckle=addMesh(
+addMesh(
 santa,
 new THREE.BoxGeometry(.19,.16,.08),
-gold,
+material("#f3c65c"),
 0,-.29,.38
 );
 
@@ -1662,7 +1639,7 @@ gold,
 
 sphere(santa,0,.68,0,.42,.43,.38,"#f0bd91");
 
-/* Râu trắng */
+/* Râu */
 
 sphere(santa,0,.39,.22,.37,.32,.23,"#fff1df");
 
@@ -1670,66 +1647,52 @@ sphere(santa,-.22,.49,.2,.17,.2,.16,"#fff1df");
 
 sphere(santa,.22,.49,.2,.17,.2,.16,"#fff1df");
 
-/* Râu nhọn */
-
 const beard=addMesh(
 santa,
 new THREE.ConeGeometry(.24,.5,16),
-white,
+material("#fff1df"),
 0,.16,.19
 );
 
 beard.rotation.x=-.15;
 
-/* Mũi */
+/* Mũi và mắt */
 
 sphere(santa,0,.68,.39,.105,.09,.08,"#e9a17c");
-
-/* Mắt */
 
 sphere(santa,-.14,.79,.33,.045,.05,.025,"#29202a");
 
 sphere(santa,.14,.79,.33,.045,.05,.025,"#29202a");
 
-/* Lông mày */
-
 sphere(santa,-.14,.9,.32,.11,.035,.025,"#fff1df");
 
 sphere(santa,.14,.9,.32,.11,.035,.025,"#fff1df");
 
-/* Mũ Noel */
+/* Mũ */
 
 const hat=addMesh(
 santa,
 new THREE.ConeGeometry(.36,.72,24),
-red,
+material("#c92336"),
 0,1.18,0
 );
 
 hat.rotation.z=-.12;
 
-/* Viền mũ */
-
-const brim=addMesh(
+addMesh(
 santa,
 new THREE.CylinderGeometry(.4,.4,.13,24),
-white,
+material("#fff1df"),
 0,.94,0
 );
 
-brim.scale.z=.95;
-
-/* Chóp mũ */
-
 sphere(santa,-.12,1.53,.01,.13,.13,.13,"#fff1df");
 
-/* Tay áo */
+/* Tay */
 
 cylinder(santa,-.36,.27,0,-.66,-.05,.12,.13,"#c92336");
 
 cylinder(santa,.36,.27,0,.66,-.05,.12,.13,"#c92336");
-
-/* Găng tay */
 
 sphere(santa,-.67,-.08,.12,.13,.13,.13,"#fff1df");
 
@@ -1745,7 +1708,7 @@ sphere(santa,-.2,-.69,.1,.18,.1,.23,"#30251f");
 
 sphere(santa,.2,-.69,.1,.18,.1,.23,"#30251f");
 
-/* Túi quà phía sau */
+/* Túi quà */
 
 sphere(santa,-.48,.15,-.18,.3,.35,.3,"#a91f36");
 
@@ -1754,9 +1717,9 @@ return santa;
 }
 
 
-/* ==========================================
+/* =====================================
    14. XE TRƯỢT TUYẾT 3D
-========================================== */
+===================================== */
 
 function createSleigh(){
 
@@ -1764,7 +1727,6 @@ const sleigh=new THREE.Group();
 
 const red=material("#b51e35",.35,.18);
 const gold=material("#f4c65c",.3,.65);
-const darkGold=material("#a8752c",.35,.5);
 const seatMat=material("#67202a");
 
 /* Thân xe */
@@ -1778,7 +1740,7 @@ red,
 
 body.rotation.z=-.08;
 
-/* Thành xe */
+/* Thành sau */
 
 const back=addMesh(
 sleigh,
@@ -1802,14 +1764,12 @@ front.rotation.z=.15;
 
 /* Ghế */
 
-const seat=addMesh(
+addMesh(
 sleigh,
 new THREE.BoxGeometry(.85,.18,.72),
 seatMat,
 -.1,.34,0
 );
-
-/* Tựa ghế */
 
 const seatBack=addMesh(
 sleigh,
@@ -1820,11 +1780,11 @@ red,
 
 seatBack.rotation.z=-.2;
 
-/* Trang trí vàng */
+/* Trang trí */
 
 for(let i=0;i<5;i++){
 
-const ornament=sphere(
+sphere(
 sleigh,
 -.65+i*.32,
 -.02,
@@ -1835,7 +1795,7 @@ sleigh,
 
 }
 
-/* Thanh trượt cong */
+/* Thanh trượt */
 
 tube(sleigh,[
 [-1.1,-.42,.43],
@@ -1855,7 +1815,7 @@ tube(sleigh,[
 [1.1,-.18,-.43]
 ],.055,"#f4c65c");
 
-/* Các thanh nối */
+/* Thanh nối */
 
 cylinder(sleigh,-.65,-.43,.43,-.65,-.08,.43,.035,"#e4b24e");
 
@@ -1865,7 +1825,7 @@ cylinder(sleigh,-.65,-.43,-.43,-.65,-.08,-.43,.035,"#e4b24e");
 
 cylinder(sleigh,.65,-.43,-.43,.65,-.08,-.43,.035,"#e4b24e");
 
-/* Viền vàng thân xe */
+/* Viền vàng */
 
 tube(sleigh,[
 [-.85,.25,.49],
@@ -1879,9 +1839,9 @@ return sleigh;
 }
 
 
-/* ==========================================
-   15. HỘP QUÀ 3D
-========================================== */
+/* =====================================
+   15. TẠO HỘP QUÀ 3D
+===================================== */
 
 function createGift(color,ribbonColor,size){
 
@@ -1889,9 +1849,8 @@ const gift=new THREE.Group();
 
 const boxMat=material(color,.32,.12);
 const ribbonMat=material(ribbonColor,.3,.35);
-const sideMat=material(color,.4,.08);
 
-/* Thân hộp */
+/* Thân */
 
 addMesh(
 gift,
@@ -1900,16 +1859,16 @@ boxMat,
 0,size*.38,0
 );
 
-/* Nắp hộp */
+/* Nắp */
 
 addMesh(
 gift,
 new THREE.BoxGeometry(size*1.08,size*.16,size*.88),
-sideMat,
+boxMat,
 0,size*.82,0
 );
 
-/* Dải ruy băng dọc */
+/* Ruy băng dọc */
 
 addMesh(
 gift,
@@ -1918,7 +1877,7 @@ ribbonMat,
 0,size*.43,0
 );
 
-/* Dải ruy băng ngang */
+/* Ruy băng ngang */
 
 addMesh(
 gift,
@@ -1927,7 +1886,7 @@ ribbonMat,
 0,size*.82,0
 );
 
-/* Nơ trái */
+/* Nơ */
 
 const bowLeft=addMesh(
 gift,
@@ -1938,8 +1897,6 @@ ribbonMat,
 
 bowLeft.rotation.y=.8;
 bowLeft.rotation.x=.5;
-
-/* Nơ phải */
 
 const bowRight=addMesh(
 gift,
@@ -1965,9 +1922,9 @@ return gift;
 }
 
 
-/* ==========================================
-   16. TẠO CỤM HỘP QUÀ 3D
-========================================== */
+/* =====================================
+   16. 25 HỘP QUÀ XẾP CHỒNG LÊN NHAU
+===================================== */
 
 function createGiftCollection(){
 
@@ -1979,91 +1936,222 @@ const colors=[
 ["#d69a35","#b51e36"],
 ["#8e2040","#f6e5ca"],
 ["#24628c","#f5d36d"],
-["#e3e0d5","#b51e36"]
+["#e3e0d5","#b51e36"],
+["#a52c75","#f5d36d"],
+["#247b8a","#fff0cf"]
 ];
 
-const sizes=[
-.75,1.05,.58,.85,.65,1.1,
-.72,.92,.55,.8,.68,.95
+const stacks=[
+
+/* Cụm trái - tầng dưới */
+
+{x:-5.1,y:-4.12,z:3.0,s:1.05,c:0},
+{x:-4.1,y:-4.12,z:3.1,s:.85,c:1},
+{x:-3.25,y:-4.12,z:3.2,s:.72,c:2},
+{x:-5.75,y:-4.12,z:2.7,s:.68,c:3},
+
+/* Cụm trái - tầng giữa */
+
+{x:-4.75,y:-3.28,z:3.1,s:.78,c:4},
+{x:-3.75,y:-3.35,z:3.2,s:.65,c:5},
+{x:-5.4,y:-3.42,z:2.8,s:.6,c:6},
+
+/* Cụm trái - tầng trên */
+
+{x:-4.4,y:-2.62,z:3.1,s:.55,c:7},
+{x:-5.25,y:-2.75,z:2.8,s:.48,c:2},
+
+/* Cụm phải - tầng dưới */
+
+{x:5.1,y:-4.12,z:3.0,s:1.05,c:1},
+{x:4.1,y:-4.12,z:3.1,s:.85,c:2},
+{x:3.25,y:-4.12,z:3.2,s:.72,c:3},
+{x:5.75,y:-4.12,z:2.7,s:.68,c:4},
+
+/* Cụm phải - tầng giữa */
+
+{x:4.75,y:-3.28,z:3.1,s:.78,c:5},
+{x:3.75,y:-3.35,z:3.2,s:.65,c:6},
+{x:5.4,y:-3.42,z:2.8,s:.6,c:7},
+
+/* Cụm phải - tầng trên */
+
+{x:4.4,y:-2.62,z:3.1,s:.55,c:0},
+{x:5.25,y:-2.75,z:2.8,s:.48,c:3},
+
+/* Cụm phía trước */
+
+{x:-2.35,y:-4.15,z:4.0,s:.75,c:2},
+{x:-1.55,y:-4.15,z:4.1,s:.62,c:4},
+{x:-.75,y:-4.15,z:4.2,s:.85,c:0},
+{x:.75,y:-4.15,z:4.2,s:.85,c:1},
+{x:1.55,y:-4.15,z:4.1,s:.62,c:3},
+{x:2.35,y:-4.15,z:4.0,s:.75,c:5},
+{x:0,y:-3.35,z:4.3,s:.55,c:6}
+
 ];
 
-const positions=[
-[-.78,.00],[-.48,.03],[-.20,.00],
-[.20,.00],[.48,.03],[.78,.00],
-[-.95,.01],[-.65,.05],[-.32,.00],
-[.32,.00],[.65,.05],[.95,.01]
-];
+stacks.forEach((item,index)=>{
 
-/* Tạo hộp quà ở hai bên chân cây */
-
-for(let i=0;i<positions.length;i++){
-
-const side=i<6?-1:1;
-
-const localIndex=i%6;
-
-const palette=colors[i%colors.length];
-
-const size=sizes[i];
+const palette=colors[item.c];
 
 const gift=createGift(
 palette[0],
 palette[1],
-size
+item.s
 );
-
-gift.scale.setScalar(1);
 
 gift.position.set(
-side*(2.9+Math.abs(positions[i][0])*.75),
--3.55+(localIndex%3)*.03,
-(localIndex%2)*.35
+item.x,
+item.y,
+item.z
 );
 
-gift.rotation.y=(Math.random()-.5)*.5;
+/* Đứng yên, không tự xoay */
 
-gift.rotation.z=(Math.random()-.5)*.12;
-
-giftGroups.push(gift);
+gift.rotation.set(
+0,
+(index%2===0?.08:-.08),
+0
+);
 
 threeScene.add(gift);
 
-}
+giftGroups.push(gift);
 
-/* Hai hộp quà lớn phía trước */
-
-const largeGift1=createGift("#a51d35","#f5d16d",1.15);
-
-largeGift1.position.set(-3.2,-3.85,1);
-
-largeGift1.rotation.y=.2;
-
-threeScene.add(largeGift1);
-
-giftGroups.push(largeGift1);
-
-const largeGift2=createGift("#176647","#e8c36a",1.2);
-
-largeGift2.position.set(3.2,-3.85,1);
-
-largeGift2.rotation.y=-.2;
-
-threeScene.add(largeGift2);
-
-giftGroups.push(largeGift2);
+});
 
 }
 
 
-/* ==========================================
-   17. DỰNG TOÀN BỘ ÔNG GIÀ NOEL VÀ TUẦN LỘC
-========================================== */
+/* =====================================
+   17. MẶT ĐẤT TUYẾT 3D
+===================================== */
+
+function createSnowGround(){
+
+const ground=new THREE.Group();
+
+/* Nền đất tuyết */
+
+const groundMat=new THREE.MeshStandardMaterial({
+color:"#dceeff",
+roughness:.92,
+metalness:0
+});
+
+const base=addMesh(
+ground,
+new THREE.BoxGeometry(22,.5,10),
+groundMat,
+0,-4.85,1.2
+);
+
+base.receiveShadow=true;
+
+/* Lớp tuyết phía trên */
+
+const snowTop=addMesh(
+ground,
+new THREE.BoxGeometry(22,.17,10),
+material("#f3f8ff",.9),
+0,-4.51,1.2
+);
+
+snowTop.receiveShadow=true;
+
+/* Những ụ tuyết */
+
+for(let i=0;i<22;i++){
+
+const mound=addMesh(
+ground,
+new THREE.SphereGeometry(.35+Math.random()*.45,16,12),
+material("#eaf5ff",1),
+-10+Math.random()*20,
+-4.48+Math.random()*.09,
+-1+Math.random()*4
+);
+
+mound.scale.y=.3;
+
+}
+
+/* Ánh sáng trên nền tuyết */
+
+const groundLight=new THREE.PointLight(
+0xb7dfff,
+1.7,
+16
+);
+
+groundLight.position.set(0,-3.7,3);
+
+ground.add(groundLight);
+
+threeScene.add(ground);
+
+}
+
+
+/* =====================================
+   18. TUYẾT RƠI 3D
+===================================== */
+
+function create3DSnow(){
+
+const count=650;
+
+const geometry=new THREE.BufferGeometry();
+
+const positions=new Float32Array(count*3);
+
+snowSpeeds=[];
+
+for(let i=0;i<count;i++){
+
+positions[i*3]=(Math.random()-.5)*viewWidth*1.8;
+
+positions[i*3+1]=-5+Math.random()*11;
+
+positions[i*3+2]=Math.random()*8-2;
+
+snowSpeeds.push(.7+Math.random()*1.5);
+
+}
+
+geometry.setAttribute(
+"position",
+new THREE.BufferAttribute(positions,3)
+);
+
+const snowMaterial=new THREE.PointsMaterial({
+color:0xffffff,
+size:.055,
+transparent:true,
+opacity:.9,
+sizeAttenuation:true
+});
+
+snowParticles=new THREE.Points(
+geometry,
+snowMaterial
+);
+
+threeScene.add(snowParticles);
+
+}
+
+
+/* =====================================
+   19. SANTA VÀ XE TUẦN LỘC
+===================================== */
 
 function createSantaFlight(){
 
 santaGroup=new THREE.Group();
 
-/* Xe trượt tuyết */
+/* Xe */
 
 const sleigh=createSleigh();
 
@@ -2071,7 +2159,7 @@ sleigh.position.set(-1.65,-.15,0);
 
 santaGroup.add(sleigh);
 
-/* Ông già Noel */
+/* Santa */
 
 const santa=createSanta();
 
@@ -2081,7 +2169,7 @@ santa.scale.setScalar(.72);
 
 santaGroup.add(santa);
 
-/* Ba chú tuần lộc */
+/* Ba tuần lộc */
 
 const deerPositions=[
 [-.1,-.05,0],
@@ -2105,7 +2193,7 @@ santaGroup.add(deer);
 
 });
 
-/* Dây kéo xe */
+/* Dây kéo */
 
 tube(santaGroup,[
 [-.75,-.25,.15],
@@ -2131,7 +2219,7 @@ tube(santaGroup,[
 [2.35,-.1,.15]
 ],.018,"#e6bd64");
 
-/* Chuông vàng trên dây */
+/* Chuông */
 
 sphere(
 santaGroup,
@@ -2147,7 +2235,7 @@ santaGroup,
 "#f6c84d"
 );
 
-/* Đèn phát sáng nhỏ */
+/* Đèn */
 
 const noseLight=new THREE.PointLight("#ff4242",1.2,2);
 
@@ -2160,9 +2248,118 @@ threeScene.add(santaGroup);
 }
 
 
-/* ==========================================
-   18. ÁNH SÁNG VÀ KHUNG CẢNH THREE.JS
-========================================== */
+/* =====================================
+   20. SANTA THẢ HỘP QUÀ 3D
+===================================== */
+
+function dropGiftFromSanta(){
+
+if(!santaGroup)return;
+
+const palette=[
+
+["#bd2038","#f8d36c"],
+["#176a4b","#f6d37a"],
+["#d69a35","#b51e36"],
+["#8e2040","#f6e5ca"],
+["#24628c","#f5d36d"],
+["#a52c75","#f5d36d"]
+
+];
+
+const color=palette[
+Math.floor(Math.random()*palette.length)
+];
+
+const gift=createGift(
+color[0],
+color[1],
+.38+Math.random()*.18
+);
+
+/* Vị trí thả quà từ xe */
+
+const worldPosition=new THREE.Vector3(
+-1.6,
+-.5,
+.5
+);
+
+santaGroup.localToWorld(worldPosition);
+
+gift.position.copy(worldPosition);
+
+/* Không xoay */
+
+gift.rotation.set(0,0,0);
+
+threeScene.add(gift);
+
+fallingGifts.push({
+object:gift,
+speed:2.1+Math.random()*.8,
+landed:false
+});
+
+/* Giới hạn số quà được thả để tránh nặng máy */
+
+if(fallingGifts.length>18){
+
+const old=fallingGifts.shift();
+
+threeScene.remove(old.object);
+
+old.object.traverse(child=>{
+
+if(child.geometry)child.geometry.dispose();
+
+if(child.material)child.material.dispose();
+
+});
+
+}
+
+}
+
+
+/* =====================================
+   21. HOẠT ẢNH QUÀ RƠI VÀ CHẠM ĐẤT
+===================================== */
+
+function animateFallingGifts(delta){
+
+for(let i=fallingGifts.length-1;i>=0;i--){
+
+const item=fallingGifts[i];
+
+if(item.landed)continue;
+
+/* Rơi xuống */
+
+item.object.position.y-=item.speed*delta;
+
+/* Chạm nền tuyết */
+
+if(item.object.position.y<=-4.0){
+
+item.object.position.y=-4.0;
+
+item.landed=true;
+
+/* Giữ nguyên vị trí, không xoay */
+
+item.object.rotation.set(0,0,0);
+
+}
+
+}
+
+}
+
+
+/* =====================================
+   22. KHỞI TẠO THREE.JS
+===================================== */
 
 function initThree(){
 
@@ -2192,7 +2389,7 @@ renderer.toneMapping=THREE.ACESFilmicToneMapping;
 
 renderer.toneMappingExposure=1.25;
 
-/* Cảnh 3D */
+/* Scene */
 
 threeScene=new THREE.Scene();
 
@@ -2227,7 +2424,7 @@ keyLight.position.set(-5,9,10);
 
 threeScene.add(keyLight);
 
-/* Ánh sáng xanh từ tuyết */
+/* Ánh sáng xanh */
 
 const blueLight=new THREE.DirectionalLight(
 0x80baff,
@@ -2238,7 +2435,7 @@ blueLight.position.set(7,4,-5);
 
 threeScene.add(blueLight);
 
-/* Ánh sáng vàng từ mặt đất */
+/* Ánh sáng vàng */
 
 const warmLight=new THREE.PointLight(
 0xffc66d,
@@ -2250,7 +2447,7 @@ warmLight.position.set(0,-3,5);
 
 threeScene.add(warmLight);
 
-/* Quầng sáng trang trí */
+/* Quầng sáng */
 
 const glowLight=new THREE.PointLight(
 0xffd58a,
@@ -2262,15 +2459,15 @@ glowLight.position.set(0,-1,4);
 
 threeScene.add(glowLight);
 
-/* Tạo Santa */
+/* Tạo nền, quà, Santa và tuyết */
 
-createSantaFlight();
-
-/* Tạo quà */
+createSnowGround();
 
 createGiftCollection();
 
-/* Đồng hồ hoạt ảnh */
+createSantaFlight();
+
+create3DSnow();
 
 clock=new THREE.Clock();
 
@@ -2283,9 +2480,9 @@ animateThree();
 }
 
 
-/* ==========================================
-   19. CAMERA VÀ RESPONSIVE
-========================================== */
+/* =====================================
+   23. RESPONSIVE CAMERA
+===================================== */
 
 function resizeThree(){
 
@@ -2301,8 +2498,6 @@ viewHeight=10;
 
 viewWidth=viewHeight*aspect;
 
-/* Camera cố định, chỉ cập nhật khung hình */
-
 camera.left=-viewWidth/2;
 
 camera.right=viewWidth/2;
@@ -2315,31 +2510,30 @@ camera.updateProjectionMatrix();
 
 renderer.setSize(width,height);
 
-/* Điều chỉnh vị trí quà theo màn hình */
+if(snowParticles){
 
-if(giftGroups.length){
+const positions=snowParticles.geometry.attributes.position.array;
 
-giftGroups.forEach((gift,index)=>{
+for(let i=0;i<snowSpeeds.length;i++){
 
-const side=index%2===0?-1:1;
+if(Math.abs(positions[i*3])>viewWidth/2){
 
-const spread=Math.min(
-viewWidth*.36,
-4.2
-);
+positions[i*3]=(Math.random()-.5)*viewWidth;
 
-gift.position.x=side*(spread+(index%3)*.35);
+}
 
-});
+}
+
+snowParticles.geometry.attributes.position.needsUpdate=true;
 
 }
 
 }
 
 
-/* ==========================================
-   20. HOẠT ẢNH SANTA BAY
-========================================== */
+/* =====================================
+   24. HOẠT ẢNH 3D
+===================================== */
 
 let santaProgress=0;
 
@@ -2353,15 +2547,41 @@ const delta=Math.min(clock.getDelta(),.05);
 
 const elapsed=clock.elapsedTime;
 
-/* Chỉ cập nhật khung cảnh khi đang ở cảnh 4 */
+/* Chỉ chạy hoạt ảnh khi ở cảnh 4 */
 
 if(threeActive){
+
+/* Tuyết 3D */
+
+if(snowParticles){
+
+const positions=snowParticles.geometry.attributes.position.array;
+
+for(let i=0;i<snowSpeeds.length;i++){
+
+positions[i*3+1]-=snowSpeeds[i]*delta;
+
+positions[i*3]+=Math.sin(elapsed+i)*.002;
+
+if(positions[i*3+1]<-5){
+
+positions[i*3+1]=5+Math.random()*2;
+
+positions[i*3]=(Math.random()-.5)*viewWidth*1.8;
+
+}
+
+}
+
+snowParticles.geometry.attributes.position.needsUpdate=true;
+
+}
+
+/* Santa bay ngang */
 
 santaProgress+=delta/19;
 
 if(santaProgress>1)santaProgress=0;
-
-/* Bay từ trái sang phải */
 
 const startX=-viewWidth/2-4.5;
 
@@ -2370,17 +2590,13 @@ const endX=viewWidth/2+4.5;
 santaGroup.position.x=
 startX+(endX-startX)*santaProgress;
 
-/* Chuyển động nhấp nhô nhẹ */
-
 santaGroup.position.y=
 2.75+Math.sin(elapsed*2.2)*.18;
-
-/* Chuyển động nghiêng nhẹ */
 
 santaGroup.rotation.z=
 Math.sin(elapsed*1.7)*.025;
 
-/* Tuần lộc chuyển động chân */
+/* Tuần lộc nhấp nhô nhẹ */
 
 santaGroup.children.forEach((child,index)=>{
 
@@ -2393,16 +2609,23 @@ Math.sin(elapsed*7+index)*.06;
 
 });
 
-/* Quà lấp lánh nhẹ */
+/* Santa thả quà theo chu kỳ */
 
-giftGroups.forEach((gift,index)=>{
+giftDropClock+=delta;
 
-gift.rotation.y+=delta*.12;
+if(giftDropClock>=3.2){
 
-gift.position.y+=
-Math.sin(elapsed*1.8+index)*.0009;
+dropGiftFromSanta();
 
-});
+giftDropClock=0;
+
+}
+
+/* Quà rơi */
+
+animateFallingGifts(delta);
+
+/* Render */
 
 renderer.render(threeScene,camera);
 
@@ -2411,9 +2634,9 @@ renderer.render(threeScene,camera);
 }
 
 
-/* ==========================================
-   21. TỰ ĐỘNG ĐIỀU CHỈNH KÍCH THƯỚC CÂY
-========================================== */
+/* =====================================
+   25. LED VÀ ĐIỀU CHỈNH KÍCH THƯỚC
+===================================== */
 
 function rebuildTree(){
 
@@ -2445,9 +2668,9 @@ if(built)rebuildTree();
 });
 
 
-/* ==========================================
-   22. KHỞI ĐỘNG
-========================================== */
+/* =====================================
+   26. KHỞI ĐỘNG
+===================================== */
 
 try{
 
@@ -2467,9 +2690,9 @@ errorBox.textContent=
 }
 
 
-/* ==========================================
-   23. ĐƯA HÀM RA NGOÀI ĐỂ HTML GỌI ĐƯỢC
-========================================== */
+/* =====================================
+   27. KẾT NỐI VỚI HTML
+===================================== */
 
 window.startJourney=startJourney;
 
