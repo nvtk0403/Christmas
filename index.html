@@ -200,7 +200,7 @@ from{opacity:.2;transform:scale(.7)}
 to{opacity:1;transform:scale(1.25)}
 }
 
-/* Tuyết 2D cho ba cảnh đầu */
+/* TUYẾT 2D */
 
 .snow-layer{
 position:absolute;
@@ -565,7 +565,7 @@ transform:translateX(-50%) scale(1.15);
 }
 }
 
-/* CANVAS 3D Ở PHÍA TRƯỚC CÂY */
+/* CANVAS 3D */
 
 #threeCanvas{
 position:absolute;
@@ -577,7 +577,7 @@ z-index:14;
 pointer-events:none;
 }
 
-/* NÚT VÀ THÔNG BÁO */
+/* THÔNG BÁO */
 
 .error-message{
 position:absolute;
@@ -598,7 +598,6 @@ text-align:center;
 @media(max-width:600px){
 
 .moon{right:9%;top:7%}
-
 .mailbox{top:42%}
 
 .mailbox.open .envelope{transform:scale(1.03)}
@@ -657,7 +656,6 @@ transition-duration:.01ms!important;
 <body>
 
 <!-- CẢNH 1 -->
-
 <section class="scene active" id="scene1">
 
 <img class="scene-bg" data-realistic="village" alt="Làng phủ tuyết trong đêm Giáng Sinh">
@@ -667,24 +665,16 @@ transition-duration:.01ms!important;
 <div class="fog"></div>
 
 <div class="center first-screen">
-
 <h1 class="red-title">🎄 Merry Christmas 🎄</h1>
-
 <p>Một món quà nhỏ dành riêng cho Yến Nhi...</p>
-
-<button class="start-button" onclick="startJourney()">
-Bắt đầu hành trình ✨
-</button>
-
+<button class="start-button" onclick="startJourney()">Bắt đầu hành trình ✨</button>
 </div>
 
 <div class="snow-layer" id="snow1"></div>
-
 </section>
 
 
 <!-- CẢNH 2 -->
-
 <section class="scene" id="scene2">
 
 <img class="scene-bg" data-realistic="snow" alt="Rừng thông phủ tuyết">
@@ -698,7 +688,6 @@ Bắt đầu hành trình ✨
 <div class="mailbox" id="mailbox">
 
 <div class="envelope" onclick="openLetter()">
-
 <div class="env-back"></div>
 
 <div class="letter-paper" id="originalLetter" onclick="openLetterViewer(event)" title="Bấm để xem nội dung">
@@ -709,7 +698,6 @@ Bắt đầu hành trình ✨
 </div>
 
 <div class="letter-content">
-
 <h2>Gửi Yến Nhi, ❤️</h2>
 
 <p>
@@ -727,14 +715,12 @@ Mong rằng những điều tốt đẹp nhất sẽ luôn đến với Yến Nh
 </p>
 
 <p class="signature">Merry Christmas, ❤️</p>
-
 </div>
 </div>
 
 <div class="env-flap"></div>
 <div class="env-front"></div>
 <div class="seal">❤️</div>
-
 </div>
 
 <div class="letter-hint" id="letterHint">
@@ -749,20 +735,15 @@ Mong rằng những điều tốt đẹp nhất sẽ luôn đến với Yến Nh
 </div>
 
 <div class="letter-viewer" id="letterViewer" onclick="closeLetterViewer()">
-
 <button class="letter-close" onclick="closeLetterViewer()" aria-label="Đóng thư">×</button>
-
 <div class="letter-viewer-paper" id="letterViewerPaper" onclick="event.stopPropagation()"></div>
-
 </div>
 
 <div class="snow-layer" id="snow2"></div>
-
 </section>
 
 
 <!-- CẢNH 3 -->
-
 <section class="scene" id="scene3">
 
 <img class="scene-bg" data-realistic="snow" alt="Rừng thông mùa đông">
@@ -775,7 +756,6 @@ Mong rằng những điều tốt đẹp nhất sẽ luôn đến với Yến Nh
 <div id="fallingPhotos"></div>
 
 <div class="center" style="top:86%">
-
 <p style="font-size:clamp(16px,2.5vw,22px);text-shadow:0 2px 12px #000">
 Những khoảnh khắc được lưu giữ...
 </p>
@@ -783,18 +763,14 @@ Những khoảnh khắc được lưu giữ...
 <button id="treeButton" onclick="buildTree()" style="font-size:23px;background:#ffffff20;box-shadow:0 0 22px #fff5">
 ✨ 🎄 ✨
 </button>
-
 </div>
 
 <div class="error-message" id="error3"></div>
-
 <div class="snow-layer" id="snow3"></div>
-
 </section>
 
 
 <!-- CẢNH 4 -->
-
 <section class="scene" id="scene4">
 
 <img class="scene-bg" data-realistic="snow" alt="Rừng thông tuyết đêm">
@@ -811,11 +787,8 @@ Những khoảnh khắc được lưu giữ...
 <div class="top-star">★</div>
 
 <div class="snow-layer" id="snow4"></div>
-
 </section>
 
-
-<!-- THREE.JS -->
 
 <script type="module">
 
@@ -833,38 +806,35 @@ const imagePaths=Array.from(
 );
 
 const realisticAssets={
-
 village:[
 "./Realistic/Village.jpg",
 "./Realistic/Village.jpeg",
 "./Realistic/Village.png",
 "./Realistic/Village.webp"
 ],
-
 snow:[
 "./Realistic/Snow 2.jpg",
 "./Realistic/Snow 2.jpeg",
 "./Realistic/Snow 2.png",
 "./Realistic/Snow 2.webp"
 ]
-
 };
 
 const ledColors=[
-"#ff1744",
-"#ff5722",
-"#ffeb3b",
-"#39e75f",
-"#00bfff",
-"#3f51ff",
-"#a020f0"
+"#ff1744","#ff5722","#ffeb3b",
+"#39e75f","#00bfff","#3f51ff","#a020f0"
+];
+
+const confettiColors=[
+"#ff1744","#ffeb3b","#00e5ff",
+"#39e75f","#ff9100","#e040fb",
+"#ffffff","#ff4081","#7c4dff"
 ];
 
 let built=false;
 let building=false;
 let imageResults=null;
 let photoList=[];
-
 let treeLedTimer=null;
 
 let renderer=null;
@@ -879,16 +849,14 @@ let viewWidth=15;
 let viewHeight=10;
 
 let santaGroup=null;
-
-let giftGroups=[];
 let fallingGifts=[];
-
 let snowParticles=null;
 let snowSpeeds=[];
 
-let lastGiftDrop=0;
+let confettiParticles=[];
 
 let giftDropClock=0;
+let santaProgress=0;
 
 
 /* =====================================
@@ -902,11 +870,8 @@ let index=0;
 function tryNext(){
 
 if(index>=paths.length){
-
 if(onFail)onFail();
-
 return;
-
 }
 
 img.onerror=()=>{
@@ -990,7 +955,6 @@ document.getElementById("mailbox").classList.add("open");
 const hint=document.getElementById("letterHint");
 
 hint.textContent="✨ Dành tặng riêng cho Yến Nhi ❤️";
-
 hint.classList.add("highlight");
 
 }
@@ -1010,17 +974,11 @@ document.getElementById("letterViewer").classList.add("active");
 }
 
 function closeLetterViewer(){
-
 document.getElementById("letterViewer").classList.remove("active");
-
 }
 
 document.addEventListener("keydown",event=>{
-
-if(event.key==="Escape"){
-closeLetterViewer();
-}
-
+if(event.key==="Escape")closeLetterViewer();
 });
 
 
@@ -1037,17 +995,11 @@ for(let i=0;i<amount;i++){
 const flake=document.createElement("span");
 
 flake.className="snowflake";
-
 flake.textContent=Math.random()>.52?"❄":"·";
-
 flake.style.left=Math.random()*100+"%";
-
 flake.style.fontSize=(6+Math.random()*17)+"px";
-
 flake.style.opacity=.25+Math.random()*.7;
-
 flake.style.animationDuration=(6+Math.random()*12)+"s";
-
 flake.style.animationDelay=(-Math.random()*16)+"s";
 
 area.appendChild(flake);
@@ -1074,15 +1026,10 @@ for(let i=0;i<amount;i++){
 const star=document.createElement("span");
 
 star.className="star";
-
 star.textContent="✦";
-
 star.style.left=Math.random()*100+"%";
-
 star.style.top=Math.random()*72+"%";
-
 star.style.fontSize=(5+Math.random()*12)+"px";
-
 star.style.animationDelay=Math.random()*4+"s";
 
 area.appendChild(star);
@@ -1108,9 +1055,7 @@ return new Promise(resolve=>{
 const img=new Image();
 
 img.onload=()=>resolve({src,ok:true});
-
 img.onerror=()=>resolve({src,ok:false});
-
 img.src=src;
 
 });
@@ -1147,13 +1092,9 @@ photoList.forEach(src=>{
 const img=document.createElement("img");
 
 img.className="fall-photo";
-
 img.src=src;
-
 img.style.left=Math.random()*94+"%";
-
 img.style.animationDelay=Math.random()*8+"s";
-
 img.style.animationDuration=(8+Math.random()*8)+"s";
 
 area.appendChild(img);
@@ -1178,9 +1119,7 @@ Math.floor(Math.random()*ledColors.length)
 function changeTreeLed(){
 
 document.querySelectorAll("#photoTree .tree-photo").forEach(img=>{
-
 img.style.setProperty("--led-color",randomLedColor());
-
 });
 
 }
@@ -1188,7 +1127,6 @@ img.style.setProperty("--led-color",randomLedColor());
 function startTreeLed(){
 
 stopTreeLed();
-
 changeTreeLed();
 
 treeLedTimer=setInterval(()=>{
@@ -1196,9 +1134,7 @@ treeLedTimer=setInterval(()=>{
 document.querySelectorAll("#photoTree .tree-photo").forEach(img=>{
 
 if(Math.random()>.18){
-
 img.style.setProperty("--led-color",randomLedColor());
-
 }
 
 });
@@ -1210,11 +1146,8 @@ img.style.setProperty("--led-color",randomLedColor());
 function stopTreeLed(){
 
 if(treeLedTimer){
-
 clearInterval(treeLedTimer);
-
 treeLedTimer=null;
-
 }
 
 }
@@ -1231,17 +1164,14 @@ if(building)return;
 building=true;
 
 const button=document.getElementById("treeButton");
-
 const error=document.getElementById("error3");
 
 button.disabled=true;
-
 error.style.display="none";
 
 try{
 
 const results=await checkAllImages();
-
 const missing=results.filter(item=>!item.ok);
 
 if(missing.length){
@@ -1258,17 +1188,31 @@ return;
 photoList=[...imagePaths];
 
 go(4);
-
 renderTree(photoList);
-
 built=true;
+
+if(threeReady){
+
+setTimeout(()=>{
+
+createConfettiBurst(0,0,4,320);
+
+},500);
+
+setTimeout(()=>{
+
+createConfettiBurst(-2,1,3,130);
+createConfettiBurst(2,1,3,130);
+
+},1100);
+
+}
 
 }catch(err){
 
 console.error(err);
 
 error.style.display="block";
-
 error.textContent="Có lỗi khi tải ảnh. Vui lòng thử lại.";
 
 go(3);
@@ -1276,7 +1220,6 @@ go(3);
 }finally{
 
 building=false;
-
 button.disabled=false;
 
 }
@@ -1301,7 +1244,6 @@ Math.max(34,viewportW*.052)
 );
 
 const photoH=photoW*1.22;
-
 const horizontalGap=photoW*1.13;
 
 const verticalGap=Math.min(
@@ -1341,23 +1283,16 @@ if(index>=photos.length)break;
 const img=document.createElement("img");
 
 img.className="tree-photo";
-
 img.src=photos[index];
-
 img.alt=`Ảnh kỷ niệm ${index+1}`;
 
 const x=(viewportW-rowWidth)/2+col*gapX;
-
 const y=startY+row*gapY;
 
 img.style.width=finalW+"px";
-
 img.style.height=finalH+"px";
-
 img.style.left=x+"px";
-
 img.style.top=y+"px";
-
 img.style.setProperty("--led-color",randomLedColor());
 
 area.appendChild(img);
@@ -1367,7 +1302,6 @@ const current=index;
 setTimeout(()=>{
 
 img.style.opacity="1";
-
 img.style.transform="scale(1) rotate(0deg)";
 
 },current*35);
@@ -1404,9 +1338,7 @@ function addMesh(parent,geometry,mat,x,y,z){
 const mesh=new THREE.Mesh(geometry,mat);
 
 mesh.position.set(x,y,z);
-
 mesh.castShadow=true;
-
 mesh.receiveShadow=true;
 
 parent.add(mesh);
@@ -1433,11 +1365,9 @@ return mesh;
 function cylinder(parent,x1,y1,z1,x2,y2,z2,radius,color){
 
 const start=new THREE.Vector3(x1,y1,z1);
-
 const end=new THREE.Vector3(x2,y2,z2);
 
 const direction=new THREE.Vector3().subVectors(end,start);
-
 const length=direction.length();
 
 const mesh=addMesh(
@@ -1466,12 +1396,7 @@ points.map(p=>new THREE.Vector3(p[0],p[1],p[2]))
 
 const geometry=new THREE.TubeGeometry(curve,32,radius,8,false);
 
-return addMesh(
-parent,
-geometry,
-material(color),
-0,0,0
-);
+return addMesh(parent,geometry,material(color),0,0,0);
 
 }
 
@@ -1484,39 +1409,23 @@ function createReindeer(){
 
 const deer=new THREE.Group();
 
-/* Thân */
-
 sphere(deer,0,0,0,.58,.34,.27,"#9b542b");
-
 sphere(deer,-.02,-.12,.01,.43,.21,.28,"#d58a4b");
-
-/* Cổ */
 
 cylinder(deer,.32,.13,0,.53,.58,0,.16,"#9b542b");
 
-/* Đầu */
-
 sphere(deer,.57,.62,0,.27,.3,.25,"#b66a37");
-
 sphere(deer,.77,.51,.02,.2,.14,.2,"#e6b47c");
-
 sphere(deer,.94,.55,.025,.075,.075,.075,"#38201b");
 
-/* Mắt */
-
 sphere(deer,.66,.7,.22,.045,.055,.025,"#17151a");
-
 sphere(deer,.66,.7,-.22,.045,.055,.025,"#17151a");
-
-/* Tai */
 
 const ear1=sphere(deer,.39,.76,.2,.13,.065,.07,"#b66a37");
 ear1.rotation.z=.5;
 
 const ear2=sphere(deer,.39,.76,-.2,.13,.065,.07,"#b66a37");
 ear2.rotation.z=.5;
-
-/* Sừng */
 
 tube(deer,[
 [.48,.84,.08],
@@ -1543,8 +1452,6 @@ tube(deer,[
 [.48,1.23,-.08],
 [.49,1.38,-.08]
 ],.028,"#e8c99b");
-
-/* Chân */
 
 const legs=[
 [-.38,-.22,.17],
@@ -1574,10 +1481,7 @@ p[0]+offset,-.66,p[2],
 
 });
 
-/* Đuôi và chuông */
-
 sphere(deer,-.58,.1,0,.13,.09,.11,"#e9d4b8");
-
 sphere(deer,.05,.31,.27,.075,.075,.055,"#f7c84b");
 
 return deer;
@@ -1593,8 +1497,6 @@ function createSanta(){
 
 const santa=new THREE.Group();
 
-/* Thân áo */
-
 const body=addMesh(
 santa,
 new THREE.CylinderGeometry(.48,.57,.8,24),
@@ -1603,8 +1505,6 @@ material("#c92336"),
 );
 
 body.scale.set(1,.9,.72);
-
-/* Viền áo */
 
 const belt=addMesh(
 santa,
@@ -1615,8 +1515,6 @@ material("#f6e6d3"),
 
 belt.scale.z=.73;
 
-/* Thắt lưng */
-
 const belt2=addMesh(
 santa,
 new THREE.CylinderGeometry(.5,.5,.1,24),
@@ -1626,8 +1524,6 @@ material("#30251f"),
 
 belt2.scale.z=.73;
 
-/* Khóa */
-
 addMesh(
 santa,
 new THREE.BoxGeometry(.19,.16,.08),
@@ -1635,16 +1531,10 @@ material("#f3c65c"),
 0,-.29,.38
 );
 
-/* Đầu */
-
 sphere(santa,0,.68,0,.42,.43,.38,"#f0bd91");
 
-/* Râu */
-
 sphere(santa,0,.39,.22,.37,.32,.23,"#fff1df");
-
 sphere(santa,-.22,.49,.2,.17,.2,.16,"#fff1df");
-
 sphere(santa,.22,.49,.2,.17,.2,.16,"#fff1df");
 
 const beard=addMesh(
@@ -1656,19 +1546,12 @@ material("#fff1df"),
 
 beard.rotation.x=-.15;
 
-/* Mũi và mắt */
-
 sphere(santa,0,.68,.39,.105,.09,.08,"#e9a17c");
-
 sphere(santa,-.14,.79,.33,.045,.05,.025,"#29202a");
-
 sphere(santa,.14,.79,.33,.045,.05,.025,"#29202a");
 
 sphere(santa,-.14,.9,.32,.11,.035,.025,"#fff1df");
-
 sphere(santa,.14,.9,.32,.11,.035,.025,"#fff1df");
-
-/* Mũ */
 
 const hat=addMesh(
 santa,
@@ -1688,27 +1571,17 @@ material("#fff1df"),
 
 sphere(santa,-.12,1.53,.01,.13,.13,.13,"#fff1df");
 
-/* Tay */
-
 cylinder(santa,-.36,.27,0,-.66,-.05,.12,.13,"#c92336");
-
 cylinder(santa,.36,.27,0,.66,-.05,.12,.13,"#c92336");
 
 sphere(santa,-.67,-.08,.12,.13,.13,.13,"#fff1df");
-
 sphere(santa,.67,-.08,.12,.13,.13,.13,"#fff1df");
 
-/* Chân */
-
 cylinder(santa,-.2,-.4,0,-.2,-.68,.05,.14,"#30251f");
-
 cylinder(santa,.2,-.4,0,.2,-.68,.05,.14,"#30251f");
 
 sphere(santa,-.2,-.69,.1,.18,.1,.23,"#30251f");
-
 sphere(santa,.2,-.69,.1,.18,.1,.23,"#30251f");
-
-/* Túi quà */
 
 sphere(santa,-.48,.15,-.18,.3,.35,.3,"#a91f36");
 
@@ -1726,10 +1599,7 @@ function createSleigh(){
 const sleigh=new THREE.Group();
 
 const red=material("#b51e35",.35,.18);
-const gold=material("#f4c65c",.3,.65);
 const seatMat=material("#67202a");
-
-/* Thân xe */
 
 const body=addMesh(
 sleigh,
@@ -1740,8 +1610,6 @@ red,
 
 body.rotation.z=-.08;
 
-/* Thành sau */
-
 const back=addMesh(
 sleigh,
 new THREE.BoxGeometry(.22,.85,.95),
@@ -1751,8 +1619,6 @@ red,
 
 back.rotation.z=-.15;
 
-/* Thành trước */
-
 const front=addMesh(
 sleigh,
 new THREE.BoxGeometry(.18,.52,.95),
@@ -1761,8 +1627,6 @@ red,
 );
 
 front.rotation.z=.15;
-
-/* Ghế */
 
 addMesh(
 sleigh,
@@ -1780,8 +1644,6 @@ red,
 
 seatBack.rotation.z=-.2;
 
-/* Trang trí */
-
 for(let i=0;i<5;i++){
 
 sphere(
@@ -1794,8 +1656,6 @@ sleigh,
 );
 
 }
-
-/* Thanh trượt */
 
 tube(sleigh,[
 [-1.1,-.42,.43],
@@ -1815,17 +1675,10 @@ tube(sleigh,[
 [1.1,-.18,-.43]
 ],.055,"#f4c65c");
 
-/* Thanh nối */
-
 cylinder(sleigh,-.65,-.43,.43,-.65,-.08,.43,.035,"#e4b24e");
-
 cylinder(sleigh,.65,-.43,.43,.65,-.08,.43,.035,"#e4b24e");
-
 cylinder(sleigh,-.65,-.43,-.43,-.65,-.08,-.43,.035,"#e4b24e");
-
 cylinder(sleigh,.65,-.43,-.43,.65,-.08,-.43,.035,"#e4b24e");
-
-/* Viền vàng */
 
 tube(sleigh,[
 [-.85,.25,.49],
@@ -1840,7 +1693,7 @@ return sleigh;
 
 
 /* =====================================
-   15. TẠO HỘP QUÀ 3D
+   15. HỘP QUÀ 3D
 ===================================== */
 
 function createGift(color,ribbonColor,size){
@@ -1850,16 +1703,12 @@ const gift=new THREE.Group();
 const boxMat=material(color,.32,.12);
 const ribbonMat=material(ribbonColor,.3,.35);
 
-/* Thân */
-
 addMesh(
 gift,
 new THREE.BoxGeometry(size,size*.75,size*.8),
 boxMat,
 0,size*.38,0
 );
-
-/* Nắp */
 
 addMesh(
 gift,
@@ -1868,8 +1717,6 @@ boxMat,
 0,size*.82,0
 );
 
-/* Ruy băng dọc */
-
 addMesh(
 gift,
 new THREE.BoxGeometry(size*.17,size*.94,size*.84),
@@ -1877,16 +1724,12 @@ ribbonMat,
 0,size*.43,0
 );
 
-/* Ruy băng ngang */
-
 addMesh(
 gift,
 new THREE.BoxGeometry(size*1.05,size*.13,size*.16),
 ribbonMat,
 0,size*.82,0
 );
-
-/* Nơ */
 
 const bowLeft=addMesh(
 gift,
@@ -1908,8 +1751,6 @@ size*.13,size*.98,0
 bowRight.rotation.y=-.8;
 bowRight.rotation.x=-.5;
 
-/* Nút giữa */
-
 sphere(
 gift,
 0,size*.97,0,
@@ -1923,12 +1764,10 @@ return gift;
 
 
 /* =====================================
-   16. 25 HỘP QUÀ XẾP CHỒNG LÊN NHAU
+   16. QUÀ 3D - DẠT RA HAI GÓC
 ===================================== */
 
 function createGiftCollection(){
-
-giftGroups=[];
 
 const colors=[
 ["#bd2038","#f8d36c"],
@@ -1941,55 +1780,52 @@ const colors=[
 ["#247b8a","#fff0cf"]
 ];
 
+/*
+Hai cụm quà được đưa ra xa trung tâm.
+Phần giữa để trống cho cây thông.
+*/
+
 const stacks=[
 
-/* Cụm trái - tầng dưới */
+/* GÓC TRÁI - TẦNG DƯỚI */
 
-{x:-5.1,y:-4.12,z:3.0,s:1.05,c:0},
-{x:-4.1,y:-4.12,z:3.1,s:.85,c:1},
-{x:-3.25,y:-4.12,z:3.2,s:.72,c:2},
-{x:-5.75,y:-4.12,z:2.7,s:.68,c:3},
+{x:-7.0,y:-4.12,z:3.0,s:1.0,c:0},
+{x:-6.0,y:-4.12,z:3.1,s:.82,c:1},
+{x:-7.8,y:-4.12,z:2.8,s:.72,c:2},
+{x:-5.3,y:-4.12,z:3.2,s:.65,c:3},
 
-/* Cụm trái - tầng giữa */
+/* GÓC TRÁI - TẦNG GIỮA */
 
-{x:-4.75,y:-3.28,z:3.1,s:.78,c:4},
-{x:-3.75,y:-3.35,z:3.2,s:.65,c:5},
-{x:-5.4,y:-3.42,z:2.8,s:.6,c:6},
+{x:-6.65,y:-3.3,z:3.1,s:.76,c:4},
+{x:-5.65,y:-3.38,z:3.2,s:.62,c:5},
+{x:-7.45,y:-3.4,z:2.8,s:.58,c:6},
 
-/* Cụm trái - tầng trên */
+/* GÓC TRÁI - TẦNG TRÊN */
 
-{x:-4.4,y:-2.62,z:3.1,s:.55,c:7},
-{x:-5.25,y:-2.75,z:2.8,s:.48,c:2},
+{x:-6.25,y:-2.65,z:3.1,s:.52,c:7},
+{x:-7.25,y:-2.75,z:2.8,s:.45,c:2},
 
-/* Cụm phải - tầng dưới */
+/* GÓC PHẢI - TẦNG DƯỚI */
 
-{x:5.1,y:-4.12,z:3.0,s:1.05,c:1},
-{x:4.1,y:-4.12,z:3.1,s:.85,c:2},
-{x:3.25,y:-4.12,z:3.2,s:.72,c:3},
-{x:5.75,y:-4.12,z:2.7,s:.68,c:4},
+{x:7.0,y:-4.12,z:3.0,s:1.0,c:1},
+{x:6.0,y:-4.12,z:3.1,s:.82,c:2},
+{x:7.8,y:-4.12,z:2.8,s:.72,c:3},
+{x:5.3,y:-4.12,z:3.2,s:.65,c:4},
 
-/* Cụm phải - tầng giữa */
+/* GÓC PHẢI - TẦNG GIỮA */
 
-{x:4.75,y:-3.28,z:3.1,s:.78,c:5},
-{x:3.75,y:-3.35,z:3.2,s:.65,c:6},
-{x:5.4,y:-3.42,z:2.8,s:.6,c:7},
+{x:6.65,y:-3.3,z:3.1,s:.76,c:5},
+{x:5.65,y:-3.38,z:3.2,s:.62,c:6},
+{x:7.45,y:-3.4,z:2.8,s:.58,c:7},
 
-/* Cụm phải - tầng trên */
+/* GÓC PHẢI - TẦNG TRÊN */
 
-{x:4.4,y:-2.62,z:3.1,s:.55,c:0},
-{x:5.25,y:-2.75,z:2.8,s:.48,c:3},
-
-/* Cụm phía trước */
-
-{x:-2.35,y:-4.15,z:4.0,s:.75,c:2},
-{x:-1.55,y:-4.15,z:4.1,s:.62,c:4},
-{x:-.75,y:-4.15,z:4.2,s:.85,c:0},
-{x:.75,y:-4.15,z:4.2,s:.85,c:1},
-{x:1.55,y:-4.15,z:4.1,s:.62,c:3},
-{x:2.35,y:-4.15,z:4.0,s:.75,c:5},
-{x:0,y:-3.35,z:4.3,s:.55,c:6}
+{x:6.25,y:-2.65,z:3.1,s:.52,c:0},
+{x:7.25,y:-2.75,z:2.8,s:.45,c:3}
 
 ];
+
+const group=new THREE.Group();
 
 stacks.forEach((item,index)=>{
 
@@ -2007,19 +1843,19 @@ item.y,
 item.z
 );
 
-/* Đứng yên, không tự xoay */
+/* Quà đứng yên */
 
 gift.rotation.set(
 0,
-(index%2===0?.08:-.08),
+index%2===0?.08:-.08,
 0
 );
 
-threeScene.add(gift);
-
-giftGroups.push(gift);
+group.add(gift);
 
 });
+
+threeScene.add(group);
 
 }
 
@@ -2031,8 +1867,6 @@ giftGroups.push(gift);
 function createSnowGround(){
 
 const ground=new THREE.Group();
-
-/* Nền đất tuyết */
 
 const groundMat=new THREE.MeshStandardMaterial({
 color:"#dceeff",
@@ -2049,8 +1883,6 @@ groundMat,
 
 base.receiveShadow=true;
 
-/* Lớp tuyết phía trên */
-
 const snowTop=addMesh(
 ground,
 new THREE.BoxGeometry(22,.17,10),
@@ -2059,8 +1891,6 @@ material("#f3f8ff",.9),
 );
 
 snowTop.receiveShadow=true;
-
-/* Những ụ tuyết */
 
 for(let i=0;i<22;i++){
 
@@ -2076,8 +1906,6 @@ material("#eaf5ff",1),
 mound.scale.y=.3;
 
 }
-
-/* Ánh sáng trên nền tuyết */
 
 const groundLight=new THREE.PointLight(
 0xb7dfff,
@@ -2100,7 +1928,7 @@ threeScene.add(ground);
 
 function create3DSnow(){
 
-const count=650;
+const count=1600;
 
 const geometry=new THREE.BufferGeometry();
 
@@ -2111,12 +1939,10 @@ snowSpeeds=[];
 for(let i=0;i<count;i++){
 
 positions[i*3]=(Math.random()-.5)*viewWidth*1.8;
+positions[i*3+1]=-5+Math.random()*12;
+positions[i*3+2]=Math.random()*9-3;
 
-positions[i*3+1]=-5+Math.random()*11;
-
-positions[i*3+2]=Math.random()*8-2;
-
-snowSpeeds.push(.7+Math.random()*1.5);
+snowSpeeds.push(.8+Math.random()*2.2);
 
 }
 
@@ -2127,10 +1953,11 @@ new THREE.BufferAttribute(positions,3)
 
 const snowMaterial=new THREE.PointsMaterial({
 color:0xffffff,
-size:.055,
+size:.12,
 transparent:true,
-opacity:.9,
-sizeAttenuation:true
+opacity:1,
+sizeAttenuation:true,
+depthWrite:false
 });
 
 snowParticles=new THREE.Points(
@@ -2144,32 +1971,142 @@ threeScene.add(snowParticles);
 
 
 /* =====================================
-   19. SANTA VÀ XE TUẦN LỘC
+   19. CONFETTI 3D - NỔ TUNG
+===================================== */
+
+function createConfettiBurst(x,y,z,count=180){
+
+const burstPower=5.5;
+
+for(let i=0;i<count;i++){
+
+const color=confettiColors[
+Math.floor(Math.random()*confettiColors.length)
+];
+
+const mat=new THREE.MeshBasicMaterial({
+color:color,
+side:THREE.DoubleSide,
+transparent:true,
+opacity:1,
+depthWrite:false
+});
+
+const geometry=new THREE.BoxGeometry(
+.045+Math.random()*.07,
+.09+Math.random()*.13,
+.012
+);
+
+const particle=new THREE.Mesh(geometry,mat);
+
+particle.position.set(
+x+(Math.random()-.5)*.25,
+y+(Math.random()-.5)*.25,
+z+(Math.random()-.5)*.25
+);
+
+const angle=Math.random()*Math.PI*2;
+const upward=Math.random()*2-.2;
+const speed=burstPower*(.45+Math.random()*.9);
+
+const velocity=new THREE.Vector3(
+Math.cos(angle)*speed,
+upward*speed,
+(Math.random()-.5)*speed
+);
+
+threeScene.add(particle);
+
+confettiParticles.push({
+
+object:particle,
+velocity:velocity,
+
+rotation:new THREE.Vector3(
+(Math.random()-.5)*12,
+(Math.random()-.5)*12,
+(Math.random()-.5)*12
+),
+
+life:3.5+Math.random()*2
+
+});
+
+}
+
+}
+
+
+function animateConfetti(delta){
+
+for(let i=confettiParticles.length-1;i>=0;i--){
+
+const item=confettiParticles[i];
+const p=item.object;
+
+item.velocity.y-=5.5*delta;
+item.velocity.multiplyScalar(.995);
+
+p.position.x+=item.velocity.x*delta;
+p.position.y+=item.velocity.y*delta;
+p.position.z+=item.velocity.z*delta;
+
+p.rotation.x+=item.rotation.x*delta;
+p.rotation.y+=item.rotation.y*delta;
+p.rotation.z+=item.rotation.z*delta;
+
+item.life-=delta;
+
+if(item.life<1){
+p.material.opacity=Math.max(0,item.life);
+}
+
+if(item.life<=0||p.position.y<-6){
+
+threeScene.remove(p);
+
+p.geometry.dispose();
+p.material.dispose();
+
+confettiParticles.splice(i,1);
+
+}
+
+}
+
+while(confettiParticles.length>1200){
+
+const old=confettiParticles.shift();
+
+threeScene.remove(old.object);
+
+old.object.geometry.dispose();
+old.object.material.dispose();
+
+}
+
+}
+
+
+/* =====================================
+   20. SANTA VÀ XE TUẦN LỘC
 ===================================== */
 
 function createSantaFlight(){
 
 santaGroup=new THREE.Group();
 
-/* Xe */
-
 const sleigh=createSleigh();
 
 sleigh.position.set(-1.65,-.15,0);
-
 santaGroup.add(sleigh);
-
-/* Santa */
 
 const santa=createSanta();
 
 santa.position.set(-1.75,.35,0);
-
 santa.scale.setScalar(.72);
-
 santaGroup.add(santa);
-
-/* Ba tuần lộc */
 
 const deerPositions=[
 [-.1,-.05,0],
@@ -2192,8 +2129,6 @@ deer.scale.setScalar(index===0?.58:.64);
 santaGroup.add(deer);
 
 });
-
-/* Dây kéo */
 
 tube(santaGroup,[
 [-.75,-.25,.15],
@@ -2219,8 +2154,6 @@ tube(santaGroup,[
 [2.35,-.1,.15]
 ],.018,"#e6bd64");
 
-/* Chuông */
-
 sphere(
 santaGroup,
 -.35,-.05,.2,
@@ -2235,8 +2168,6 @@ santaGroup,
 "#f6c84d"
 );
 
-/* Đèn */
-
 const noseLight=new THREE.PointLight("#ff4242",1.2,2);
 
 noseLight.position.set(3.05,.3,.3);
@@ -2249,7 +2180,7 @@ threeScene.add(santaGroup);
 
 
 /* =====================================
-   20. SANTA THẢ HỘP QUÀ 3D
+   21. SANTA THẢ HỘP QUÀ
 ===================================== */
 
 function dropGiftFromSanta(){
@@ -2257,14 +2188,12 @@ function dropGiftFromSanta(){
 if(!santaGroup)return;
 
 const palette=[
-
 ["#bd2038","#f8d36c"],
 ["#176a4b","#f6d37a"],
 ["#d69a35","#b51e36"],
 ["#8e2040","#f6e5ca"],
 ["#24628c","#f5d36d"],
 ["#a52c75","#f5d36d"]
-
 ];
 
 const color=palette[
@@ -2277,8 +2206,6 @@ color[1],
 .38+Math.random()*.18
 );
 
-/* Vị trí thả quà từ xe */
-
 const worldPosition=new THREE.Vector3(
 -1.6,
 -.5,
@@ -2288,9 +2215,6 @@ const worldPosition=new THREE.Vector3(
 santaGroup.localToWorld(worldPosition);
 
 gift.position.copy(worldPosition);
-
-/* Không xoay */
-
 gift.rotation.set(0,0,0);
 
 threeScene.add(gift);
@@ -2301,7 +2225,14 @@ speed:2.1+Math.random()*.8,
 landed:false
 });
 
-/* Giới hạn số quà được thả để tránh nặng máy */
+/* Confetti bung ra quanh món quà */
+
+createConfettiBurst(
+gift.position.x,
+gift.position.y,
+gift.position.z,
+35
+);
 
 if(fallingGifts.length>18){
 
@@ -2312,7 +2243,6 @@ threeScene.remove(old.object);
 old.object.traverse(child=>{
 
 if(child.geometry)child.geometry.dispose();
-
 if(child.material)child.material.dispose();
 
 });
@@ -2323,7 +2253,7 @@ if(child.material)child.material.dispose();
 
 
 /* =====================================
-   21. HOẠT ẢNH QUÀ RƠI VÀ CHẠM ĐẤT
+   22. QUÀ RƠI VÀ CHẠM ĐẤT
 ===================================== */
 
 function animateFallingGifts(delta){
@@ -2334,20 +2264,12 @@ const item=fallingGifts[i];
 
 if(item.landed)continue;
 
-/* Rơi xuống */
-
 item.object.position.y-=item.speed*delta;
-
-/* Chạm nền tuyết */
 
 if(item.object.position.y<=-4.0){
 
 item.object.position.y=-4.0;
-
 item.landed=true;
-
-/* Giữ nguyên vị trí, không xoay */
-
 item.object.rotation.set(0,0,0);
 
 }
@@ -2358,7 +2280,7 @@ item.object.rotation.set(0,0,0);
 
 
 /* =====================================
-   22. KHỞI TẠO THREE.JS
+   23. KHỞI TẠO THREE.JS
 ===================================== */
 
 function initThree(){
@@ -2382,28 +2304,18 @@ window.innerHeight
 );
 
 renderer.setClearColor(0x000000,0);
-
 renderer.outputColorSpace=THREE.SRGBColorSpace;
-
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
-
 renderer.toneMappingExposure=1.25;
 
-/* Scene */
-
 threeScene=new THREE.Scene();
-
-/* Camera cố định */
 
 camera=new THREE.OrthographicCamera(
 -8,8,5,-5,.1,100
 );
 
 camera.position.set(0,0,20);
-
 camera.lookAt(0,0,0);
-
-/* Ánh sáng môi trường */
 
 const ambient=new THREE.HemisphereLight(
 0xc9e6ff,
@@ -2413,18 +2325,13 @@ const ambient=new THREE.HemisphereLight(
 
 threeScene.add(ambient);
 
-/* Ánh sáng chính */
-
 const keyLight=new THREE.DirectionalLight(
 0xffe2b5,
 3
 );
 
 keyLight.position.set(-5,9,10);
-
 threeScene.add(keyLight);
-
-/* Ánh sáng xanh */
 
 const blueLight=new THREE.DirectionalLight(
 0x80baff,
@@ -2432,10 +2339,7 @@ const blueLight=new THREE.DirectionalLight(
 );
 
 blueLight.position.set(7,4,-5);
-
 threeScene.add(blueLight);
-
-/* Ánh sáng vàng */
 
 const warmLight=new THREE.PointLight(
 0xffc66d,
@@ -2444,10 +2348,7 @@ const warmLight=new THREE.PointLight(
 );
 
 warmLight.position.set(0,-3,5);
-
 threeScene.add(warmLight);
-
-/* Quầng sáng */
 
 const glowLight=new THREE.PointLight(
 0xffd58a,
@@ -2456,17 +2357,11 @@ const glowLight=new THREE.PointLight(
 );
 
 glowLight.position.set(0,-1,4);
-
 threeScene.add(glowLight);
 
-/* Tạo nền, quà, Santa và tuyết */
-
 createSnowGround();
-
 createGiftCollection();
-
 createSantaFlight();
-
 create3DSnow();
 
 clock=new THREE.Clock();
@@ -2474,14 +2369,13 @@ clock=new THREE.Clock();
 threeReady=true;
 
 resizeThree();
-
 animateThree();
 
 }
 
 
 /* =====================================
-   23. RESPONSIVE CAMERA
+   24. RESPONSIVE CAMERA
 ===================================== */
 
 function resizeThree(){
@@ -2489,21 +2383,15 @@ function resizeThree(){
 if(!renderer||!camera)return;
 
 const width=window.innerWidth;
-
 const height=window.innerHeight;
-
 const aspect=width/height;
 
 viewHeight=10;
-
 viewWidth=viewHeight*aspect;
 
 camera.left=-viewWidth/2;
-
 camera.right=viewWidth/2;
-
 camera.top=viewHeight/2;
-
 camera.bottom=-viewHeight/2;
 
 camera.updateProjectionMatrix();
@@ -2517,9 +2405,7 @@ const positions=snowParticles.geometry.attributes.position.array;
 for(let i=0;i<snowSpeeds.length;i++){
 
 if(Math.abs(positions[i*3])>viewWidth/2){
-
 positions[i*3]=(Math.random()-.5)*viewWidth;
-
 }
 
 }
@@ -2532,10 +2418,8 @@ snowParticles.geometry.attributes.position.needsUpdate=true;
 
 
 /* =====================================
-   24. HOẠT ẢNH 3D
+   25. HOẠT ẢNH 3D
 ===================================== */
-
-let santaProgress=0;
 
 function animateThree(){
 
@@ -2544,14 +2428,11 @@ requestAnimationFrame(animateThree);
 if(!threeReady)return;
 
 const delta=Math.min(clock.getDelta(),.05);
-
 const elapsed=clock.elapsedTime;
-
-/* Chỉ chạy hoạt ảnh khi ở cảnh 4 */
 
 if(threeActive){
 
-/* Tuyết 3D */
+/* Tuyết 3D rơi liên tục */
 
 if(snowParticles){
 
@@ -2584,7 +2465,6 @@ santaProgress+=delta/19;
 if(santaProgress>1)santaProgress=0;
 
 const startX=-viewWidth/2-4.5;
-
 const endX=viewWidth/2+4.5;
 
 santaGroup.position.x=
@@ -2596,7 +2476,7 @@ santaGroup.position.y=
 santaGroup.rotation.z=
 Math.sin(elapsed*1.7)*.025;
 
-/* Tuần lộc nhấp nhô nhẹ */
+/* Tuần lộc nhấp nhô */
 
 santaGroup.children.forEach((child,index)=>{
 
@@ -2616,7 +2496,6 @@ giftDropClock+=delta;
 if(giftDropClock>=3.2){
 
 dropGiftFromSanta();
-
 giftDropClock=0;
 
 }
@@ -2624,6 +2503,10 @@ giftDropClock=0;
 /* Quà rơi */
 
 animateFallingGifts(delta);
+
+/* Confetti */
+
+animateConfetti(delta);
 
 /* Render */
 
@@ -2635,7 +2518,7 @@ renderer.render(threeScene,camera);
 
 
 /* =====================================
-   25. LED VÀ ĐIỀU CHỈNH KÍCH THƯỚC
+   26. LED VÀ ĐIỀU CHỈNH KÍCH THƯỚC
 ===================================== */
 
 function rebuildTree(){
@@ -2669,7 +2552,7 @@ if(built)rebuildTree();
 
 
 /* =====================================
-   26. KHỞI ĐỘNG
+   27. KHỞI ĐỘNG
 ===================================== */
 
 try{
@@ -2691,19 +2574,14 @@ errorBox.textContent=
 
 
 /* =====================================
-   27. KẾT NỐI VỚI HTML
+   28. KẾT NỐI HTML
 ===================================== */
 
 window.startJourney=startJourney;
-
 window.go=go;
-
 window.openLetter=openLetter;
-
 window.openLetterViewer=openLetterViewer;
-
 window.closeLetterViewer=closeLetterViewer;
-
 window.buildTree=buildTree;
 
 </script>
