@@ -12,12 +12,12 @@ html,body{width:100%;height:100%;margin:0}
 body{overflow:hidden;background:var(--night);color:white;font-family:Georgia,"Times New Roman",serif}
 button{font:inherit}
 .scene{position:absolute;inset:0;display:none;overflow:hidden;isolation:isolate;background:#071426}
-.scene.active{display:block;animation:sceneIn 1s ease both}
-@keyframes sceneIn{from{opacity:0;filter:blur(6px);transform:scale(1.015)}to{opacity:1;filter:blur(0);transform:scale(1)}}
+.scene.active{display:block;animation:sceneIn .45s ease both}
+@keyframes sceneIn{from{opacity:.88}to{opacity:1}}
 .scene-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-5;filter:brightness(.65) saturate(.9)}
 .scene:after{content:"";position:absolute;inset:0;z-index:-4;pointer-events:none;background:linear-gradient(180deg,rgba(1,8,22,.24),rgba(2,11,24,.10) 42%,rgba(2,10,22,.62))}
-.scene.active .scene-bg{animation:bgDrift 24s ease-in-out infinite alternate}
-@keyframes bgDrift{from{transform:scale(1.02)}to{transform:scale(1.09) translate3d(-.5%,.3%,0)}}
+.scene.active .scene-bg{animation:bgDrift 36s ease-in-out infinite alternate}
+@keyframes bgDrift{from{transform:scale(1.015)}to{transform:scale(1.045) translate3d(-.25%,.15%,0)}}
 button{border:1px solid rgba(255,255,255,.58);border-radius:999px;padding:11px 20px;color:white;background:rgba(255,255,255,.12);backdrop-filter:blur(12px);box-shadow:0 5px 24px #0004;cursor:pointer;transition:.25s}
 button:hover{transform:translateY(-2px);background:rgba(255,255,255,.25);border-color:white}
 button:disabled{opacity:.55;cursor:wait}
@@ -36,7 +36,7 @@ button:disabled{opacity:.55;cursor:wait}
 .snow-layer{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:70}
 .snowflake{position:absolute;top:-35px;color:white;text-shadow:0 0 8px #d9efff,0 0 15px #ffffff;animation:snowFall linear infinite;will-change:transform}
 @keyframes snowFall{0%{transform:translate3d(0,-5vh,0) rotate(0)}50%{transform:translate3d(35px,50vh,0) rotate(180deg)}100%{transform:translate3d(-25px,110vh,0) rotate(360deg)}}
-.fog{position:absolute;inset:auto -10% 0;height:30%;z-index:0;pointer-events:none;background:linear-gradient(0deg,rgba(221,239,255,.22),transparent);filter:blur(18px)}
+.fog{position:absolute;inset:auto -10% 0;height:30%;z-index:0;pointer-events:none;background:linear-gradient(0deg,rgba(221,239,255,.18),transparent)}
 .mailbox{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);width:min(340px,85vw);height:430px;z-index:30;text-align:center}
 .envelope{position:absolute;width:100%;height:210px;bottom:65px;cursor:pointer;filter:drop-shadow(0 15px 28px #0009);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
 .env-back{position:absolute;inset:0;background:linear-gradient(135deg,#f9e7cc,#d7b993);border-radius:8px}
@@ -71,7 +71,7 @@ button:disabled{opacity:.55;cursor:wait}
 .fall-photo{position:absolute;width:clamp(43px,6vw,75px);height:clamp(55px,8vw,90px);object-fit:cover;padding:4px;background:white;box-shadow:0 5px 18px #0009;animation:fallPhoto linear infinite}
 @keyframes fallPhoto{0%{transform:translateY(-120px) rotate(-15deg)}50%{transform:translateY(50vh) rotate(20deg)}100%{transform:translateY(115vh) rotate(360deg)}}
 #photoTree{position:absolute;inset:0;z-index:12;pointer-events:none}
-.tree-photo{position:absolute;object-fit:cover;padding:3px;background:white;border:1px solid rgba(255,255,255,.95);border-radius:3px;box-shadow:0 0 7px var(--led-color,#ff1744),0 0 14px var(--led-color,#ff1744),0 4px 12px #0009;opacity:0;transform:scale(.1) rotate(10deg);transition:opacity .65s ease,transform .85s cubic-bezier(.2,.8,.2,1),box-shadow .4s;z-index:8}
+.tree-photo{position:absolute;object-fit:cover;padding:3px;background:white;border:1px solid rgba(255,255,255,.95);border-radius:3px;box-shadow:0 0 6px var(--led-color,#ff1744),0 2px 7px #0008;opacity:0;transform:scale(.1) rotate(10deg);transition:opacity .5s ease,transform .65s cubic-bezier(.2,.8,.2,1),box-shadow .4s;z-index:8}
 .top-star{position:absolute;top:2%;left:50%;transform:translateX(-50%);font-size:clamp(30px,4.5vw,48px);line-height:1;color:#fff4a3;text-shadow:0 0 15px gold,0 0 40px yellow,0 0 70px white;animation:starLight 1s infinite alternate;z-index:20;pointer-events:none}
 @keyframes starLight{to{filter:brightness(2);transform:translateX(-50%) scale(1.15)}}
 #threeCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:14;pointer-events:none}
@@ -119,6 +119,11 @@ button:disabled{opacity:.55;cursor:wait}
 @media(prefers-reduced-motion:reduce){
 *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+button,#volumePanel,.letter-viewer{backdrop-filter:none;-webkit-backdrop-filter:none}
+.snowflake{text-shadow:0 0 4px #d9efff}
+.fall-photo{box-shadow:0 2px 8px #0008}
+.finale-photo{box-shadow:0 2px 10px #0008}
+@media(max-width:768px){.scene.active .scene-bg{animation-duration:48s}.star{text-shadow:0 0 4px white}.top-star{text-shadow:0 0 9px gold,0 0 20px yellow}}
 </style>
 </head>
 <body>
@@ -209,7 +214,12 @@ const confettiColors=["#ff1744","#ffeb3b","#00e5ff","#39e75f","#ff9100","#e040fb
 
 let built=false,building=false,imageResults=null,photoList=[],treeLedTimer=null;
 let renderer=null,camera=null,threeScene=null,clock=null;
-let threeReady=false,threeActive=false;
+let threeReady=false,threeActive=false,threeInitStarted=false;
+let animationFrameId=null,lastFrameTime=0;
+const smallScreen=window.matchMedia("(max-width: 768px)").matches;
+const lowPowerDevice=(navigator.hardwareConcurrency||8)<=4 || (navigator.deviceMemory||8)<=4;
+const TARGET_FRAME_MS=1000/30;
+const PIXEL_RATIO_CAP=lowPowerDevice?0.85:(smallScreen?1:1.25);
 let viewWidth=15,viewHeight=10;
 let santaGroup=null,fallingGifts=[],snowParticles=null,snowSpeeds=[];
 let confettiParticles=[],explosionEffects=[];
@@ -311,17 +321,13 @@ setImageWithFallback(img,realisticAssets[img.dataset.realistic],()=>console.warn
 function startJourney(){go(2)}
 function go(n){
 if(finaleStarted&&n!==4)return;
-closeLetterViewer();
-document.querySelectorAll(".scene").forEach(scene=>scene.classList.remove("active"));
+closeLetterViewer();document.querySelectorAll(".scene").forEach(scene=>scene.classList.remove("active"));
 document.getElementById("scene"+n).classList.add("active");
 if(n===3)showFallingPhotos();
 if(n===4){
-threeActive=true;
-if(threeReady)startTreeLed();
-}else{
-threeActive=false;
-stopTreeLed();
-}
+if(!threeReady&&!threeInitStarted){threeInitStarted=true;try{initThree()}catch(error){console.error("Không thể khởi tạo Three.js:",error);const box=document.getElementById("error3");box.style.display="block";box.textContent="Không thể tải cảnh 3D. Hãy kiểm tra kết nối Internet hoặc trình duyệt.";}}
+threeActive=threeReady;if(threeReady){startTreeLed();startThreeLoop();}
+}else{threeActive=false;stopThreeLoop();stopTreeLed();}
 }
 
 /* PHONG BÌ VÀ LÁ THƯ */
@@ -356,7 +362,6 @@ flake.style.fontSize=(6+Math.random()*17)+"px";
 flake.style.opacity=.25+Math.random()*.7;
 flake.style.animationDuration=(6+Math.random()*12)+"s";
 flake.style.animationDelay=(-Math.random()*16)+"s";
-flake.style.filter=`blur(${Math.random()*.5}px)`;
 area.appendChild(flake);
 }
 }
@@ -380,30 +385,25 @@ createStars("stars1",90);createStars("stars2",75);createStars("stars3",75);creat
 /* KIỂM TRA ẢNH */
 function loadImage(src){
 return new Promise(resolve=>{
-const img=new Image();
-img.onload=()=>resolve({src,ok:true});
-img.onerror=()=>resolve({src,ok:false});
-img.src=src;
+const img=new Image();img.decoding="async";
+img.onload=()=>resolve({src,ok:true});img.onerror=()=>resolve({src,ok:false});img.src=src;
 });
 }
 async function checkAllImages(){
 if(imageResults)return imageResults;
-imageResults=await Promise.all(imagePaths.map(src=>loadImage(src)));
-return imageResults;
+const results=new Array(imagePaths.length);let nextIndex=0;
+async function worker(){while(nextIndex<imagePaths.length){const index=nextIndex++;results[index]=await loadImage(imagePaths[index]);}}
+await Promise.all(Array.from({length:6},()=>worker()));imageResults=results;return results;
 }
 
 /* ẢNH RƠI Ở CẢNH 3 */
 function showFallingPhotos(){
-const area=document.getElementById("fallingPhotos");
-area.innerHTML="";
-photoList=[...imagePaths];
-photoList.forEach(src=>{
-const img=document.createElement("img");
-img.className="fall-photo";img.src=src;
-img.style.left=Math.random()*94+"%";
-img.style.animationDelay=Math.random()*8+"s";
-img.style.animationDuration=(8+Math.random()*8)+"s";
-area.appendChild(img);
+const area=document.getElementById("fallingPhotos");area.innerHTML="";photoList=[...imagePaths];
+/* 20 ảnh rơi cùng lúc để giảm tải; cả 50 ảnh vẫn được xếp lên cây thông. */
+const step=Math.ceil(imagePaths.length/20);
+imagePaths.filter((src,index)=>index%step===0).slice(0,20).forEach(src=>{
+const img=document.createElement("img");img.className="fall-photo";img.loading="lazy";img.decoding="async";img.src=src;
+img.style.left=Math.random()*94+"%";img.style.animationDelay=Math.random()*5+"s";img.style.animationDuration=(10+Math.random()*8)+"s";area.appendChild(img);
 });
 }
 
@@ -418,7 +418,7 @@ treeLedTimer=setInterval(()=>{
 document.querySelectorAll("#photoTree .tree-photo").forEach(img=>{
 if(Math.random()>.18)img.style.setProperty("--led-color",randomLedColor());
 });
-},430);
+},650);
 }
 function stopTreeLed(){if(treeLedTimer){clearInterval(treeLedTimer);treeLedTimer=null}}
 
@@ -443,10 +443,10 @@ renderTree(photoList);
 built=true;
 document.getElementById("finaleButton").style.display="block";
 if(threeReady){
-setTimeout(()=>createConfettiBurst(0,0,4,85),500);
+setTimeout(()=>createConfettiBurst(0,0,4,65),500);
 setTimeout(()=>{
-createConfettiBurst(-2,1,3,35);
-createConfettiBurst(2,1,3,35);
+createConfettiBurst(-2,1,3,22);
+createConfettiBurst(2,1,3,22);
 },1100);
 }
 }catch(err){
@@ -477,7 +477,7 @@ const rowWidth=(count-1)*gapX+finalW;
 for(let col=0;col<count;col++){
 if(index>=photos.length)break;
 const img=document.createElement("img");
-img.className="tree-photo";img.src=photos[index];img.alt=`Ảnh kỷ niệm ${index+1}`;
+img.className="tree-photo";img.loading="eager";img.decoding="async";img.src=photos[index];img.alt=`Ảnh kỷ niệm ${index+1}`;
 img.style.width=finalW+"px";img.style.height=finalH+"px";
 img.style.left=((viewportW-rowWidth)/2+col*gapX)+"px";
 img.style.top=(startY+row*gapY)+"px";
@@ -654,7 +654,7 @@ threeScene.add(ground);
 
 /* TUYẾT 3D */
 function create3DSnow(){
-const count=window.innerWidth<=768?75:280,geometry=new THREE.BufferGeometry(),positions=new Float32Array(count*3);
+const count=lowPowerDevice?55:(smallScreen?75:160),geometry=new THREE.BufferGeometry(),positions=new Float32Array(count*3);
 snowSpeeds=[];
 for(let i=0;i<count;i++){
 positions[i*3]=(Math.random()-.5)*viewWidth*1.8;
@@ -692,7 +692,7 @@ if(item.life<=0||p.position.y<-6){
 threeScene.remove(p);p.geometry.dispose();p.material.dispose();confettiParticles.splice(i,1);
 }
 }
-while(confettiParticles.length>1500){
+while(confettiParticles.length>420){
 const old=confettiParticles.shift();threeScene.remove(old.object);old.object.geometry.dispose();old.object.material.dispose();
 }
 }
@@ -767,7 +767,7 @@ item.object.position.y-=item.speed*delta;
 item.object.rotation.x+=delta*1.1;item.object.rotation.z+=delta*.7;
 if(item.object.position.y<=-4){
 const x=item.object.position.x,y=-3.85,z=item.object.position.z;
-createConfettiBurst(x,y,z,28);createExplosionFlash(x,y,z);
+createConfettiBurst(x,y,z,16);createExplosionFlash(x,y,z);
 threeScene.remove(item.object);disposeGift(item.object);
 item.landed=true;fallingGifts.splice(i,1);
 }
@@ -855,7 +855,7 @@ tree.style.opacity="0";
 
 /* BẮT ĐẦU MÀN KẾT THÚC */
 function startFinale(){
-if(finaleStarted||!built)return;
+if(finaleStarted||!built||!threeReady)return;
 finaleStarted=true;
 stopTreeLed();
 playSleighSound();
@@ -868,9 +868,9 @@ button.style.display="none";
 document.getElementById("replayButton").style.display="none";
 document.getElementById("backTreeButton").style.display="none";
 document.getElementById("finaleFlash").classList.add("blast");
-createConfettiBurst(0,0,4,120);
-createConfettiBurst(-2,1,3,35);
-createConfettiBurst(2,1,3,35);
+createConfettiBurst(0,0,4,80);
+createConfettiBurst(-2,1,3,22);
+createConfettiBurst(2,1,3,22);
 explodePhotoTree();
 setTimeout(()=>{
 document.getElementById("finaleTitle").classList.add("show");
@@ -933,7 +933,7 @@ go(1);
 function initThree(){
 const canvas=document.getElementById("threeCanvas");
 renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:false,powerPreference:"high-performance"});
-renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,window.innerWidth<=768?1:1.5));
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,PIXEL_RATIO_CAP));
 renderer.setSize(window.innerWidth,window.innerHeight);
 renderer.setClearColor(0x000000,0);
 renderer.outputColorSpace=THREE.SRGBColorSpace;
@@ -947,8 +947,7 @@ const keyLight=new THREE.DirectionalLight(0xffe2b5,3);keyLight.position.set(-5,9
 const blueLight=new THREE.DirectionalLight(0x80baff,1.2);blueLight.position.set(7,4,-5);threeScene.add(blueLight);
 const warmLight=new THREE.PointLight(0xffc66d,1.5,15);warmLight.position.set(0,-3,5);threeScene.add(warmLight);
 const glowLight=new THREE.PointLight(0xffd58a,1.1,18);glowLight.position.set(0,-1,4);threeScene.add(glowLight);
-createSnowGround();createGiftCollection();createSantaFlight();create3DSnow();
-clock=new THREE.Clock();threeReady=true;resizeThree();animateThree();
+clock=new THREE.Clock();resizeThree();createSnowGround();createGiftCollection();createSantaFlight();create3DSnow();threeReady=true;
 }
 
 /* CAMERA RESPONSIVE */
@@ -958,7 +957,7 @@ const width=window.innerWidth,height=window.innerHeight,aspect=width/height;
 viewHeight=10;viewWidth=viewHeight*aspect;
 camera.left=-viewWidth/2;camera.right=viewWidth/2;
 camera.top=viewHeight/2;camera.bottom=-viewHeight/2;
-camera.updateProjectionMatrix();renderer.setSize(width,height);
+camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,PIXEL_RATIO_CAP));renderer.setSize(width,height);
 positionGiftCollection();
 if(snowParticles){
 const positions=snowParticles.geometry.attributes.position.array;
@@ -969,59 +968,21 @@ snowParticles.geometry.attributes.position.needsUpdate=true;
 }
 }
 
-/* HOẠT ẢNH 3D */
-function animateThree(){
-requestAnimationFrame(animateThree);
-if(!threeReady)return;
-const delta=Math.min(clock.getDelta(),.05),elapsed=clock.elapsedTime;
-if(threeActive){
-if(snowParticles){
-const positions=snowParticles.geometry.attributes.position.array;
-for(let i=0;i<snowSpeeds.length;i++){
-positions[i*3+1]-=snowSpeeds[i]*delta;
-positions[i*3]+=Math.sin(elapsed+i)*.002;
-if(positions[i*3+1]<-5){
-positions[i*3+1]=5+Math.random()*2;
-positions[i*3]=(Math.random()-.5)*viewWidth*1.8;
+/* HOẠT ẢNH 3D - CHỈ CHẠY Ở CẢNH 4, GIỚI HẠN 30 FPS */
+function startThreeLoop(){if(!threeReady||!threeActive||document.hidden||animationFrameId!==null)return;lastFrameTime=0;animationFrameId=requestAnimationFrame(animateThree);}
+function stopThreeLoop(){if(animationFrameId!==null){cancelAnimationFrame(animationFrameId);animationFrameId=null;}lastFrameTime=0;}
+function animateThree(timestamp){
+animationFrameId=null;if(!threeReady||!threeActive||document.hidden)return;
+if(lastFrameTime&&timestamp-lastFrameTime<TARGET_FRAME_MS){animationFrameId=requestAnimationFrame(animateThree);return;}
+const delta=lastFrameTime?Math.min((timestamp-lastFrameTime)/1000,.05):1/30;lastFrameTime=timestamp;clock.getDelta();const elapsed=clock.elapsedTime;
+if(snowParticles){const positions=snowParticles.geometry.attributes.position.array;for(let i=0;i<snowSpeeds.length;i++){positions[i*3+1]-=snowSpeeds[i]*delta;positions[i*3]+=Math.sin(elapsed+i)*.002;if(positions[i*3+1]<-5){positions[i*3+1]=5+Math.random()*2;positions[i*3]=(Math.random()-.5)*viewWidth*1.8;}}snowParticles.geometry.attributes.position.needsUpdate=true;}
+if(finaleFlightActive){finaleFlightProgress+=delta/6.5;const progress=Math.min(finaleFlightProgress,1);const startX=-viewWidth/2-5,endX=viewWidth/2+5;santaGroup.position.x=startX+(endX-startX)*progress;santaGroup.position.y=.65+Math.sin(elapsed*3)*.16;santaGroup.rotation.z=Math.sin(elapsed*2)*.025;if(progress>=1){finaleFlightActive=false;if(!finaleReplayShown){finaleReplayShown=true;document.getElementById("replayButton").style.display="block";}}}
+else if(!finaleStarted){santaProgress+=delta/19;if(santaProgress>1)santaProgress=0;const startX=-viewWidth/2-4.5,endX=viewWidth/2+4.5;santaGroup.position.x=startX+(endX-startX)*santaProgress;santaGroup.position.y=2.75+Math.sin(elapsed*2.2)*.18;santaGroup.rotation.z=Math.sin(elapsed*1.7)*.025;}
+santaGroup.children.forEach((child,index)=>{if(index>=2&&index<=4)child.rotation.z=Math.sin(elapsed*7+index)*.06;});
+if(!finaleStarted){giftDropClock+=delta;if(giftDropClock>=3.2){dropGiftFromSanta();giftDropClock=0;}}
+animateFallingGifts(delta);animateConfetti(delta);animateExplosionEffects(delta);renderer.render(threeScene,camera);animationFrameId=requestAnimationFrame(animateThree);
 }
-}
-snowParticles.geometry.attributes.position.needsUpdate=true;
-}
-if(finaleFlightActive){
-finaleFlightProgress+=delta/6.5;
-const progress=Math.min(finaleFlightProgress,1);
-const startX=-viewWidth/2-5,endX=viewWidth/2+5;
-santaGroup.position.x=startX+(endX-startX)*progress;
-santaGroup.position.y=.65+Math.sin(elapsed*3)*.16;
-santaGroup.rotation.z=Math.sin(elapsed*2)*.025;
-if(progress>=1){
-finaleFlightActive=false;
-if(!finaleReplayShown){
-finaleReplayShown=true;
-document.getElementById("replayButton").style.display="block";
-}
-}
-}else if(!finaleStarted){
-santaProgress+=delta/19;
-if(santaProgress>1)santaProgress=0;
-const startX=-viewWidth/2-4.5,endX=viewWidth/2+4.5;
-santaGroup.position.x=startX+(endX-startX)*santaProgress;
-santaGroup.position.y=2.75+Math.sin(elapsed*2.2)*.18;
-santaGroup.rotation.z=Math.sin(elapsed*1.7)*.025;
-}
-santaGroup.children.forEach((child,index)=>{
-if(index>=2&&index<=4)child.rotation.z=Math.sin(elapsed*7+index)*.06;
-});
-if(!finaleStarted){
-giftDropClock+=delta;
-if(giftDropClock>=3.2){dropGiftFromSanta();giftDropClock=0}
-}
-animateFallingGifts(delta);
-animateConfetti(delta);
-animateExplosionEffects(delta);
-renderer.render(threeScene,camera);
-}
-}
+document.addEventListener("visibilitychange",()=>{if(document.hidden){stopThreeLoop();stopTreeLed();}else if(threeActive){startTreeLed();startThreeLoop();}});
 
 /* ĐIỀU CHỈNH KÍCH THƯỚC */
 function rebuildTree(){
@@ -1033,14 +994,7 @@ clearTimeout(resizeTimer);
 resizeTimer=setTimeout(()=>{resizeThree();if(built)rebuildTree()},180);
 });
 
-/* KHỞI ĐỘNG */
-try{initThree()}
-catch(error){
-console.error("Không thể khởi tạo Three.js:",error);
-const errorBox=document.getElementById("error3");
-errorBox.style.display="block";
-errorBox.textContent="Không thể tải cảnh 3D. Hãy kiểm tra kết nối Internet hoặc trình duyệt.";
-}
+/* Three.js được khởi tạo khi người xem vào cảnh cây thông để giảm thời gian tải ban đầu. */
 
 /* KẾT NỐI HTML */
 window.startJourney=startJourney;
