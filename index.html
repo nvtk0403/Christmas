@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#071426">
-<title>❤️Món Quà Nhỏ❤️</title>
+<title> ❤️ Món Quà Nhỏ ❤️</title>
 <style>
 :root{--night:#061426;--gold:#f6d99a;--red:#b82e48}
 *{box-sizing:border-box}
@@ -238,6 +238,10 @@ button,#volumePanel,.letter-viewer{backdrop-filter:none;-webkit-backdrop-filter:
  animation:glow 3s infinite alternate;
 }
 #ending p{margin-top:25px;letter-spacing:4px;color:#e7e9f4}
+
+#replayAtVeryEnd{position:fixed;left:50%;bottom:clamp(22px,6vh,48px);transform:translateX(-50%);z-index:10000;display:none;padding:15px 28px;border:1px solid #ffe7ad;border-radius:999px;background:linear-gradient(135deg,#fff0c6,#e6b36f 55%,#b85a54);color:#482532;font-weight:bold;font-size:clamp(15px,2.2vw,19px);letter-spacing:.4px;box-shadow:0 0 18px #ffe2a0,0 0 42px #e6a35b88;white-space:nowrap;opacity:0;transition:opacity 1.2s ease;}
+#replayAtVeryEnd.show{display:block;opacity:1}
+#replayAtVeryEnd:hover{transform:translateX(-50%) translateY(-3px)}
 @keyframes glow{from{opacity:.7}to{opacity:1}}
 
 button{
@@ -386,6 +390,7 @@ button:hover{
  <h1>Merry Christmas</h1>
  <p>WISHING YOU A PEACEFUL CHRISTMAS</p>
 </div>
+<button id="replayAtVeryEnd" type="button" onclick="window.location.reload()">↻ XEM LẠI TỪ ĐẦU</button>
 
 <script type="module">
 import * as THREE from
@@ -2998,6 +3003,12 @@ async function finishMagic(){
  await wait(2200);
  ending.style.opacity=0;
  mode="ended";
+ // Khi cảnh đã tối hoàn toàn, hiện nút xem lại toàn bộ hành trình.
+ const replayAtVeryEnd=document.getElementById("replayAtVeryEnd");
+ if(replayAtVeryEnd){
+  replayAtVeryEnd.style.display="block";
+  requestAnimationFrame(()=>replayAtVeryEnd.classList.add("show"));
+ }
 }
 
 /* =====================================
