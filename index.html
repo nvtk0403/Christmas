@@ -82,11 +82,11 @@ button:disabled{opacity:.55;cursor:wait}
 #finaleFlash.blast{animation:finaleFlash .9s ease-out}
 @keyframes finaleFlash{0%{opacity:0}15%{opacity:.95}45%{opacity:.65}100%{opacity:0}}
 .finale-photo{position:absolute;z-index:55;object-fit:cover;padding:4px;background:white;border:1px solid white;box-shadow:0 0 18px #fff,0 5px 20px #0009;pointer-events:none;animation:photoExplosion 5.8s cubic-bezier(.12,.55,.3,1) forwards}
-@keyframes photoExplosion{0%{transform:translate(0,0) rotate(0) scale(1);opacity:1}18%{transform:translate(var(--blast-x),var(--blast-y)) rotate(var(--blast-rot)) scale(1.25);opacity:1}100%{transform:translate(calc(var(--blast-x) * 1.5),110vh) rotate(calc(var(--blast-rot) * 2)) scale(.48);opacity:0}}
-#finaleTitle{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.3);z-index:90;width:95%;text-align:center;font-family:Georgia,serif;font-size:clamp(38px,8vw,94px);font-weight:bold;letter-spacing:clamp(2px,1vw,9px);color:#fff3bd;text-shadow:0 0 8px white,0 0 22px #ffe16b,0 0 50px #ff9d27,0 0 90px #e32c49;opacity:0;pointer-events:none;white-space:nowrap}
-#finaleTitle.show{animation:finaleTitleIn 1.5s cubic-bezier(.2,.9,.2,1) forwards}
-@keyframes finaleTitleIn{0%{opacity:0;transform:translate(-50%,-50%) scale(.3);filter:blur(12px)}65%{opacity:1;transform:translate(-50%,-50%) scale(1.12);filter:blur(0)}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
-.finale-subtitle{position:absolute;left:50%;top:61%;transform:translateX(-50%);z-index:90;color:#fff5dc;font-size:clamp(14px,2.5vw,22px);letter-spacing:3px;text-shadow:0 0 15px #fff;opacity:0;white-space:nowrap;pointer-events:none}
+@keyframes photoExplosion{0%{opacity:1;transform:translate(0,0) rotate(0) scale(1)}10%{opacity:1}100%{opacity:0;transform:translate(var(--blast-x),var(--blast-y)) rotate(var(--blast-rot)) scale(.15)}}
+#finaleTitle{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%) scale(.2);opacity:0;z-index:65;font-size:clamp(35px,8vw,95px);font-weight:bold;letter-spacing:3px;color:#ffe9a6;text-align:center;text-shadow:0 0 15px #ffb52e,0 0 35px #ffdf7a,0 0 70px white;white-space:nowrap;pointer-events:none}
+#finaleTitle.show{animation:titleFinale 1.6s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes titleFinale{0%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(-8deg)}60%{opacity:1;transform:translate(-50%,-50%) scale(1.15) rotate(2deg)}100%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}}
+.finale-subtitle{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);opacity:0;z-index:65;font-size:clamp(13px,2.5vw,25px);color:#fff3d7;letter-spacing:3px;text-shadow:0 0 12px #fff;white-space:nowrap;pointer-events:none}
 .finale-subtitle.show{animation:subtitleIn 1.5s ease 1s forwards}
 @keyframes subtitleIn{to{opacity:1}}
 #finaleButton:disabled{opacity:.5}
@@ -204,7 +204,7 @@ button,#volumePanel,.letter-viewer{backdrop-filter:none;-webkit-backdrop-filter:
 <script type="module">
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
 
-const imagePaths=Array.from({length:50},(_,i)=>`./Gift/${i+1}.jpg`);
+const imagePaths=Array.from({length:60},(_,i)=>`./Gift/${i+1}.jpg`);
 const realisticAssets={
 village:["./Realistic/Village.jpg","./Realistic/Village.jpeg","./Realistic/Village.png","./Realistic/Village.webp"],
 snow:["./Realistic/Snow 2.jpg","./Realistic/Snow 2.jpeg","./Realistic/Snow 2.png","./Realistic/Snow 2.webp"]
@@ -399,7 +399,7 @@ await Promise.all(Array.from({length:6},()=>worker()));imageResults=results;retu
 /* ẢNH RƠI Ở CẢNH 3 */
 function showFallingPhotos(){
 const area=document.getElementById("fallingPhotos");area.innerHTML="";photoList=[...imagePaths];
-/* 20 ảnh rơi cùng lúc để giảm tải; cả 50 ảnh vẫn được xếp lên cây thông. */
+/* 20 ảnh rơi cùng lúc để giảm tải; cả 60 ảnh vẫn được xếp lên cây thông. */
 const step=Math.ceil(imagePaths.length/20);
 imagePaths.filter((src,index)=>index%step===0).slice(0,20).forEach(src=>{
 const img=document.createElement("img");img.className="fall-photo";img.loading="lazy";img.decoding="async";img.src=src;
@@ -422,7 +422,7 @@ if(Math.random()>.18)img.style.setProperty("--led-color",randomLedColor());
 }
 function stopTreeLed(){if(treeLedTimer){clearInterval(treeLedTimer);treeLedTimer=null}}
 
-/* DỰNG CÂY THÔNG 50 ẢNH */
+/* DỰNG CÂY THÔNG 60 ẢNH */
 async function buildTree(){
 if(building)return;
 building=true;
@@ -460,7 +460,7 @@ function renderTree(photos){
 const area=document.getElementById("photoTree");
 area.innerHTML="";
 area.style.opacity="1";
-const rows=[1,3,5,7,9,11,14];
+const rows=[1,3,5,7,9,11,13,11];
 const viewportW=window.innerWidth,viewportH=window.innerHeight;
 const photoW=Math.min(52,Math.max(34,viewportW*.052));
 const photoH=photoW*1.22;
@@ -488,7 +488,7 @@ setTimeout(()=>{if(!finaleStarted){img.style.opacity="1";img.style.transform="sc
 index++;
 }
 });
-if(index!==50)console.warn("Số ảnh đã xếp:",index,"/ 50");
+if(index!==60)console.warn("Số ảnh đã xếp:",index,"/ 60");
 }
 
 /* VẬT LIỆU VÀ HÌNH HỌC 3D */
