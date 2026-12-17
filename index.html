@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#071426">
-<title> ❤️❤️❤️Món Quà Nhỏ Dành Cho Yến Nhi ❤️❤️❤️</title>
+<title>❤️Món Quà Nhỏ❤️</title>
 <style>
 :root{--night:#061426;--gold:#f6d99a;--red:#b82e48}
 *{box-sizing:border-box}
@@ -770,15 +770,43 @@ cube(cabin,-2.55,2.5,4,3.9,5,.35,wall);
 cube(cabin,2.55,2.5,4,3.9,5,.35,wall);
 cube(cabin,0,4.45,4,1.2,1.1,.35,wall);
 
-const roof1=cube(cabin,-2,5.2,0,5.4,.45,9,darkWood);
-roof1.rotation.z=.5;
-const roof2=cube(cabin,2,5.2,0,5.4,.45,9,darkWood);
-roof2.rotation.z=-.5;
+// Gable triangles: close the upper front and rear wall so the roof
+// joins the house cleanly instead of leaving a visible gap.
+const gableShape=new THREE.Shape();
+gableShape.moveTo(-4.5,5);
+gableShape.lineTo(4.5,5);
+gableShape.lineTo(0,7.6);
+gableShape.closePath();
+const gableGeometry=new THREE.ShapeGeometry(gableShape);
+const gableFront=new THREE.Mesh(gableGeometry,wall);
+gableFront.position.set(0,0,4.19);
+cabin.add(gableFront);
+const gableBack=new THREE.Mesh(gableGeometry,wall);
+gableBack.position.set(0,0,-4.19);
+gableBack.rotation.y=Math.PI;
+cabin.add(gableBack);
 
-const roofSnow1=cube(cabin,-2,5.47,0,5.4,.12,9,snowMat);
-roofSnow1.rotation.z=.5;
-const roofSnow2=cube(cabin,2,5.47,0,5.4,.12,9,snowMat);
-roofSnow2.rotation.z=-.5;
+// Two roof slopes now share the exact ridge and eave positions.
+// Their lower edges line up with the top of the four cabin walls.
+const roofAngle=Math.atan2(2.6,4.5);
+const roofWidth=5.25;
+const roofCenterX=2.25;
+const roofCenterY=6.3;
+const roofDepth=8.4;
+
+const roof1=cube(cabin,-roofCenterX,roofCenterY,0,roofWidth,.38,roofDepth,darkWood);
+roof1.rotation.z=roofAngle;
+const roof2=cube(cabin,roofCenterX,roofCenterY,0,roofWidth,.38,roofDepth,darkWood);
+roof2.rotation.z=-roofAngle;
+
+// Snow caps sit just above each sloping roof surface.
+const snowOffset=.23;
+const roofSnow1=cube(cabin,-roofCenterX-Math.sin(roofAngle)*snowOffset,
+ roofCenterY+Math.cos(roofAngle)*snowOffset,0,roofWidth,.14,roofDepth,snowMat);
+roofSnow1.rotation.z=roofAngle;
+const roofSnow2=cube(cabin,roofCenterX+Math.sin(roofAngle)*snowOffset,
+ roofCenterY+Math.cos(roofAngle)*snowOffset,0,roofWidth,.14,roofDepth,snowMat);
+roofSnow2.rotation.z=-roofAngle;
 
 cube(cabin,2.7,6.1,-2,1,2.3,1,stone);
 
@@ -2076,15 +2104,43 @@ cube(cabin,-2.55,2.5,4,3.9,5,.35,wall);
 cube(cabin,2.55,2.5,4,3.9,5,.35,wall);
 cube(cabin,0,4.45,4,1.2,1.1,.35,wall);
 
-const roof1=cube(cabin,-2,5.2,0,5.4,.45,9,darkWood);
-roof1.rotation.z=.5;
-const roof2=cube(cabin,2,5.2,0,5.4,.45,9,darkWood);
-roof2.rotation.z=-.5;
+// Gable triangles: close the upper front and rear wall so the roof
+// joins the house cleanly instead of leaving a visible gap.
+const gableShape=new THREE.Shape();
+gableShape.moveTo(-4.5,5);
+gableShape.lineTo(4.5,5);
+gableShape.lineTo(0,7.6);
+gableShape.closePath();
+const gableGeometry=new THREE.ShapeGeometry(gableShape);
+const gableFront=new THREE.Mesh(gableGeometry,wall);
+gableFront.position.set(0,0,4.19);
+cabin.add(gableFront);
+const gableBack=new THREE.Mesh(gableGeometry,wall);
+gableBack.position.set(0,0,-4.19);
+gableBack.rotation.y=Math.PI;
+cabin.add(gableBack);
 
-const roofSnow1=cube(cabin,-2,5.47,0,5.4,.12,9,snowMat);
-roofSnow1.rotation.z=.5;
-const roofSnow2=cube(cabin,2,5.47,0,5.4,.12,9,snowMat);
-roofSnow2.rotation.z=-.5;
+// Two roof slopes now share the exact ridge and eave positions.
+// Their lower edges line up with the top of the four cabin walls.
+const roofAngle=Math.atan2(2.6,4.5);
+const roofWidth=5.25;
+const roofCenterX=2.25;
+const roofCenterY=6.3;
+const roofDepth=8.4;
+
+const roof1=cube(cabin,-roofCenterX,roofCenterY,0,roofWidth,.38,roofDepth,darkWood);
+roof1.rotation.z=roofAngle;
+const roof2=cube(cabin,roofCenterX,roofCenterY,0,roofWidth,.38,roofDepth,darkWood);
+roof2.rotation.z=-roofAngle;
+
+// Snow caps sit just above each sloping roof surface.
+const snowOffset=.23;
+const roofSnow1=cube(cabin,-roofCenterX-Math.sin(roofAngle)*snowOffset,
+ roofCenterY+Math.cos(roofAngle)*snowOffset,0,roofWidth,.14,roofDepth,snowMat);
+roofSnow1.rotation.z=roofAngle;
+const roofSnow2=cube(cabin,roofCenterX+Math.sin(roofAngle)*snowOffset,
+ roofCenterY+Math.cos(roofAngle)*snowOffset,0,roofWidth,.14,roofDepth,snowMat);
+roofSnow2.rotation.z=-roofAngle;
 
 cube(cabin,2.7,6.1,-2,1,2.3,1,stone);
 
