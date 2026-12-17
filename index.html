@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+a<!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
@@ -2436,24 +2436,36 @@ for(let x of [.8,3.2]){
 }
 addCandle(finalRoom,1.3,.95,1.8);
 
-// Hộp quà có nắp mở được khi nhân vật trở về nhà.
+// Hộp quà ở nhà dùng cùng màu đỏ và kiểu ruy-băng với hộp ông già Noel trao.
 const homeGift=new THREE.Group();
 finalRoom.add(homeGift);
 homeGift.position.set(2.4,.95,1.8);
-cube(homeGift,0,.25,0,.72,.5,.72,mat(0x176c42,.42));
-cube(homeGift,0,.25,0,.12,.52,.75,gold);
-cube(homeGift,0,.25,0,.75,.52,.12,gold);
+const giftRed=mat(0x9d1e31,.38);
+const giftGold=gold;
+
+// Thân hộp đỏ, có dải ruy-băng vàng chạy liền quanh hộp.
+cube(homeGift,0,.27,0,.76,.54,.76,giftRed);
+cube(homeGift,0,.27,0,.13,.56,.78,giftGold);
+cube(homeGift,0,.27,0,.78,.56,.13,giftGold);
+
+// Nắp được gắn bản lề ở cạnh sau để mở lên tự nhiên, không xoay quanh tâm.
 const homeGiftLid=new THREE.Group();
 homeGift.add(homeGiftLid);
-homeGiftLid.position.y=.52;
-cube(homeGiftLid,0,.06,0,.82,.16,.82,mat(0x1c8050,.4));
-cube(homeGiftLid,0,.06,0,.14,.18,.86,gold);
-cube(homeGiftLid,0,.06,0,.86,.18,.14,gold);
-const homeGiftBow1=mesh(new THREE.TorusGeometry(.14,.04,8,16),gold,homeGiftLid,-.12,.2,0);
+homeGiftLid.position.set(0,.54,-.38);
+cube(homeGiftLid,0,.075,.38,.84,.15,.84,giftRed);
+cube(homeGiftLid,0,.075,.38,.15,.17,.86,giftGold);
+cube(homeGiftLid,0,.075,.38,.86,.17,.15,giftGold);
+
+// Nơ vàng nằm chính giữa mặt trên của nắp.
+const homeGiftBow1=mesh(
+ new THREE.TorusGeometry(.14,.04,8,16),giftGold,
+ homeGiftLid,-.12,.19,.38
+);
 homeGiftBow1.rotation.x=Math.PI/2;
 const homeGiftBow2=homeGiftBow1.clone();
 homeGiftBow2.position.x=.12;
 homeGiftLid.add(homeGiftBow2);
+
 const homeGiftGlow=pointLight(homeGift,0xffd36b,0,7,0,.8,0);
 
 // Trái tim 3D bay lên từ hộp quà khi nắp vừa mở.
@@ -2476,8 +2488,8 @@ function createGiftHeartBurst(){
    opacity:1,side:THREE.DoubleSide,depthWrite:false
   });
   const heart=new THREE.Mesh(geometry,material);
-  heart.position.set(2.4+(Math.random()-.5)*.65,
-   1.28+Math.random()*.25,1.25+(Math.random()-.5)*.45);
+  heart.position.set(2.4+(Math.random()-.5)*.48,
+   1.58+Math.random()*.18,1.8+(Math.random()-.5)*.48);
   heart.scale.setScalar(.45+Math.random()*.75);
   heart.rotation.z=(Math.random()-.5)*.7;
   finalRoom.add(heart);
@@ -3039,9 +3051,7 @@ async function finishMagic(){
  homeGiftGlow.intensity=22;
  magicGlow.intensity=22;
  await wait(350);
- homeGiftLid.rotation.z=-1.18;
- homeGiftLid.rotation.x=-.18;
- homeGiftLid.position.y=.72;
+ homeGiftLid.rotation.x=-1.18;
  await wait(450);
  createGiftHeartBurst();
  showSubtitle("Những điều ấm áp nhất đang bay ra từ món quà ❤️");
