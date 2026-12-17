@@ -82,11 +82,11 @@ button:disabled{opacity:.55;cursor:wait}
 #finaleFlash.blast{animation:finaleFlash .9s ease-out}
 @keyframes finaleFlash{0%{opacity:0}15%{opacity:.95}45%{opacity:.65}100%{opacity:0}}
 .finale-photo{position:absolute;z-index:55;object-fit:cover;padding:4px;background:white;border:1px solid white;box-shadow:0 0 18px #fff,0 5px 20px #0009;pointer-events:none;animation:photoExplosion 5.8s cubic-bezier(.12,.55,.3,1) forwards}
-@keyframes photoExplosion{0%{opacity:1;transform:translate(0,0) rotate(0) scale(1)}10%{opacity:1}100%{opacity:0;transform:translate(var(--blast-x),var(--blast-y)) rotate(var(--blast-rot)) scale(.15)}}
-#finaleTitle{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%) scale(.2);opacity:0;z-index:65;font-size:clamp(35px,8vw,95px);font-weight:bold;letter-spacing:3px;color:#ffe9a6;text-align:center;text-shadow:0 0 15px #ffb52e,0 0 35px #ffdf7a,0 0 70px white;white-space:nowrap;pointer-events:none}
-#finaleTitle.show{animation:titleFinale 1.6s cubic-bezier(.2,.8,.2,1) forwards}
-@keyframes titleFinale{0%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(-8deg)}60%{opacity:1;transform:translate(-50%,-50%) scale(1.15) rotate(2deg)}100%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}}
-.finale-subtitle{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);opacity:0;z-index:65;font-size:clamp(13px,2.5vw,25px);color:#fff3d7;letter-spacing:3px;text-shadow:0 0 12px #fff;white-space:nowrap;pointer-events:none}
+@keyframes photoExplosion{0%{transform:translate(0,0) rotate(0) scale(1);opacity:1}18%{transform:translate(var(--blast-x),var(--blast-y)) rotate(var(--blast-rot)) scale(1.25);opacity:1}100%{transform:translate(calc(var(--blast-x) * 1.5),110vh) rotate(calc(var(--blast-rot) * 2)) scale(.48);opacity:0}}
+#finaleTitle{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.3);z-index:90;width:95%;text-align:center;font-family:Georgia,serif;font-size:clamp(38px,8vw,94px);font-weight:bold;letter-spacing:clamp(2px,1vw,9px);color:#fff3bd;text-shadow:0 0 8px white,0 0 22px #ffe16b,0 0 50px #ff9d27,0 0 90px #e32c49;opacity:0;pointer-events:none;white-space:nowrap}
+#finaleTitle.show{animation:finaleTitleIn 1.5s cubic-bezier(.2,.9,.2,1) forwards}
+@keyframes finaleTitleIn{0%{opacity:0;transform:translate(-50%,-50%) scale(.3);filter:blur(12px)}65%{opacity:1;transform:translate(-50%,-50%) scale(1.12);filter:blur(0)}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.finale-subtitle{position:absolute;left:50%;top:61%;transform:translateX(-50%);z-index:90;color:#fff5dc;font-size:clamp(14px,2.5vw,22px);letter-spacing:3px;text-shadow:0 0 15px #fff;opacity:0;white-space:nowrap;pointer-events:none}
 .finale-subtitle.show{animation:subtitleIn 1.5s ease 1s forwards}
 @keyframes subtitleIn{to{opacity:1}}
 #finaleButton:disabled{opacity:.5}
@@ -201,6 +201,2803 @@ button,#volumePanel,.letter-viewer{backdrop-filter:none;-webkit-backdrop-filter:
 <span id="volumeText">70%</span>
 </div>
 
+
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box}
+#fantasyPage{overflow:hidden;background:#050b16;color:white;font-family:Georgia,serif}
+#fantasyPage canvas{display:block;position:absolute;inset:0;z-index:0}
+#ui{position:fixed;inset:0;z-index:5;pointer-events:none}
+#vignette{
+ position:absolute;inset:0;
+ background:radial-gradient(ellipse,transparent 30%,rgba(0,0,0,.2) 70%,rgba(0,0,0,.65));
+}
+#intro,#ending{
+ position:fixed;inset:0;z-index:10;
+ display:flex;align-items:center;justify-content:center;
+ flex-direction:column;text-align:center;
+ background:rgba(3,10,22,.72);
+ backdrop-filter:blur(7px);
+ transition:opacity 2s;
+}
+#intro h1{
+ font-size:clamp(38px,8vw,88px);
+ color:#f8dfb2;font-weight:normal;
+ text-shadow:0 0 35px #d9a65e,0 0 70px #b47b43;
+ margin-bottom:18px;
+}
+#intro p{letter-spacing:4px;color:#d4e2f0;margin-bottom:38px}
+#ending{
+ display:none;opacity:0;
+ background:rgba(3,10,22,.35);
+}
+#ending h1{
+ font-size:clamp(42px,9vw,105px);
+ font-weight:normal;color:#ffe9bd;
+ text-shadow:0 0 20px #ffc76b,0 0 55px #e9a94f;
+ animation:glow 3s infinite alternate;
+}
+#ending p{margin-top:25px;letter-spacing:4px;color:#e7e9f4}
+@keyframes glow{from{opacity:.7}to{opacity:1}}
+
+button{
+ border:1px solid rgba(236,198,133,.85);
+ background:rgba(19,29,40,.92);
+ color:#f5dfb5;padding:14px 28px;
+ cursor:pointer;font-family:Georgia,serif;
+ font-size:17px;border-radius:4px;
+ transition:.3s;
+}
+button:hover{
+ background:#d4ad70;color:#18202a;
+ box-shadow:0 0 25px #e8c17b;
+}
+#intro button{font-size:19px;padding:16px 38px}
+
+#actionArea{
+ position:absolute;bottom:9%;left:50%;
+ transform:translateX(-50%);
+ pointer-events:auto;text-align:center;width:90%;
+}
+#actionBtn{display:none;min-width:190px}
+
+#dialogue{
+ display:none;position:absolute;bottom:4%;
+ left:50%;transform:translateX(-50%);
+ width:min(850px,94%);padding:23px 27px;
+ background:linear-gradient(135deg,rgba(10,18,29,.97),rgba(32,38,48,.97));
+ border:1px solid rgba(226,190,131,.75);
+ border-radius:7px;box-shadow:0 0 35px #0009;
+ pointer-events:auto;backdrop-filter:blur(12px);
+}
+#speaker{
+ font-size:19px;color:#e9c58d;
+ letter-spacing:2px;margin-bottom:12px;
+}
+#dialogueText{
+ font-size:18px;line-height:1.8;
+ color:#f3eee5;min-height:55px;
+}
+#nextArea{display:flex;justify-content:flex-end;margin-top:15px}
+#nextBtn{min-width:120px}
+
+#fade{
+ position:fixed;inset:0;background:#000;
+ opacity:0;pointer-events:none;z-index:8;
+ transition:opacity 1.8s;
+}
+#subtitles{
+ position:absolute;top:9%;left:50%;
+ transform:translateX(-50%);
+ text-align:center;color:#f4e4c5;
+ font-size:17px;letter-spacing:2px;
+ text-shadow:0 2px 12px #000;
+ opacity:0;transition:opacity 1.5s;width:90%;
+}
+@media(max-width:600px){
+ #dialogue{bottom:3%;padding:17px}
+ #dialogueText{font-size:16px}
+ button{font-size:16px;padding:13px 22px}
+}
+
+/* Tối ưu khả năng đọc trên màn hình máy tính */
+@media (min-width: 769px) {
+  #fantasyPage #dialogue {
+    width: min(1040px, 84vw);
+    padding: 30px 38px;
+    bottom: 4.5%;
+  }
+  #fantasyPage #dialogueText {
+    font-size: clamp(19px, 1.35vw, 24px);
+    line-height: 1.85;
+    min-height: 66px;
+  }
+  #fantasyPage #speaker {
+    font-size: clamp(20px, 1.4vw, 25px);
+  }
+  #fantasyPage #subtitles {
+    width: min(1100px, 88vw);
+    font-size: clamp(18px, 1.35vw, 24px);
+    letter-spacing: clamp(1px, .18vw, 2.5px);
+    line-height: 1.6;
+  }
+  #fantasyPage #intro h1,
+  #fantasyPage #ending h1 {
+    line-height: 1.15;
+  }
+  #fantasyPage #intro p,
+  #fantasyPage #ending p {
+    font-size: clamp(15px, 1.1vw, 20px);
+    letter-spacing: clamp(1px, .2vw, 3px);
+    line-height: 1.6;
+  }
+  #fantasyPage button {
+    font-size: clamp(17px, 1.1vw, 20px);
+    padding: 15px 30px;
+  }
+}
+#fantasyPage {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: none;
+  overflow: hidden;
+  background: #050b16;
+  color: white;
+  font-family: Georgia, "Times New Roman", serif;
+}
+#fantasyPage #ui { z-index: 5; }
+#fantasyPage #intro, #fantasyPage #ending { z-index: 10; }
+#fantasyPage canvas { width:100%; height:100%; }
+@media(max-width:768px) {
+  #fantasyPage #dialogue { width: min(94%, 760px); }
+  #fantasyPage #dialogueText { font-size: clamp(16px, 4vw, 19px); line-height: 1.7; }
+  #fantasyPage #subtitles { font-size: clamp(15px, 3.8vw, 18px); line-height: 1.55; letter-spacing: 1px; }
+}
+
+</style>
+<div id="fantasyPage">
+
+
+<div id="intro">
+ <h1>Christmas</h1>
+ <p>A LITTLE CHRISTMAS WISH</p>
+ <button id="startBtn">Bắt đầu hành trình ✨</button>
+</div>
+
+<div id="ui">
+ <div id="vignette"></div>
+ <div id="subtitles"></div>
+ <div id="actionArea">
+  <button id="actionBtn"></button>
+ </div>
+ <div id="dialogue">
+  <div id="speaker">Ông già Noel</div>
+  <div id="dialogueText"></div>
+  <div id="nextArea">
+   <button id="nextBtn">Tiếp tục →</button>
+  </div>
+ </div>
+</div>
+
+<div id="fade"></div>
+
+<div id="ending">
+ <h1>Merry Christmas</h1>
+ <p>WISHING YOU A PEACEFUL CHRISTMAS</p>
+</div>
+
+<script type="module">
+import * as THREE from
+"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
+
+/* =====================================
+   CORE
+===================================== */
+
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x071322);
+scene.fog=new THREE.FogExp2(0x071322,.012);
+
+const camera=new THREE.PerspectiveCamera(
+ 65,innerWidth/innerHeight,.1,250
+);
+camera.position.set(0,4,19);
+
+const renderer=new THREE.WebGLRenderer({
+ antialias:true,powerPreference:"high-performance"
+});
+renderer.setSize(innerWidth,innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.3;
+document.body.appendChild(renderer.domElement);
+
+const clock=new THREE.Clock();
+
+const intro=document.getElementById("intro");
+const ending=document.getElementById("ending");
+const fade=document.getElementById("fade");
+const actionBtn=document.getElementById("actionBtn");
+const dialogue=document.getElementById("dialogue");
+const dialogueText=document.getElementById("dialogueText");
+const speaker=document.getElementById("speaker");
+const nextBtn=document.getElementById("nextBtn");
+const subtitles=document.getElementById("subtitles");
+
+let mode="intro";
+let dialogueStep=0;
+let busy=false;
+let started=false;
+let cameraTween=null;
+let cameraLook=new THREE.Vector3(0,2,0);
+
+const outdoor=new THREE.Group();
+const interior=new THREE.Group();
+const finalRoom=new THREE.Group();
+
+scene.add(outdoor,interior,finalRoom);
+interior.visible=false;
+finalRoom.visible=false;
+
+/* =====================================
+   MATERIALS
+===================================== */
+
+function mat(color,roughness=.85,metalness=0){
+ return new THREE.MeshStandardMaterial({
+  color,roughness,metalness
+ });
+}
+
+const snowMat=mat(0xeaf3ff);
+const wood=mat(0x62432c);
+const darkWood=mat(0x291a13);
+const wall=mat(0x68462f);
+const pine=mat(0x123a29);
+const pine2=mat(0x194832);
+const stone=mat(0x51565a);
+const red=mat(0x941a20);
+const white=mat(0xf0e9dc);
+const skin=mat(0xe1aa80);
+const gold=mat(0xe4bd65);
+
+function mesh(geo,material,parent,x=0,y=0,z=0){
+ const m=new THREE.Mesh(geo,material);
+ m.position.set(x,y,z);
+ m.castShadow=true;
+ m.receiveShadow=true;
+ parent.add(m);
+ return m;
+}
+function cube(p,x,y,z,sx,sy,sz,m){
+ return mesh(new THREE.BoxGeometry(sx,sy,sz),m,p,x,y,z);
+}
+function ball(p,x,y,z,r,m){
+ return mesh(new THREE.SphereGeometry(r,14,12),m,p,x,y,z);
+}
+function cone(p,x,y,z,r,h,m){
+ return mesh(new THREE.ConeGeometry(r,h,12),m,p,x,y,z);
+}
+function cylinder(p,x,y,z,r1,r2,h,m){
+ return mesh(new THREE.CylinderGeometry(r1,r2,h,12),m,p,x,y,z);
+}
+function pointLight(parent,color,intensity,distance,x,y,z){
+ const l=new THREE.PointLight(color,intensity,distance);
+ l.position.set(x,y,z);
+ parent.add(l);
+ return l;
+}
+
+/* =====================================
+   GLOBAL LIGHT
+===================================== */
+
+scene.add(new THREE.HemisphereLight(0xc5d9f5,0x293023,1.2));
+
+const moonLight=new THREE.DirectionalLight(0xc4d8ff,2);
+moonLight.position.set(-20,35,20);
+scene.add(moonLight);
+
+ball(outdoor,-32,35,-65,3,
+ new THREE.MeshBasicMaterial({color:0xe9efff}));
+
+/* =====================================
+   SNOW PARTICLES
+===================================== */
+
+const snowCount=1500;
+const snowGeo=new THREE.BufferGeometry();
+const snowPositions=new Float32Array(snowCount*3);
+const snowSpeeds=new Float32Array(snowCount);
+
+for(let i=0;i<snowCount;i++){
+ snowPositions[i*3]=(Math.random()-.5)*110;
+ snowPositions[i*3+1]=Math.random()*55;
+ snowPositions[i*3+2]=(Math.random()-.5)*110;
+ snowSpeeds[i]=1.5+Math.random()*2.5;
+}
+snowGeo.setAttribute("position",
+ new THREE.BufferAttribute(snowPositions,3));
+
+const snowPoints=new THREE.Points(
+ snowGeo,
+ new THREE.PointsMaterial({
+  color:0xffffff,size:.13,
+  transparent:true,opacity:.88
+ })
+);
+scene.add(snowPoints);
+
+/* =====================================
+   CHRISTMAS DECOR HELPERS
+===================================== */
+
+const animatedLights=[];
+const candles=[];
+const smokeParticles=[];
+const magicObjects=[];
+
+function addBulb(parent,x,y,z,color=0xffd17a,size=.075){
+ const b=ball(parent,x,y,z,size,
+  new THREE.MeshBasicMaterial({color}));
+ animatedLights.push({
+  object:b,base:color,phase:Math.random()*6
+ });
+ return b;
+}
+
+function addGarland(parent,x1,y1,z1,x2,y2,z2,color=0x277e4b){
+ const curve=new THREE.QuadraticBezierCurve3(
+  new THREE.Vector3(x1,y1,z1),
+  new THREE.Vector3((x1+x2)/2,(y1+y2)/2-.5,(z1+z2)/2),
+  new THREE.Vector3(x2,y2,z2)
+ );
+ const line=new THREE.Mesh(
+  new THREE.TubeGeometry(curve,40,.045,6,false),
+  mat(color)
+ );
+ parent.add(line);
+
+ for(let i=0;i<16;i++){
+  let t=i/15;
+  let p=curve.getPoint(t);
+  if(i%2===0){
+   addBulb(parent,p.x,p.y,p.z,
+    [0xffd27c,0xff475b,0x53caff][i%3],.065);
+  }
+ }
+}
+
+function addWreath(parent,x,y,z){
+ const g=new THREE.Group();
+ parent.add(g);
+ g.position.set(x,y,z);
+
+ const ring=mesh(
+  new THREE.TorusGeometry(.65,.13,8,30),
+  pine2,g,0,0,0
+ );
+
+ for(let i=0;i<12;i++){
+  let a=i/12*Math.PI*2;
+  ball(g,Math.cos(a)*.65,Math.sin(a)*.65,.02,
+   .13,pine);
+ }
+
+ for(let i=0;i<3;i++){
+  ball(g,-.2+i*.2,-.12,.2,.09,red);
+ }
+ return g;
+}
+
+function addCandle(parent,x,y,z){
+ const g=new THREE.Group();
+ parent.add(g);
+ g.position.set(x,y,z);
+
+ cylinder(g,0,.18,0,.12,.13,.36,white);
+
+ const flame=cone(g,0,.48,0,.09,.25,
+  new THREE.MeshBasicMaterial({color:0xffa52e}));
+
+ const light=pointLight(g,0xffa33a,1.8,4,0,.5,0);
+ candles.push({flame,light});
+ return g;
+}
+
+function addGift(parent,x,y,z,color=0x9b1e2a,s=.7){
+ const g=new THREE.Group();
+ parent.add(g);
+ g.position.set(x,y,z);
+
+ cube(g,0,s*.38,0,s,s*.76,s,
+  mat(color,.45));
+
+ cube(g,0,s*.38,0,s*.13,s*.78,s*1.02,gold);
+ cube(g,0,s*.38,0,s*1.02,s*.78,s*.13,gold);
+
+ const bow1=mesh(
+  new THREE.TorusGeometry(s*.17,.045,6,12),
+  gold,g,-s*.12,s*.82,0
+ );
+ bow1.rotation.x=Math.PI/2;
+
+ const bow2=bow1.clone();
+ bow2.position.x=s*.12;
+ g.add(bow2);
+
+ return g;
+}
+
+function addRug(parent,x,z,color=0x762b2e,w=4,d=3){
+ const rug=cube(parent,x,.025,z,w,.06,d,mat(color));
+ rug.receiveShadow=true;
+ return rug;
+}
+
+/* =====================================
+   3D CHRISTMAS TREE
+===================================== */
+
+function createDecoratedTree(parent,x,y,z,scale=1){
+ const g=new THREE.Group();
+ parent.add(g);
+ g.position.set(x,y,z);
+ g.scale.setScalar(scale);
+
+ cylinder(g,0,.65,0,.28,.34,1.3,darkWood);
+
+ for(let i=0;i<5;i++){
+  cone(g,0,1.4+i*1.05,0,
+   2.05-i*.33,2.4,i%2?pine2:pine);
+ }
+
+ // Snow on branches
+ for(let i=0;i<35;i++){
+  let h=.9+Math.random()*5.2;
+  let r=2-h*.26;
+  let a=Math.random()*Math.PI*2;
+  ball(g,Math.cos(a)*r,h,Math.sin(a)*r,
+   .09+Math.random()*.09,snowMat);
+ }
+
+ // LED lights
+ const colors=[0xff3434,0xffd34d,0x3fcaff,0xff5fba,0xffffff];
+ for(let i=0;i<65;i++){
+  let h=.7+Math.random()*6;
+  let r=2-h*.26;
+  let a=Math.random()*Math.PI*2;
+  addBulb(g,Math.cos(a)*r,h,Math.sin(a)*r,
+   colors[i%colors.length],.065);
+ }
+
+ // Garland
+ for(let j=0;j<4;j++){
+  const points=[];
+  for(let i=0;i<=100;i++){
+   let t=i/100*Math.PI*2;
+   let h=.8+j*1.35+(i/100)*.65;
+   let r=1.95-h*.25;
+   points.push(new THREE.Vector3(
+    Math.cos(t)*r,h,Math.sin(t)*r
+   ));
+  }
+  const curve=new THREE.CatmullRomCurve3(points);
+  g.add(new THREE.Mesh(
+   new THREE.TubeGeometry(curve,100,.025,5,false),
+   new THREE.MeshBasicMaterial({color:0xffd67a})
+  ));
+ }
+
+ // Ornaments
+ for(let i=0;i<24;i++){
+  let h=.8+Math.random()*5.5;
+  let r=2-h*.25;
+  let a=Math.random()*Math.PI*2;
+  ball(g,Math.cos(a)*r,h,Math.sin(a)*r,
+   .13,mat([0xc42b38,0xe3bd62,0x286bc1,0xd8d8df][i%4],.2,.4));
+ }
+
+ // Star
+ const star=mesh(
+  new THREE.OctahedronGeometry(.42),
+  new THREE.MeshBasicMaterial({color:0xffe59b}),
+  g,0,7.45,0
+ );
+ const starGlow=pointLight(g,0xffd87c,3,9,0,7.5,0);
+
+ // Gifts
+ for(let i=0;i<8;i++){
+  addGift(g,(Math.random()-.5)*4,.1,
+   (Math.random()-.5)*2.7,
+   [0xa71f30,0x176c42,0xc69c42][i%3],
+   .5+Math.random()*.35);
+ }
+
+ return g;
+}
+
+/* =====================================
+   OUTDOOR FOREST
+===================================== */
+
+cube(outdoor,0,-.65,-28,180,1,180,snowMat);
+
+function createPineTree(parent,x,z,s=1){
+ cylinder(parent,x,.9*s,z,.23*s,.35*s,1.8*s,darkWood);
+ for(let i=0;i<4;i++){
+  let r=(2.1-i*.42)*s;
+  cone(parent,x,(1.8+i*1.2)*s,z,r,2.8*s,
+   i%2?pine2:pine);
+  const snow=cone(parent,x,(1.95+i*1.2)*s,z,
+   r*.97,2.7*s,snowMat);
+  snow.scale.y=.87;
+ }
+}
+
+for(let i=0;i<110;i++){
+ let a=Math.random()*Math.PI*2;
+ let r=17+Math.random()*65;
+ let x=Math.cos(a)*r;
+ let z=-15+Math.sin(a)*r;
+ if(Math.abs(x)<8&&z>-5&&z<24)continue;
+ createPineTree(outdoor,x,z,.8+Math.random()*1.5);
+}
+
+// Distant mountains
+for(let i=0;i<16;i++){
+ let x=(i-8)*13;
+ let h=15+Math.random()*16;
+ cone(outdoor,x,h/2-1,-75,12,h,mat(0x28384a));
+}
+
+/* =====================================
+   SANTA'S CABIN EXTERIOR
+===================================== */
+
+const cabin=new THREE.Group();
+outdoor.add(cabin);
+
+cube(cabin,0,.1,0,9,.5,8,darkWood);
+cube(cabin,0,2.5,-4,9,5,.35,wall);
+cube(cabin,-4.5,2.5,0,.35,5,8,wall);
+cube(cabin,4.5,2.5,0,.35,5,8,wall);
+cube(cabin,-2.55,2.5,4,3.9,5,.35,wall);
+cube(cabin,2.55,2.5,4,3.9,5,.35,wall);
+cube(cabin,0,4.45,4,1.2,1.1,.35,wall);
+
+const roof1=cube(cabin,-2,5.2,0,5.4,.45,9,darkWood);
+roof1.rotation.z=.5;
+const roof2=cube(cabin,2,5.2,0,5.4,.45,9,darkWood);
+roof2.rotation.z=-.5;
+
+const roofSnow1=cube(cabin,-2,5.47,0,5.4,.12,9,snowMat);
+roofSnow1.rotation.z=.5;
+const roofSnow2=cube(cabin,2,5.47,0,5.4,.12,9,snowMat);
+roofSnow2.rotation.z=-.5;
+
+cube(cabin,2.7,6.1,-2,1,2.3,1,stone);
+
+const windowMaterial=new THREE.MeshStandardMaterial({
+ color:0xffc36d,emissive:0xff8a25,emissiveIntensity:2
+});
+cube(cabin,-3,2.7,4.22,1.1,1.35,.1,windowMaterial);
+cube(cabin,3,2.7,4.22,1.1,1.35,.1,windowMaterial);
+
+const doorPivot=new THREE.Group();
+doorPivot.position.set(-.65,.15,4.25);
+cabin.add(doorPivot);
+cube(doorPivot,.65,1.55,0,1.3,3.1,.18,darkWood);
+ball(doorPivot,1.12,1.55,.13,.09,gold);
+
+cube(cabin,0,-.05,5.2,3,.3,2,wood);
+const porchLight=pointLight(cabin,0xffb45c,7,18,0,3.4,5);
+
+for(let i=0;i<35;i++){
+ ball(cabin,(Math.random()-.5)*15,-.35,
+  4+Math.random()*5,.5+Math.random()*.7,snowMat);
+}
+
+addGarland(cabin,-4.2,4.7,4.2,4.2,4.7,4.2);
+addWreath(cabin,0,3.4,4.35);
+
+/* =====================================
+   CHIMNEY SMOKE
+===================================== */
+
+for(let i=0;i<12;i++){
+ const p=ball(cabin,2.7,7.2+i*.5,-2,.2,
+  new THREE.MeshBasicMaterial({
+   color:0xd5dce2,transparent:true,opacity:.17
+  }));
+ smokeParticles.push(p);
+}
+
+/* =====================================
+   SANTA'S HOUSE INTERIOR
+===================================== */
+
+cube(interior,0,-.25,0,9,.5,9,wood);
+cube(interior,0,2.6,-4.5,9,5.3,.3,wall);
+cube(interior,-4.5,2.6,0,.3,5.3,9,wall);
+cube(interior,4.5,2.6,0,.3,5.3,9,wall);
+cube(interior,0,5.25,0,9,.3,9,darkWood);
+
+// Floor boards
+for(let i=-4;i<=4;i++)
+ cube(interior,i*.9,.015,0,.035,.025,8.8,darkWood);
+
+interior.add(new THREE.HemisphereLight(0xffd3a0,0x453020,.7));
+const interiorLight=pointLight(interior,0xffb86c,14,35,0,4,0);
+
+// Fireplace
+const fireplace=new THREE.Group();
+interior.add(fireplace);
+
+cube(fireplace,-2.8,.7,-3.8,2.1,1.5,.8,stone);
+cube(fireplace,-2.8,1.5,-3.8,2.4,.2,1,stone);
+cube(fireplace,-2.8,1.05,-3.35,1.25,.95,.12,darkWood);
+
+const log1=cylinder(fireplace,-2.8,.55,-3.1,.13,.13,1.2,wood);
+log1.rotation.z=Math.PI/2;
+const log2=cylinder(fireplace,-2.8,.7,-3.1,.13,.13,1.2,wood);
+log2.rotation.x=Math.PI/2;
+
+const fireGroup=new THREE.Group();
+fireplace.add(fireGroup);
+const fireMaterials=[
+ new THREE.MeshBasicMaterial({color:0xff4214}),
+ new THREE.MeshBasicMaterial({color:0xff9a20}),
+ new THREE.MeshBasicMaterial({color:0xffd34d})
+];
+const fireObjects=[];
+
+for(let i=0;i<9;i++){
+ fireObjects.push(cone(
+  fireGroup,-3.3+Math.random()*1,.9+Math.random()*.2,
+  -3.15,.18+Math.random()*.13,.7+Math.random()*.6,
+  fireMaterials[i%3]
+ ));
+}
+const fireLight=pointLight(fireplace,0xff641b,12,18,-2.8,1.5,-2.8);
+
+// Fireplace mantel
+cube(fireplace,-2.8,2.1,-3.8,2.7,.25,1.1,wood);
+addGarland(fireplace,-4,2.25,-3.3,-1.6,2.25,-3.3);
+addCandle(fireplace,-3.7,2.3,-3.2);
+addCandle(fireplace,-1.9,2.3,-3.2);
+addWreath(fireplace,-2.8,3.15,-3.25);
+
+// Christmas stockings
+for(let i=0;i<3;i++){
+ let x=-3.6+i*.8;
+ cube(fireplace,x,1.7,-3.22,.28,.5,.1,
+  mat([0x9c1729,0x17643c,0x9c1729][i]));
+ cube(fireplace,x,1.94,-3.22,.32,.1,.12,white);
+}
+
+// Santa chair
+cube(interior,0,.65,-2.2,2.1,.25,1.7,wood);
+cube(interior,0,1.75,-3,2.1,2,.22,darkWood);
+for(let x of [-.85,.85]){
+ for(let z of [-2.8,-1.5]){
+  cube(interior,x,.15,z,.17,1,.17,darkWood);
+ }
+}
+
+// Santa Christmas tree
+const santaTree=createDecoratedTree(interior,2.5,0,-3.2,.65);
+
+// Decorated shelves
+cube(interior,3.9,2.7,-2.3,.25,2.8,2.5,darkWood);
+for(let y of [1.5,2.5,3.5]){
+ cube(interior,3.7,y,-2.3,.6,.12,2.4,wood);
+ for(let i=0;i<3;i++){
+  cube(interior,3.65,y+.3,-3.1+i*.75,.3,.5,.4,
+   mat([0x8a2930,0x315a49,0x9c7948][i]));
+ }
+}
+
+// Wall clock
+const clockFrame=mesh(
+ new THREE.CylinderGeometry(.55,.55,.13,24),
+ gold,interior,-3.7,4,-4.28
+);
+clockFrame.rotation.x=Math.PI/2;
+ball(interior,-3.7,4,-4.18,.42,mat(0xe8d9bb));
+cube(interior,-3.7,4,-4.02,.035,.3,.035,darkWood);
+cube(interior,-3.57,4.05,-4.02,.25,.035,.035,darkWood);
+
+// Wall pictures
+for(let i=0;i<2;i++){
+ cube(interior,-1.7+i*1.5,3.7,-4.25,.85,.9,.12,gold);
+ cube(interior,-1.7+i*1.5,3.7,-4.17,.68,.73,.06,
+  mat(i?0x284e55:0x7b2631));
+}
+
+// Windows
+cube(interior,-4.27,3,0, .08,1.7,1.8,windowMaterial);
+cube(interior,4.27,3,0,.08,1.7,1.8,windowMaterial);
+
+// Window frames
+for(let x of [-4.18,4.18]){
+ cube(interior,x,3,-.9,.12,1.9,.12,wood);
+ cube(interior,x,3,.9,.12,1.9,.12,wood);
+ cube(interior,x,3,0,.12,.12,1.9,wood);
+}
+
+// Christmas garland on walls
+addGarland(interior,-4.2,4.7,-4.2,4.2,4.7,-4.2);
+
+// Rug
+addRug(interior,0,1.2,0x712b32,5,3.5);
+
+// Small table
+cube(interior,1.8,.9,1.7,1.5,.18,1.1,wood);
+for(let x of [1.2,2.4]){
+ for(let z of [1.3,2.1]){
+  cube(interior,x,.45,z,.12,.9,.12,darkWood);
+ }
+}
+addCandle(interior,1.7,1,1.7);
+addGift(interior,2.2,1,1.7,0x9d1e31,.45);
+
+// Armchair
+cube(interior,-.9,.75,1.9,1.5,.4,1.3,mat(0x713c36));
+cube(interior,-.9,1.45,2.5,1.5,1.3,.3,mat(0x713c36));
+cube(interior,-1.6,1.1,1.9,.25,1,.9,mat(0x713c36));
+cube(interior,-.2,1.1,1.9,.25,1,.9,mat(0x713c36));
+
+// Small decorations and gifts
+for(let i=0;i<7;i++){
+ addGift(interior,-3.5+Math.random()*1.8,.05,
+  1.8+Math.random()*1.5,
+  [0x9c1d30,0x1d7044,0xc39a43][i%3],.4+Math.random()*.3);
+}
+
+// Ceiling lights
+for(let i=0;i<4;i++){
+ const lamp=mesh(
+  new THREE.SphereGeometry(.15,12,10),
+  new THREE.MeshBasicMaterial({color:0xffd78a}),
+  interior,-3+i*2,4.9,1
+ );
+ pointLight(interior,0xffc56f,1.5,6,-3+i*2,4.7,1);
+}
+
+/* =====================================
+   SANTA CLAUS 3D
+===================================== */
+
+const santa=new THREE.Group();
+interior.add(santa);
+santa.position.set(0,.1,-1.6);
+
+const santaBody=ball(santa,0,1.45,0,.85,red);
+santaBody.scale.set(1,.95,.85);
+
+const belt=mesh(
+ new THREE.TorusGeometry(.73,.1,10,32),
+ darkWood,santa,0,1.05,0
+);
+belt.rotation.x=Math.PI/2;
+
+cube(santa,0,1.05,.77,.24,.22,.1,gold);
+
+const santaHead=ball(santa,0,2.65,0,.59,skin);
+const beard=ball(santa,0,2.36,.35,.52,white);
+beard.scale.set(1,.85,.8);
+cone(santa,0,1.95,.42,.35,.8,white);
+ball(santa,0,2.62,.56,.13,skin);
+ball(santa,-.2,2.78,.51,.055,darkWood);
+ball(santa,.2,2.78,.51,.055,darkWood);
+cube(santa,-.2,2.91,.52,.2,.07,.08,white);
+cube(santa,.2,2.91,.52,.2,.07,.08,white);
+
+cone(santa,0,3.45,0,.52,1.1,red);
+const hatRim=mesh(
+ new THREE.TorusGeometry(.48,.12,10,24),
+ white,santa,0,3.12,0
+);
+hatRim.rotation.x=Math.PI/2;
+ball(santa,-.1,4.02,0,.16,white);
+
+const arms=[];
+for(let side of [-1,1]){
+ const arm=new THREE.Group();
+ arm.position.set(side*.72,1.8,0);
+ santa.add(arm);
+ const upper=cylinder(arm,0,-.35,0,.2,.24,.85,red);
+ upper.rotation.z=side*.45;
+ ball(arm,side*.1,-.8,.08,.2,skin);
+ cylinder(arm,0,-.72,0,.21,.21,.16,white);
+ arms.push(arm);
+}
+
+for(let side of [-1,1]){
+ const leg=cylinder(santa,side*.38,.52,.12,.28,.3,.9,red);
+ leg.rotation.x=-.3;
+ const boot=ball(santa,side*.38,.13,.35,.32,darkWood);
+ boot.scale.set(1,.5,1.3);
+}
+
+/* =====================================
+   FINAL HOUSE - DECORATED LIVING ROOM
+===================================== */
+
+cube(finalRoom,0,-.3,0,18,.6,18,wood);
+cube(finalRoom,0,4,-8,18,8,.3,wall);
+cube(finalRoom,-9,4,0,.3,8,16,wall);
+cube(finalRoom,9,4,0,.3,8,16,wall);
+cube(finalRoom,0,8,0,18,.3,16,darkWood);
+
+finalRoom.add(new THREE.HemisphereLight(0xffd7a4,0x35202b,.8));
+const roomLight=pointLight(finalRoom,0xffd18a,15,45,0,6,0);
+
+// Large decorated Christmas tree
+const finalTree=createDecoratedTree(finalRoom,0,0,-5,1.15);
+
+// Rug
+addRug(finalRoom,0,1,0x762c35,8,5);
+
+// Sofa
+const sofaMat=mat(0x6c2932);
+cube(finalRoom,-3,.75,1.7,3.5,.65,1.5,sofaMat);
+cube(finalRoom,-3,1.5,2.3,3.5,1.4,.35,sofaMat);
+cube(finalRoom,-4.6,1.15,1.7,.4,1.3,1.5,sofaMat);
+cube(finalRoom,-1.4,1.15,1.7,.4,1.3,1.5,sofaMat);
+
+// Sofa pillows
+cube(finalRoom,-4,1.55,2.05,.8,.55,.3,mat(0xd3b477));
+cube(finalRoom,-2.1,1.55,2.05,.8,.55,.3,mat(0x274e47));
+
+// Coffee table
+cube(finalRoom,2,.8,1.8,3,.2,1.6,wood);
+for(let x of [.8,3.2]){
+ for(let z of [1.2,2.4]){
+  cube(finalRoom,x,.4,z,.15,.8,.15,darkWood);
+ }
+}
+addCandle(finalRoom,1.3,.95,1.8);
+addGift(finalRoom,2.4,.95,1.8,0x176c42,.55);
+
+// Second fireplace
+const finalFireplace=new THREE.Group();
+finalRoom.add(finalFireplace);
+
+cube(finalFireplace,5,.9,-6,3,1.8,1,stone);
+cube(finalFireplace,5,1.9,-6,3.4,.25,1.2,stone);
+cube(finalFireplace,5,1.2,-5.43,1.9,1.4,.1,darkWood);
+
+// Fireplace logs
+const finalLog=cylinder(finalFireplace,5,.6,-5.3,.15,.15,1.5,wood);
+finalLog.rotation.z=Math.PI/2;
+
+const finalFlames=[];
+for(let i=0;i<10;i++){
+ finalFlames.push(cone(
+  finalFireplace,4.2+Math.random()*1.6,
+  1+Math.random()*.3,-5.2,
+  .2,.7+Math.random()*.6,
+  new THREE.MeshBasicMaterial({
+   color:[0xff4214,0xff9a20,0xffd34d][i%3]
+  })
+ ));
+}
+
+const finalFireLight=pointLight(finalFireplace,0xff661e,13,20,5,1.5,-4.7);
+
+// Mantel decor
+cube(finalFireplace,5,2.2,-6,3.7,.2,1.3,wood);
+addGarland(finalFireplace,3.2,2.3,-5.35,6.8,2.3,-5.35);
+addWreath(finalFireplace,5,3.25,-5.3);
+addCandle(finalFireplace,3.8,2.4,-5.3);
+addCandle(finalFireplace,6.2,2.4,-5.3);
+
+// Stockings
+for(let i=0;i<3;i++){
+ cube(finalFireplace,4+i,1.85,-5.3,.3,.5,.1,
+  mat([0x9e2432,0x236c47,0x9e2432][i]));
+ cube(finalFireplace,4+i,2.12,-5.3,.34,.1,.12,white);
+}
+
+// Bookshelves
+cube(finalRoom,-7,3,-5.8,.4,5,3,darkWood);
+for(let y of [1,2.2,3.4,4.6]){
+ cube(finalRoom,-6.7,y,-5.8,.6,.12,2.9,wood);
+ for(let i=0;i<4;i++){
+  cube(finalRoom,-6.6,y+.3,-6.8+i*.65,.3,.48,.38,
+   mat([0x8d2835,0x315b46,0x9a7944,0x284c6d][i]));
+ }
+}
+
+// Window with snow glow
+cube(finalRoom,0,4,-7.77,3.4,2.8,.1,windowMaterial);
+for(let x of [-1.7,1.7]){
+ cube(finalRoom,x,4,-7.65,.13,3,.13,wood);
+}
+cube(finalRoom,0,4,-7.64,.13,3,.13,wood);
+cube(finalRoom,0,4,-7.64,3.5,.13,.13,wood);
+
+// Curtains
+cube(finalRoom,-2,4,-7.5,.45,3.5,.3,mat(0x752733));
+cube(finalRoom,2,4,-7.5,.45,3.5,.3,mat(0x752733));
+
+// Wall garlands
+addGarland(finalRoom,-7,6,-7.6,7,6,-7.6);
+
+// Wall wreath
+addWreath(finalRoom,-4,4.7,-7.55);
+
+// Side table
+cube(finalRoom,6,.8,1,1.4,.2,1.2,wood);
+for(let x of [5.5,6.5]){
+ for(let z of [.6,1.4]){
+  cube(finalRoom,x,.4,z,.12,.8,.12,darkWood);
+ }
+}
+addCandle(finalRoom,6,.95,1);
+
+// Floor lamp
+cylinder(finalRoom,6,.9,3,.07,.07,1.8,gold);
+const lampShade=mesh(
+ new THREE.ConeGeometry(.55,.7,16),
+ mat(0xe6c68e),finalRoom,6,2,3
+);
+lampShade.rotation.x=Math.PI;
+pointLight(finalRoom,0xffca77,3,9,6,2,3);
+
+// Additional presents
+for(let i=0;i<14;i++){
+ addGift(finalRoom,
+  -5+Math.random()*10,.05,
+  -2+Math.random()*5,
+  [0x9b1e2a,0x176c42,0xc69c42,0x315b9b][i%4],
+  .4+Math.random()*.45
+ );
+}
+
+// Wall picture frames
+for(let i=0;i<3;i++){
+ cube(finalRoom,-6+i*2.3,5,-7.65,.95,1.2,.13,gold);
+ cube(finalRoom,-6+i*2.3,5,-7.56,.78,1.03,.05,
+  mat([0x36584b,0x6f2935,0x284b70][i]));
+}
+
+// Ceiling chandelier
+const chandelier= new THREE.Group();
+finalRoom.add(chandelier);
+cylinder(chandelier,0,7,0,.1,.1,1.2,gold);
+for(let i=0;i<6;i++){
+ let a=i/6*Math.PI*2;
+ cylinder(chandelier,Math.cos(a)*.8,6.5,Math.sin(a)*.8,
+  .05,.05,.9,gold);
+ ball(chandelier,Math.cos(a)*.8,6,Math.sin(a)*.8,.14,
+  new THREE.MeshBasicMaterial({color:0xffd47c}));
+ pointLight(chandelier,0xffc46b,.8,4,
+  Math.cos(a)*.8,6,Math.sin(a)*.8);
+}
+
+// Snowy decor beside window
+for(let i=0;i<8;i++){
+ ball(finalRoom,-5+i*1.4,.1,-7,.3,snowMat);
+}
+
+/* =====================================
+   MAGIC EFFECT - COLORFUL FANTASY
+===================================== */
+
+const magicGroup=new THREE.Group();
+scene.add(magicGroup);
+magicGroup.visible=false;
+
+const magicColors=[
+ 0x68e7ff,0x9c70ff,0xff72cb,
+ 0xffd86b,0x75ffdb,0xffffff
+];
+
+// Magical rings
+const magicRings=[];
+
+for(let i=0;i<5;i++){
+ const ring=mesh(
+  new THREE.TorusGeometry(1.5+i*.45,.025,8,80),
+  new THREE.MeshBasicMaterial({
+   color:magicColors[i],
+   transparent:true,
+   opacity:.8
+  }),
+  magicGroup,0,2,0
+ );
+ ring.rotation.x=Math.PI/2;
+ magicRings.push(ring);
+}
+
+// Magic pillars
+for(let i=0;i<12;i++){
+ let a=i/12*Math.PI*2;
+ const pillar=mesh(
+  new THREE.CylinderGeometry(.035,.035,5,8),
+  new THREE.MeshBasicMaterial({
+   color:magicColors[i%magicColors.length],
+   transparent:true,opacity:.65
+  }),
+  magicGroup,
+  Math.cos(a)*2.8,2.5,Math.sin(a)*2.8
+ );
+}
+
+// Floating magic particles
+const magicCount=700;
+const magicGeo=new THREE.BufferGeometry();
+const magicPositions=new Float32Array(magicCount*3);
+const magicSpeeds=new Float32Array(magicCount);
+
+for(let i=0;i<magicCount;i++){
+ let a=Math.random()*Math.PI*2;
+ let r=Math.random()*4;
+ magicPositions[i*3]=Math.cos(a)*r;
+ magicPositions[i*3+1]=Math.random()*6;
+ magicPositions[i*3+2]=Math.sin(a)*r;
+ magicSpeeds[i]=.5+Math.random()*1.5;
+}
+
+magicGeo.setAttribute(
+ "position",new THREE.BufferAttribute(magicPositions,3)
+);
+
+const magicParticles=new THREE.Points(
+ magicGeo,
+ new THREE.PointsMaterial({
+  color:0xffd98a,size:.09,
+  transparent:true,opacity:.95
+ })
+);
+
+magicGroup.add(magicParticles);
+
+const magicGlow=pointLight(
+ magicGroup,0x9c75ff,0,25,0,3,0
+);
+
+/* =====================================
+   CINEMATIC CAMERA
+===================================== */
+
+let cameraFrom=new THREE.Vector3();
+let cameraTo=new THREE.Vector3();
+let lookFrom=new THREE.Vector3();
+let lookTo=new THREE.Vector3();
+
+function moveCamera(position,target,duration=2500){
+ cameraFrom.copy(camera.position);
+ cameraTo.copy(position);
+ lookFrom.copy(cameraLook);
+ lookTo.copy(target);
+
+ cameraTween={
+  start:performance.now(),
+  duration
+ };
+}
+
+function updateCamera(){
+ if(!cameraTween)return;
+
+ let t=(performance.now()-cameraTween.start)/
+ cameraTween.duration;
+ t=THREE.MathUtils.clamp(t,0,1);
+
+ let e=t*t*(3-2*t);
+
+ camera.position.lerpVectors(cameraFrom,cameraTo,e);
+ cameraLook.lerpVectors(lookFrom,lookTo,e);
+ camera.lookAt(cameraLook);
+
+ if(t>=1)cameraTween=null;
+}
+
+/* =====================================
+   UI
+===================================== */
+
+function showAction(label,callback){
+ actionBtn.textContent=label;
+ actionBtn.style.display="inline-block";
+ actionBtn.onclick=callback;
+}
+function hideAction(){
+ actionBtn.style.display="none";
+ actionBtn.onclick=null;
+}
+function showDialogue(name,message,button="Tiếp tục →"){
+ dialogue.style.display="block";
+ speaker.textContent=name;
+ dialogueText.textContent=message;
+ nextBtn.textContent=button;
+}
+function hideDialogue(){
+ dialogue.style.display="none";
+}
+function showSubtitle(message){
+ subtitles.textContent=message;
+ subtitles.style.opacity=1;
+ setTimeout(()=>subtitles.style.opacity=0,3500);
+}
+function wait(ms){
+ return new Promise(resolve=>setTimeout(resolve,ms));
+}
+async function transition(callback){
+ fade.style.opacity=1;
+ await wait(1700);
+ if(callback)callback();
+ await wait(300);
+ fade.style.opacity=0;
+ await wait(1800);
+}
+
+/* =====================================
+   START
+===================================== */
+
+document.getElementById("startBtn").onclick=async()=>{
+ if(started)return;
+ started=true;
+
+ intro.style.opacity=0;
+ await wait(1800);
+ intro.style.display="none";
+
+ mode="outside";
+
+ moveCamera(
+  new THREE.Vector3(0,4,19),
+  new THREE.Vector3(0,3,0),
+  4000
+ );
+
+ await wait(3000);
+ showSubtitle("Một đêm Giáng Sinh giữa khu rừng tuyết trắng...");
+ await wait(1800);
+
+ showAction("Gõ cửa căn nhà 🚪",openDoor);
+};
+
+/* =====================================
+   DOOR
+===================================== */
+
+async function openDoor(){
+ if(busy)return;
+ busy=true;
+ hideAction();
+
+ showSubtitle("Cốc... cốc... cốc...");
+ await wait(1300);
+
+ doorPivot.rotation.y=-1.25;
+ await wait(900);
+
+ showDialogue(
+  "Ông già Noel",
+  "Ho... ho... ho! Ta nghe thấy tiếng gõ cửa rồi! Mau vào đây nào, ngoài trời lạnh lắm!"
+ );
+
+ mode="door";
+ busy=false;
+}
+
+async function enterCabin(){
+ if(busy)return;
+ busy=true;
+ hideDialogue();
+
+ await transition(()=>{
+  outdoor.visible=false;
+  interior.visible=true;
+  scene.background=new THREE.Color(0x241a15);
+  scene.fog=new THREE.FogExp2(0x241a15,.025);
+  camera.position.set(0,2.3,6);
+  cameraLook.set(0,2,-2);
+  camera.lookAt(cameraLook);
+ });
+
+ moveCamera(
+  new THREE.Vector3(0,2.5,5.3),
+  new THREE.Vector3(0,2.2,-2),
+  3200
+ );
+
+ await wait(3200);
+ showSubtitle("Bên trong căn nhà nhỏ ấm áp...");
+ await wait(1300);
+
+ showDialogue(
+  "Ông già Noel",
+  "Ho... ho... ho! Chào cháu. Lại đây nào, hãy ngồi xuống bên cạnh ta một chút."
+ );
+
+ mode="conversation";
+ dialogueStep=1;
+ busy=false;
+}
+
+/* =====================================
+   DIALOGUE
+===================================== */
+
+nextBtn.onclick=async()=>{
+ if(busy)return;
+
+ if(mode==="door"){
+  enterCabin();
+  return;
+ }
+
+ if(mode!=="conversation")return;
+
+ if(dialogueStep===1){
+  showDialogue("Ông già Noel",
+   "Ta đã chuẩn bị rất nhiều món quà cho đêm Giáng Sinh này. Cháu có thích món quà đó không?");
+  dialogueStep=2;return;
+ }
+
+ if(dialogueStep===2){
+  showDialogue("Ông già Noel",
+   "Cháu biết không... Ta từng nghe kể về một cậu bé. Cậu ấy có một điều ước rất đặc biệt.");
+  dialogueStep=3;return;
+ }
+
+ if(dialogueStep===3){
+  showDialogue("Ông già Noel",
+   "Cậu bé ấy chẳng mong muốn những món quà đắt tiền, cũng không cần những thứ xa hoa. Cậu ấy chỉ mong một điều...");
+  dialogueStep=4;return;
+ }
+
+ if(dialogueStep===4){
+  showDialogue("Ông già Noel",
+   "Cậu chỉ mong cô gái mà mình yêu thương sẽ luôn được hạnh phúc và bình yên. Mong cô ấy luôn mỉm cười, luôn gặp những điều tốt đẹp, dù cậu có ở bên cạnh hay không.");
+  dialogueStep=5;return;
+ }
+
+ if(dialogueStep===5){
+  showDialogue("Ông già Noel",
+   "Ta nghĩ rằng... đó chính là một trong những điều ước đẹp nhất mà ta từng được nghe. Bởi vì có những người, chỉ cần người mình thương được bình yên, họ đã cảm thấy hạnh phúc rồi.");
+  dialogueStep=6;return;
+ }
+
+ if(dialogueStep===6){
+  showDialogue("Ông già Noel",
+   "Ho... ho... ho! Cháu hãy giữ lấy sự chân thành ấy nhé. Ta có một món quà cuối cùng dành cho cháu.",
+   "..."
+  );
+  dialogueStep=7;return;
+ }
+
+ if(dialogueStep===7){
+  hideDialogue();
+  finishMagic();
+ }
+};
+
+/* =====================================
+   MAGIC JOURNEY
+===================================== */
+
+async function finishMagic(){
+ if(busy)return;
+ busy=true;
+ mode="magic";
+
+ showSubtitle("Một phép màu Giáng Sinh đang bắt đầu...");
+
+ // Raise Santa's arms
+ arms[0].rotation.z=-.8;
+ arms[1].rotation.z=.8;
+
+ // Activate colorful magic
+ magicGroup.visible=true;
+ magicGroup.position.set(0,0,-1.6);
+ magicGlow.intensity=12;
+
+ await wait(1300);
+
+ // Camera moves toward magical light
+ moveCamera(
+  new THREE.Vector3(0,3.5,2),
+  new THREE.Vector3(0,2,-1),
+  1800
+ );
+
+ await wait(1500);
+
+ // Bright magical transition
+ await transition(()=>{
+  interior.visible=false;
+  finalRoom.visible=true;
+
+  scene.background=new THREE.Color(0x14233c);
+  scene.fog=new THREE.FogExp2(0x14233c,.018);
+
+  magicGroup.position.set(0,0,-1);
+  magicGroup.visible=true;
+
+  camera.position.set(0,3,13);
+  cameraLook.set(0,3,-5);
+  camera.lookAt(cameraLook);
+
+  roomLight.intensity=22;
+ });
+
+ showSubtitle("Một luồng ánh sáng nhiệm màu đưa bạn trở về...");
+
+ // Reveal room with cinematic camera
+ moveCamera(
+  new THREE.Vector3(0,3.6,11),
+  new THREE.Vector3(0,3,-5),
+  4800
+ );
+
+ await wait(3500);
+
+ // Light burst
+ magicGlow.intensity=25;
+ roomLight.intensity=30;
+
+ await wait(1200);
+
+ magicGroup.visible=false;
+
+ // Reveal Christmas tree
+ showSubtitle("Chào mừng trở về nhà...");
+
+ await wait(1200);
+
+ ending.style.display="flex";
+ await wait(100);
+ ending.style.opacity=1;
+
+ busy=false;
+ mode="ending";
+}
+
+/* =====================================
+   ANIMATIONS
+===================================== */
+
+function animateSnow(dt){
+ const p=snowGeo.attributes.position.array;
+
+ for(let i=0;i<snowCount;i++){
+  let j=i*3;
+  p[j+1]-=snowSpeeds[i]*dt;
+  p[j]+=.2*Math.sin(clock.elapsedTime+i)*dt;
+
+  if(p[j+1]<0){
+   p[j+1]=50;
+   p[j]=camera.position.x+(Math.random()-.5)*100;
+   p[j+2]=camera.position.z+(Math.random()-.5)*100;
+  }
+ }
+ snowGeo.attributes.position.needsUpdate=true;
+}
+
+function animateFire(t){
+ fireLight.intensity=10+Math.sin(t*13)*2+Math.sin(t*19);
+
+ fireObjects.forEach((f,i)=>{
+  f.scale.y=.8+Math.sin(t*9+i)*.25;
+  f.rotation.z=Math.sin(t*6+i)*.12;
+ });
+
+ finalFireLight.intensity=
+  11+Math.sin(t*11)*2+Math.sin(t*17);
+ finalFlames.forEach((f,i)=>{
+  f.scale.y=.8+Math.sin(t*8+i)*.25;
+  f.rotation.z=Math.sin(t*7+i)*.1;
+ });
+}
+
+function animateSmoke(t){
+ smokeParticles.forEach((p,i)=>{
+  p.position.y=7.2+i*.5+((t*.35+i*.6)%3);
+  p.position.x=2.7+Math.sin(t+i)*.25;
+ });
+}
+
+function animateSanta(t){
+ santa.position.y=.1+Math.sin(t*1.3)*.025;
+ santaHead.rotation.y=Math.sin(t*.6)*.035;
+ santaHead.rotation.x=Math.sin(t*1.1)*.02;
+}
+
+function animateLights(t){
+ animatedLights.forEach((item,i)=>{
+  let pulse=.65+.35*Math.sin(t*2+item.phase);
+  item.object.scale.setScalar(.8+pulse*.25);
+ });
+}
+
+function animateCandles(t){
+ candles.forEach((c,i)=>{
+  c.flame.scale.y=.85+Math.sin(t*9+i)*.2;
+  c.light.intensity=1.5+Math.sin(t*12+i)*.4;
+ });
+}
+
+function animateMagic(t,dt){
+ if(!magicGroup.visible)return;
+
+ magicRings.forEach((r,i)=>{
+  r.rotation.z=t*(i%2?-.45:.45);
+  r.scale.setScalar(1+Math.sin(t*2+i)*.08);
+ });
+
+ magicGlow.intensity=12+Math.sin(t*4)*7;
+
+ const p=magicGeo.attributes.position.array;
+
+ for(let i=0;i<magicCount;i++){
+  let j=i*3;
+  let x=p[j],y=p[j+1],z=p[j+2];
+
+  let a=Math.atan2(z,x)+dt*.35*magicSpeeds[i];
+  let r=Math.sqrt(x*x+z*z);
+
+  p[j]=Math.cos(a)*r;
+  p[j+2]=Math.sin(a)*r;
+  p[j+1]=y+dt*magicSpeeds[i]*.35;
+
+  if(p[j+1]>7)p[j+1]=0;
+ }
+ magicGeo.attributes.position.needsUpdate=true;
+}
+
+function animate(){
+ requestAnimationFrame(animate);
+
+ const dt=Math.min(clock.getDelta(),.04);
+ const t=clock.elapsedTime;
+
+ animateSnow(dt);
+ animateFire(t);
+ animateSmoke(t);
+ animateSanta(t);
+ animateLights(t);
+ animateCandles(t);
+ animateMagic(t,dt);
+
+ // Final tree star
+ updateCamera();
+
+ renderer.render(scene,camera);
+}
+animate();
+
+/* =====================================
+   RESIZE
+===================================== */
+
+window.addEventListener("resize",()=>{
+ camera.aspect=innerWidth/innerHeight;
+ camera.updateProjectionMatrix();
+ renderer.setSize(innerWidth,innerHeight);
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+});
+
+</script>
+
+</div>
+<script type="module">
+
+import * as THREE from
+"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
+
+/* =====================================
+   CORE
+===================================== */
+
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x071322);
+scene.fog=new THREE.FogExp2(0x071322,.012);
+
+const camera=new THREE.PerspectiveCamera(
+ 65,innerWidth/innerHeight,.1,250
+);
+camera.position.set(0,4,19);
+
+const renderer=new THREE.WebGLRenderer({
+ antialias:true,powerPreference:"high-performance"
+});
+renderer.setSize(innerWidth,innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<=768?1:1.35));
+renderer.shadowMap.enabled=false;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.3;
+document.getElementById("fantasyPage").appendChild(renderer.domElement);
+
+const clock=new THREE.Clock();
+
+const intro=document.getElementById("intro");
+const ending=document.getElementById("ending");
+const fade=document.getElementById("fade");
+const actionBtn=document.getElementById("actionBtn");
+const dialogue=document.getElementById("dialogue");
+const dialogueText=document.getElementById("dialogueText");
+const speaker=document.getElementById("speaker");
+const nextBtn=document.getElementById("nextBtn");
+const subtitles=document.getElementById("subtitles");
+
+let mode="intro";
+let dialogueStep=0;
+let busy=false;
+let started=false;
+let cameraTween=null;
+let cameraLook=new THREE.Vector3(0,2,0);
+
+const outdoor=new THREE.Group();
+const interior=new THREE.Group();
+const finalRoom=new THREE.Group();
+
+scene.add(outdoor,interior,finalRoom);
+interior.visible=false;
+finalRoom.visible=false;
+
+/* =====================================
+   MATERIALS
+===================================== */
+
+function mat(color,roughness=.85,metalness=0){
+ return new THREE.MeshStandardMaterial({
+  color,roughness,metalness
+ });
+}
+
+const snowMat=mat(0xeaf3ff);
+const wood=mat(0x62432c);
+const darkWood=mat(0x291a13);
+const wall=mat(0x68462f);
+const pine=mat(0x123a29);
+const pine2=mat(0x194832);
+const stone=mat(0x51565a);
+const red=mat(0x941a20);
+const white=mat(0xf0e9dc);
+const skin=mat(0xe1aa80);
+const gold=mat(0xe4bd65);
+
+function mesh(geo,material,parent,x=0,y=0,z=0){
+ const m=new THREE.Mesh(geo,material);
+ m.position.set(x,y,z);
+ m.castShadow=true;
+ m.receiveShadow=true;
+ parent.add(m);
+ return m;
+}
+function cube(p,x,y,z,sx,sy,sz,m){
+ return mesh(new THREE.BoxGeometry(sx,sy,sz),m,p,x,y,z);
+}
+function ball(p,x,y,z,r,m){
+ return mesh(new THREE.SphereGeometry(r,14,12),m,p,x,y,z);
+}
+function cone(p,x,y,z,r,h,m){
+ return mesh(new THREE.ConeGeometry(r,h,12),m,p,x,y,z);
+}
+function cylinder(p,x,y,z,r1,r2,h,m){
+ return mesh(new THREE.CylinderGeometry(r1,r2,h,12),m,p,x,y,z);
+}
+function pointLight(parent,color,intensity,distance,x,y,z){
+ const l=new THREE.PointLight(color,intensity,distance);
+ l.position.set(x,y,z);
+ parent.add(l);
+ return l;
+}
+
+/* =====================================
+   GLOBAL LIGHT
+===================================== */
+
+scene.add(new THREE.HemisphereLight(0xc5d9f5,0x293023,1.2));
+
+const moonLight=new THREE.DirectionalLight(0xc4d8ff,2);
+moonLight.position.set(-20,35,20);
+scene.add(moonLight);
+
+ball(outdoor,-32,35,-65,3,
+ new THREE.MeshBasicMaterial({color:0xe9efff}));
+
+/* =====================================
+   SNOW PARTICLES
+===================================== */
+
+const snowCount=950;
+const snowGeo=new THREE.BufferGeometry();
+const snowPositions=new Float32Array(snowCount*3);
+const snowSpeeds=new Float32Array(snowCount);
+
+for(let i=0;i<snowCount;i++){
+ snowPositions[i*3]=(Math.random()-.5)*110;
+ snowPositions[i*3+1]=Math.random()*55;
+ snowPositions[i*3+2]=(Math.random()-.5)*110;
+ snowSpeeds[i]=1.5+Math.random()*2.5;
+}
+snowGeo.setAttribute("position",
+ new THREE.BufferAttribute(snowPositions,3));
+
+const snowPoints=new THREE.Points(
+ snowGeo,
+ new THREE.PointsMaterial({
+  color:0xffffff,size:.13,
+  transparent:true,opacity:.88
+ })
+);
+scene.add(snowPoints);
+
+/* =====================================
+   CHRISTMAS DECOR HELPERS
+===================================== */
+
+const animatedLights=[];
+const candles=[];
+const smokeParticles=[];
+const magicObjects=[];
+
+function addBulb(parent,x,y,z,color=0xffd17a,size=.075){
+ const b=ball(parent,x,y,z,size,
+  new THREE.MeshBasicMaterial({color}));
+ animatedLights.push({
+  object:b,base:color,phase:Math.random()*6
+ });
+ return b;
+}
+
+function addGarland(parent,x1,y1,z1,x2,y2,z2,color=0x277e4b){
+ const curve=new THREE.QuadraticBezierCurve3(
+  new THREE.Vector3(x1,y1,z1),
+  new THREE.Vector3((x1+x2)/2,(y1+y2)/2-.5,(z1+z2)/2),
+  new THREE.Vector3(x2,y2,z2)
+ );
+ const line=new THREE.Mesh(
+  new THREE.TubeGeometry(curve,40,.045,6,false),
+  mat(color)
+ );
+ parent.add(line);
+
+ for(let i=0;i<16;i++){
+  let t=i/15;
+  let p=curve.getPoint(t);
+  if(i%2===0){
+   addBulb(parent,p.x,p.y,p.z,
+    [0xffd27c,0xff475b,0x53caff][i%3],.065);
+  }
+ }
+}
+
+function addWreath(parent,x,y,z){
+ const g=new THREE.Group();
+ parent.add(g);
+ g.position.set(x,y,z);
+
+ const ring=mesh(
+  new THREE.TorusGeometry(.65,.13,8,30),
+  pine2,g,0,0,0
+ );
+
+ for(let i=0;i<12;i++){
+  let a=i/12*Math.PI*2;
+  ball(g,Math.cos(a)*.65,Math.sin(a)*.65,.02,
+   .13,pine);
+ }
+
+ for(let i=0;i<3;i++){
+  ball(g,-.2+i*.2,-.12,.2,.09,red);
+ }
+ return g;
+}
+
+function addCandle(parent,x,y,z){
+ const g=new THREE.Group();
+ parent.add(g);
+ g.position.set(x,y,z);
+
+ cylinder(g,0,.18,0,.12,.13,.36,white);
+
+ const flame=cone(g,0,.48,0,.09,.25,
+  new THREE.MeshBasicMaterial({color:0xffa52e}));
+
+ const light=pointLight(g,0xffa33a,1.8,4,0,.5,0);
+ candles.push({flame,light});
+ return g;
+}
+
+function addGift(parent,x,y,z,color=0x9b1e2a,s=.7){
+ const g=new THREE.Group();
+ parent.add(g);
+ g.position.set(x,y,z);
+
+ cube(g,0,s*.38,0,s,s*.76,s,
+  mat(color,.45));
+
+ cube(g,0,s*.38,0,s*.13,s*.78,s*1.02,gold);
+ cube(g,0,s*.38,0,s*1.02,s*.78,s*.13,gold);
+
+ const bow1=mesh(
+  new THREE.TorusGeometry(s*.17,.045,6,12),
+  gold,g,-s*.12,s*.82,0
+ );
+ bow1.rotation.x=Math.PI/2;
+
+ const bow2=bow1.clone();
+ bow2.position.x=s*.12;
+ g.add(bow2);
+
+ return g;
+}
+
+function addRug(parent,x,z,color=0x762b2e,w=4,d=3){
+ const rug=cube(parent,x,.025,z,w,.06,d,mat(color));
+ rug.receiveShadow=true;
+ return rug;
+}
+
+/* =====================================
+   3D CHRISTMAS TREE
+===================================== */
+
+function createDecoratedTree(parent,x,y,z,scale=1){
+ const g=new THREE.Group();
+ parent.add(g);
+ g.position.set(x,y,z);
+ g.scale.setScalar(scale);
+
+ cylinder(g,0,.65,0,.28,.34,1.3,darkWood);
+
+ for(let i=0;i<5;i++){
+  cone(g,0,1.4+i*1.05,0,
+   2.05-i*.33,2.4,i%2?pine2:pine);
+ }
+
+ // Snow on branches
+ for(let i=0;i<35;i++){
+  let h=.9+Math.random()*5.2;
+  let r=2-h*.26;
+  let a=Math.random()*Math.PI*2;
+  ball(g,Math.cos(a)*r,h,Math.sin(a)*r,
+   .09+Math.random()*.09,snowMat);
+ }
+
+ // LED lights
+ const colors=[0xff3434,0xffd34d,0x3fcaff,0xff5fba,0xffffff];
+ for(let i=0;i<65;i++){
+  let h=.7+Math.random()*6;
+  let r=2-h*.26;
+  let a=Math.random()*Math.PI*2;
+  addBulb(g,Math.cos(a)*r,h,Math.sin(a)*r,
+   colors[i%colors.length],.065);
+ }
+
+ // Garland
+ for(let j=0;j<4;j++){
+  const points=[];
+  for(let i=0;i<=100;i++){
+   let t=i/100*Math.PI*2;
+   let h=.8+j*1.35+(i/100)*.65;
+   let r=1.95-h*.25;
+   points.push(new THREE.Vector3(
+    Math.cos(t)*r,h,Math.sin(t)*r
+   ));
+  }
+  const curve=new THREE.CatmullRomCurve3(points);
+  g.add(new THREE.Mesh(
+   new THREE.TubeGeometry(curve,100,.025,5,false),
+   new THREE.MeshBasicMaterial({color:0xffd67a})
+  ));
+ }
+
+ // Ornaments
+ for(let i=0;i<24;i++){
+  let h=.8+Math.random()*5.5;
+  let r=2-h*.25;
+  let a=Math.random()*Math.PI*2;
+  ball(g,Math.cos(a)*r,h,Math.sin(a)*r,
+   .13,mat([0xc42b38,0xe3bd62,0x286bc1,0xd8d8df][i%4],.2,.4));
+ }
+
+ // Star
+ const star=mesh(
+  new THREE.OctahedronGeometry(.42),
+  new THREE.MeshBasicMaterial({color:0xffe59b}),
+  g,0,7.45,0
+ );
+ const starGlow=pointLight(g,0xffd87c,3,9,0,7.5,0);
+
+ // Gifts
+ for(let i=0;i<8;i++){
+  addGift(g,(Math.random()-.5)*4,.1,
+   (Math.random()-.5)*2.7,
+   [0xa71f30,0x176c42,0xc69c42][i%3],
+   .5+Math.random()*.35);
+ }
+
+ return g;
+}
+
+/* =====================================
+   OUTDOOR FOREST
+===================================== */
+
+cube(outdoor,0,-.65,-28,180,1,180,snowMat);
+
+function createPineTree(parent,x,z,s=1){
+ cylinder(parent,x,.9*s,z,.23*s,.35*s,1.8*s,darkWood);
+ for(let i=0;i<4;i++){
+  let r=(2.1-i*.42)*s;
+  cone(parent,x,(1.8+i*1.2)*s,z,r,2.8*s,
+   i%2?pine2:pine);
+  const snow=cone(parent,x,(1.95+i*1.2)*s,z,
+   r*.97,2.7*s,snowMat);
+  snow.scale.y=.87;
+ }
+}
+
+for(let i=0;i<110;i++){
+ let a=Math.random()*Math.PI*2;
+ let r=17+Math.random()*65;
+ let x=Math.cos(a)*r;
+ let z=-15+Math.sin(a)*r;
+ if(Math.abs(x)<8&&z>-5&&z<24)continue;
+ createPineTree(outdoor,x,z,.8+Math.random()*1.5);
+}
+
+// Distant mountains
+for(let i=0;i<16;i++){
+ let x=(i-8)*13;
+ let h=15+Math.random()*16;
+ cone(outdoor,x,h/2-1,-75,12,h,mat(0x28384a));
+}
+
+/* =====================================
+   SANTA'S CABIN EXTERIOR
+===================================== */
+
+const cabin=new THREE.Group();
+outdoor.add(cabin);
+
+cube(cabin,0,.1,0,9,.5,8,darkWood);
+cube(cabin,0,2.5,-4,9,5,.35,wall);
+cube(cabin,-4.5,2.5,0,.35,5,8,wall);
+cube(cabin,4.5,2.5,0,.35,5,8,wall);
+cube(cabin,-2.55,2.5,4,3.9,5,.35,wall);
+cube(cabin,2.55,2.5,4,3.9,5,.35,wall);
+cube(cabin,0,4.45,4,1.2,1.1,.35,wall);
+
+const roof1=cube(cabin,-2,5.2,0,5.4,.45,9,darkWood);
+roof1.rotation.z=.5;
+const roof2=cube(cabin,2,5.2,0,5.4,.45,9,darkWood);
+roof2.rotation.z=-.5;
+
+const roofSnow1=cube(cabin,-2,5.47,0,5.4,.12,9,snowMat);
+roofSnow1.rotation.z=.5;
+const roofSnow2=cube(cabin,2,5.47,0,5.4,.12,9,snowMat);
+roofSnow2.rotation.z=-.5;
+
+cube(cabin,2.7,6.1,-2,1,2.3,1,stone);
+
+const windowMaterial=new THREE.MeshStandardMaterial({
+ color:0xffc36d,emissive:0xff8a25,emissiveIntensity:2
+});
+cube(cabin,-3,2.7,4.22,1.1,1.35,.1,windowMaterial);
+cube(cabin,3,2.7,4.22,1.1,1.35,.1,windowMaterial);
+
+const doorPivot=new THREE.Group();
+doorPivot.position.set(-.65,.15,4.25);
+cabin.add(doorPivot);
+cube(doorPivot,.65,1.55,0,1.3,3.1,.18,darkWood);
+ball(doorPivot,1.12,1.55,.13,.09,gold);
+
+cube(cabin,0,-.05,5.2,3,.3,2,wood);
+const porchLight=pointLight(cabin,0xffb45c,7,18,0,3.4,5);
+
+for(let i=0;i<35;i++){
+ ball(cabin,(Math.random()-.5)*15,-.35,
+  4+Math.random()*5,.5+Math.random()*.7,snowMat);
+}
+
+addGarland(cabin,-4.2,4.7,4.2,4.2,4.7,4.2);
+addWreath(cabin,0,3.4,4.35);
+
+/* =====================================
+   CHIMNEY SMOKE
+===================================== */
+
+for(let i=0;i<12;i++){
+ const p=ball(cabin,2.7,7.2+i*.5,-2,.2,
+  new THREE.MeshBasicMaterial({
+   color:0xd5dce2,transparent:true,opacity:.17
+  }));
+ smokeParticles.push(p);
+}
+
+/* =====================================
+   SANTA'S HOUSE INTERIOR
+===================================== */
+
+cube(interior,0,-.25,0,9,.5,9,wood);
+cube(interior,0,2.6,-4.5,9,5.3,.3,wall);
+cube(interior,-4.5,2.6,0,.3,5.3,9,wall);
+cube(interior,4.5,2.6,0,.3,5.3,9,wall);
+cube(interior,0,5.25,0,9,.3,9,darkWood);
+
+// Floor boards
+for(let i=-4;i<=4;i++)
+ cube(interior,i*.9,.015,0,.035,.025,8.8,darkWood);
+
+interior.add(new THREE.HemisphereLight(0xffd3a0,0x453020,.7));
+const interiorLight=pointLight(interior,0xffb86c,14,35,0,4,0);
+
+// Fireplace
+const fireplace=new THREE.Group();
+interior.add(fireplace);
+
+cube(fireplace,-2.8,.7,-3.8,2.1,1.5,.8,stone);
+cube(fireplace,-2.8,1.5,-3.8,2.4,.2,1,stone);
+cube(fireplace,-2.8,1.05,-3.35,1.25,.95,.12,darkWood);
+
+const log1=cylinder(fireplace,-2.8,.55,-3.1,.13,.13,1.2,wood);
+log1.rotation.z=Math.PI/2;
+const log2=cylinder(fireplace,-2.8,.7,-3.1,.13,.13,1.2,wood);
+log2.rotation.x=Math.PI/2;
+
+const fireGroup=new THREE.Group();
+fireplace.add(fireGroup);
+const fireMaterials=[
+ new THREE.MeshBasicMaterial({color:0xff4214}),
+ new THREE.MeshBasicMaterial({color:0xff9a20}),
+ new THREE.MeshBasicMaterial({color:0xffd34d})
+];
+const fireObjects=[];
+
+for(let i=0;i<9;i++){
+ fireObjects.push(cone(
+  fireGroup,-3.3+Math.random()*1,.9+Math.random()*.2,
+  -3.15,.18+Math.random()*.13,.7+Math.random()*.6,
+  fireMaterials[i%3]
+ ));
+}
+const fireLight=pointLight(fireplace,0xff641b,12,18,-2.8,1.5,-2.8);
+
+// Fireplace mantel
+cube(fireplace,-2.8,2.1,-3.8,2.7,.25,1.1,wood);
+addGarland(fireplace,-4,2.25,-3.3,-1.6,2.25,-3.3);
+addCandle(fireplace,-3.7,2.3,-3.2);
+addCandle(fireplace,-1.9,2.3,-3.2);
+addWreath(fireplace,-2.8,3.15,-3.25);
+
+// Christmas stockings
+for(let i=0;i<3;i++){
+ let x=-3.6+i*.8;
+ cube(fireplace,x,1.7,-3.22,.28,.5,.1,
+  mat([0x9c1729,0x17643c,0x9c1729][i]));
+ cube(fireplace,x,1.94,-3.22,.32,.1,.12,white);
+}
+
+// Santa chair
+cube(interior,0,.65,-2.2,2.1,.25,1.7,wood);
+cube(interior,0,1.75,-3,2.1,2,.22,darkWood);
+for(let x of [-.85,.85]){
+ for(let z of [-2.8,-1.5]){
+  cube(interior,x,.15,z,.17,1,.17,darkWood);
+ }
+}
+
+// Santa Christmas tree
+const santaTree=createDecoratedTree(interior,2.5,0,-3.2,.65);
+
+// Decorated shelves
+cube(interior,3.9,2.7,-2.3,.25,2.8,2.5,darkWood);
+for(let y of [1.5,2.5,3.5]){
+ cube(interior,3.7,y,-2.3,.6,.12,2.4,wood);
+ for(let i=0;i<3;i++){
+  cube(interior,3.65,y+.3,-3.1+i*.75,.3,.5,.4,
+   mat([0x8a2930,0x315a49,0x9c7948][i]));
+ }
+}
+
+// Wall clock
+const clockFrame=mesh(
+ new THREE.CylinderGeometry(.55,.55,.13,24),
+ gold,interior,-3.7,4,-4.28
+);
+clockFrame.rotation.x=Math.PI/2;
+ball(interior,-3.7,4,-4.18,.42,mat(0xe8d9bb));
+cube(interior,-3.7,4,-4.02,.035,.3,.035,darkWood);
+cube(interior,-3.57,4.05,-4.02,.25,.035,.035,darkWood);
+
+// Wall pictures
+for(let i=0;i<2;i++){
+ cube(interior,-1.7+i*1.5,3.7,-4.25,.85,.9,.12,gold);
+ cube(interior,-1.7+i*1.5,3.7,-4.17,.68,.73,.06,
+  mat(i?0x284e55:0x7b2631));
+}
+
+// Windows
+cube(interior,-4.27,3,0, .08,1.7,1.8,windowMaterial);
+cube(interior,4.27,3,0,.08,1.7,1.8,windowMaterial);
+
+// Window frames
+for(let x of [-4.18,4.18]){
+ cube(interior,x,3,-.9,.12,1.9,.12,wood);
+ cube(interior,x,3,.9,.12,1.9,.12,wood);
+ cube(interior,x,3,0,.12,.12,1.9,wood);
+}
+
+// Christmas garland on walls
+addGarland(interior,-4.2,4.7,-4.2,4.2,4.7,-4.2);
+
+// Rug
+addRug(interior,0,1.2,0x712b32,5,3.5);
+
+// Small table
+cube(interior,1.8,.9,1.7,1.5,.18,1.1,wood);
+for(let x of [1.2,2.4]){
+ for(let z of [1.3,2.1]){
+  cube(interior,x,.45,z,.12,.9,.12,darkWood);
+ }
+}
+addCandle(interior,1.7,1,1.7);
+addGift(interior,2.2,1,1.7,0x9d1e31,.45);
+
+// Armchair
+cube(interior,-.9,.75,1.9,1.5,.4,1.3,mat(0x713c36));
+cube(interior,-.9,1.45,2.5,1.5,1.3,.3,mat(0x713c36));
+cube(interior,-1.6,1.1,1.9,.25,1,.9,mat(0x713c36));
+cube(interior,-.2,1.1,1.9,.25,1,.9,mat(0x713c36));
+
+// Small decorations and gifts
+for(let i=0;i<7;i++){
+ addGift(interior,-3.5+Math.random()*1.8,.05,
+  1.8+Math.random()*1.5,
+  [0x9c1d30,0x1d7044,0xc39a43][i%3],.4+Math.random()*.3);
+}
+
+// Ceiling lights
+for(let i=0;i<4;i++){
+ const lamp=mesh(
+  new THREE.SphereGeometry(.15,12,10),
+  new THREE.MeshBasicMaterial({color:0xffd78a}),
+  interior,-3+i*2,4.9,1
+ );
+ pointLight(interior,0xffc56f,1.5,6,-3+i*2,4.7,1);
+}
+
+/* =====================================
+   SANTA CLAUS 3D
+===================================== */
+
+const santa=new THREE.Group();
+interior.add(santa);
+santa.position.set(0,.1,-1.6);
+
+const santaBody=ball(santa,0,1.45,0,.85,red);
+santaBody.scale.set(1,.95,.85);
+
+const belt=mesh(
+ new THREE.TorusGeometry(.73,.1,10,32),
+ darkWood,santa,0,1.05,0
+);
+belt.rotation.x=Math.PI/2;
+
+cube(santa,0,1.05,.77,.24,.22,.1,gold);
+
+const santaHead=ball(santa,0,2.65,0,.59,skin);
+const beard=ball(santa,0,2.36,.35,.52,white);
+beard.scale.set(1,.85,.8);
+cone(santa,0,1.95,.42,.35,.8,white);
+ball(santa,0,2.62,.56,.13,skin);
+ball(santa,-.2,2.78,.51,.055,darkWood);
+ball(santa,.2,2.78,.51,.055,darkWood);
+cube(santa,-.2,2.91,.52,.2,.07,.08,white);
+cube(santa,.2,2.91,.52,.2,.07,.08,white);
+
+cone(santa,0,3.45,0,.52,1.1,red);
+const hatRim=mesh(
+ new THREE.TorusGeometry(.48,.12,10,24),
+ white,santa,0,3.12,0
+);
+hatRim.rotation.x=Math.PI/2;
+ball(santa,-.1,4.02,0,.16,white);
+
+const arms=[];
+for(let side of [-1,1]){
+ const arm=new THREE.Group();
+ arm.position.set(side*.72,1.8,0);
+ santa.add(arm);
+ const upper=cylinder(arm,0,-.35,0,.2,.24,.85,red);
+ upper.rotation.z=side*.45;
+ ball(arm,side*.1,-.8,.08,.2,skin);
+ cylinder(arm,0,-.72,0,.21,.21,.16,white);
+ arms.push(arm);
+}
+
+for(let side of [-1,1]){
+ const leg=cylinder(santa,side*.38,.52,.12,.28,.3,.9,red);
+ leg.rotation.x=-.3;
+ const boot=ball(santa,side*.38,.13,.35,.32,darkWood);
+ boot.scale.set(1,.5,1.3);
+}
+
+/* =====================================
+   FINAL HOUSE - DECORATED LIVING ROOM
+===================================== */
+
+cube(finalRoom,0,-.3,0,18,.6,18,wood);
+cube(finalRoom,0,4,-8,18,8,.3,wall);
+cube(finalRoom,-9,4,0,.3,8,16,wall);
+cube(finalRoom,9,4,0,.3,8,16,wall);
+cube(finalRoom,0,8,0,18,.3,16,darkWood);
+
+finalRoom.add(new THREE.HemisphereLight(0xffd7a4,0x35202b,.8));
+const roomLight=pointLight(finalRoom,0xffd18a,15,45,0,6,0);
+
+// Large decorated Christmas tree
+const finalTree=createDecoratedTree(finalRoom,0,0,-5,1.15);
+
+// Rug
+addRug(finalRoom,0,1,0x762c35,8,5);
+
+// Sofa
+const sofaMat=mat(0x6c2932);
+cube(finalRoom,-3,.75,1.7,3.5,.65,1.5,sofaMat);
+cube(finalRoom,-3,1.5,2.3,3.5,1.4,.35,sofaMat);
+cube(finalRoom,-4.6,1.15,1.7,.4,1.3,1.5,sofaMat);
+cube(finalRoom,-1.4,1.15,1.7,.4,1.3,1.5,sofaMat);
+
+// Sofa pillows
+cube(finalRoom,-4,1.55,2.05,.8,.55,.3,mat(0xd3b477));
+cube(finalRoom,-2.1,1.55,2.05,.8,.55,.3,mat(0x274e47));
+
+// Coffee table
+cube(finalRoom,2,.8,1.8,3,.2,1.6,wood);
+for(let x of [.8,3.2]){
+ for(let z of [1.2,2.4]){
+  cube(finalRoom,x,.4,z,.15,.8,.15,darkWood);
+ }
+}
+addCandle(finalRoom,1.3,.95,1.8);
+addGift(finalRoom,2.4,.95,1.8,0x176c42,.55);
+
+// Second fireplace
+const finalFireplace=new THREE.Group();
+finalRoom.add(finalFireplace);
+
+cube(finalFireplace,5,.9,-6,3,1.8,1,stone);
+cube(finalFireplace,5,1.9,-6,3.4,.25,1.2,stone);
+cube(finalFireplace,5,1.2,-5.43,1.9,1.4,.1,darkWood);
+
+// Fireplace logs
+const finalLog=cylinder(finalFireplace,5,.6,-5.3,.15,.15,1.5,wood);
+finalLog.rotation.z=Math.PI/2;
+
+const finalFlames=[];
+for(let i=0;i<10;i++){
+ finalFlames.push(cone(
+  finalFireplace,4.2+Math.random()*1.6,
+  1+Math.random()*.3,-5.2,
+  .2,.7+Math.random()*.6,
+  new THREE.MeshBasicMaterial({
+   color:[0xff4214,0xff9a20,0xffd34d][i%3]
+  })
+ ));
+}
+
+const finalFireLight=pointLight(finalFireplace,0xff661e,13,20,5,1.5,-4.7);
+
+// Mantel decor
+cube(finalFireplace,5,2.2,-6,3.7,.2,1.3,wood);
+addGarland(finalFireplace,3.2,2.3,-5.35,6.8,2.3,-5.35);
+addWreath(finalFireplace,5,3.25,-5.3);
+addCandle(finalFireplace,3.8,2.4,-5.3);
+addCandle(finalFireplace,6.2,2.4,-5.3);
+
+// Stockings
+for(let i=0;i<3;i++){
+ cube(finalFireplace,4+i,1.85,-5.3,.3,.5,.1,
+  mat([0x9e2432,0x236c47,0x9e2432][i]));
+ cube(finalFireplace,4+i,2.12,-5.3,.34,.1,.12,white);
+}
+
+// Bookshelves
+cube(finalRoom,-7,3,-5.8,.4,5,3,darkWood);
+for(let y of [1,2.2,3.4,4.6]){
+ cube(finalRoom,-6.7,y,-5.8,.6,.12,2.9,wood);
+ for(let i=0;i<4;i++){
+  cube(finalRoom,-6.6,y+.3,-6.8+i*.65,.3,.48,.38,
+   mat([0x8d2835,0x315b46,0x9a7944,0x284c6d][i]));
+ }
+}
+
+// Window with snow glow
+cube(finalRoom,0,4,-7.77,3.4,2.8,.1,windowMaterial);
+for(let x of [-1.7,1.7]){
+ cube(finalRoom,x,4,-7.65,.13,3,.13,wood);
+}
+cube(finalRoom,0,4,-7.64,.13,3,.13,wood);
+cube(finalRoom,0,4,-7.64,3.5,.13,.13,wood);
+
+// Curtains
+cube(finalRoom,-2,4,-7.5,.45,3.5,.3,mat(0x752733));
+cube(finalRoom,2,4,-7.5,.45,3.5,.3,mat(0x752733));
+
+// Wall garlands
+addGarland(finalRoom,-7,6,-7.6,7,6,-7.6);
+
+// Wall wreath
+addWreath(finalRoom,-4,4.7,-7.55);
+
+// Side table
+cube(finalRoom,6,.8,1,1.4,.2,1.2,wood);
+for(let x of [5.5,6.5]){
+ for(let z of [.6,1.4]){
+  cube(finalRoom,x,.4,z,.12,.8,.12,darkWood);
+ }
+}
+addCandle(finalRoom,6,.95,1);
+
+// Floor lamp
+cylinder(finalRoom,6,.9,3,.07,.07,1.8,gold);
+const lampShade=mesh(
+ new THREE.ConeGeometry(.55,.7,16),
+ mat(0xe6c68e),finalRoom,6,2,3
+);
+lampShade.rotation.x=Math.PI;
+pointLight(finalRoom,0xffca77,3,9,6,2,3);
+
+// Additional presents
+for(let i=0;i<14;i++){
+ addGift(finalRoom,
+  -5+Math.random()*10,.05,
+  -2+Math.random()*5,
+  [0x9b1e2a,0x176c42,0xc69c42,0x315b9b][i%4],
+  .4+Math.random()*.45
+ );
+}
+
+// Wall picture frames
+for(let i=0;i<3;i++){
+ cube(finalRoom,-6+i*2.3,5,-7.65,.95,1.2,.13,gold);
+ cube(finalRoom,-6+i*2.3,5,-7.56,.78,1.03,.05,
+  mat([0x36584b,0x6f2935,0x284b70][i]));
+}
+
+// Ceiling chandelier
+const chandelier= new THREE.Group();
+finalRoom.add(chandelier);
+cylinder(chandelier,0,7,0,.1,.1,1.2,gold);
+for(let i=0;i<6;i++){
+ let a=i/6*Math.PI*2;
+ cylinder(chandelier,Math.cos(a)*.8,6.5,Math.sin(a)*.8,
+  .05,.05,.9,gold);
+ ball(chandelier,Math.cos(a)*.8,6,Math.sin(a)*.8,.14,
+  new THREE.MeshBasicMaterial({color:0xffd47c}));
+ pointLight(chandelier,0xffc46b,.8,4,
+  Math.cos(a)*.8,6,Math.sin(a)*.8);
+}
+
+// Snowy decor beside window
+for(let i=0;i<8;i++){
+ ball(finalRoom,-5+i*1.4,.1,-7,.3,snowMat);
+}
+
+/* =====================================
+   MAGIC EFFECT - COLORFUL FANTASY
+===================================== */
+
+const magicGroup=new THREE.Group();
+scene.add(magicGroup);
+magicGroup.visible=false;
+
+const magicColors=[
+ 0x68e7ff,0x9c70ff,0xff72cb,
+ 0xffd86b,0x75ffdb,0xffffff
+];
+
+// Magical rings
+const magicRings=[];
+
+for(let i=0;i<5;i++){
+ const ring=mesh(
+  new THREE.TorusGeometry(1.5+i*.45,.025,8,80),
+  new THREE.MeshBasicMaterial({
+   color:magicColors[i],
+   transparent:true,
+   opacity:.8
+  }),
+  magicGroup,0,2,0
+ );
+ ring.rotation.x=Math.PI/2;
+ magicRings.push(ring);
+}
+
+// Magic pillars
+for(let i=0;i<12;i++){
+ let a=i/12*Math.PI*2;
+ const pillar=mesh(
+  new THREE.CylinderGeometry(.035,.035,5,8),
+  new THREE.MeshBasicMaterial({
+   color:magicColors[i%magicColors.length],
+   transparent:true,opacity:.65
+  }),
+  magicGroup,
+  Math.cos(a)*2.8,2.5,Math.sin(a)*2.8
+ );
+}
+
+// Floating magic particles
+const magicCount=420;
+const magicGeo=new THREE.BufferGeometry();
+const magicPositions=new Float32Array(magicCount*3);
+const magicSpeeds=new Float32Array(magicCount);
+
+for(let i=0;i<magicCount;i++){
+ let a=Math.random()*Math.PI*2;
+ let r=Math.random()*4;
+ magicPositions[i*3]=Math.cos(a)*r;
+ magicPositions[i*3+1]=Math.random()*6;
+ magicPositions[i*3+2]=Math.sin(a)*r;
+ magicSpeeds[i]=.5+Math.random()*1.5;
+}
+
+magicGeo.setAttribute(
+ "position",new THREE.BufferAttribute(magicPositions,3)
+);
+
+const magicParticles=new THREE.Points(
+ magicGeo,
+ new THREE.PointsMaterial({
+  color:0xffd98a,size:.09,
+  transparent:true,opacity:.95
+ })
+);
+
+magicGroup.add(magicParticles);
+
+const magicGlow=pointLight(
+ magicGroup,0x9c75ff,0,25,0,3,0
+);
+
+/* =====================================
+   CINEMATIC CAMERA
+===================================== */
+
+let cameraFrom=new THREE.Vector3();
+let cameraTo=new THREE.Vector3();
+let lookFrom=new THREE.Vector3();
+let lookTo=new THREE.Vector3();
+
+function moveCamera(position,target,duration=2500){
+ cameraFrom.copy(camera.position);
+ cameraTo.copy(position);
+ lookFrom.copy(cameraLook);
+ lookTo.copy(target);
+
+ cameraTween={
+  start:performance.now(),
+  duration
+ };
+}
+
+function updateCamera(){
+ if(!cameraTween)return;
+
+ let t=(performance.now()-cameraTween.start)/
+ cameraTween.duration;
+ t=THREE.MathUtils.clamp(t,0,1);
+
+ let e=t*t*(3-2*t);
+
+ camera.position.lerpVectors(cameraFrom,cameraTo,e);
+ cameraLook.lerpVectors(lookFrom,lookTo,e);
+ camera.lookAt(cameraLook);
+
+ if(t>=1)cameraTween=null;
+}
+
+/* =====================================
+   UI
+===================================== */
+
+function showAction(label,callback){
+ actionBtn.textContent=label;
+ actionBtn.style.display="inline-block";
+ actionBtn.onclick=callback;
+}
+function hideAction(){
+ actionBtn.style.display="none";
+ actionBtn.onclick=null;
+}
+function showDialogue(name,message,button="Tiếp tục →"){
+ dialogue.style.display="block";
+ speaker.textContent=name;
+ dialogueText.textContent=message;
+ nextBtn.textContent=button;
+}
+function hideDialogue(){
+ dialogue.style.display="none";
+}
+function showSubtitle(message){
+ subtitles.textContent=message;
+ subtitles.style.opacity=1;
+ setTimeout(()=>subtitles.style.opacity=0,3500);
+}
+function wait(ms){
+ return new Promise(resolve=>setTimeout(resolve,ms));
+}
+async function transition(callback){
+ fade.style.opacity=1;
+ await wait(1700);
+ if(callback)callback();
+ await wait(300);
+ fade.style.opacity=0;
+ await wait(1800);
+}
+
+/* =====================================
+   START
+===================================== */
+
+document.getElementById("startBtn").onclick=async()=>{
+ if(started)return;
+ started=true;
+
+ intro.style.opacity=0;
+ await wait(1800);
+ intro.style.display="none";
+
+ mode="outside";
+
+ moveCamera(
+  new THREE.Vector3(0,4,19),
+  new THREE.Vector3(0,3,0),
+  4000
+ );
+
+ await wait(3000);
+ showSubtitle("Một đêm Giáng Sinh giữa khu rừng tuyết trắng...");
+ await wait(1800);
+
+ showAction("Gõ cửa căn nhà 🚪",openDoor);
+};
+
+/* =====================================
+   DOOR
+===================================== */
+
+async function openDoor(){
+ if(busy)return;
+ busy=true;
+ hideAction();
+
+ showSubtitle("Cốc... cốc... cốc...");
+ await wait(1300);
+
+ doorPivot.rotation.y=-1.25;
+ await wait(900);
+
+ showDialogue(
+  "Ông già Noel",
+  "Ho... ho... ho! Ta nghe thấy tiếng gõ cửa rồi! Mau vào đây nào, ngoài trời lạnh lắm!"
+ );
+
+ mode="door";
+ busy=false;
+}
+
+async function enterCabin(){
+ if(busy)return;
+ busy=true;
+ hideDialogue();
+
+ await transition(()=>{
+  outdoor.visible=false;
+  interior.visible=true;
+  scene.background=new THREE.Color(0x241a15);
+  scene.fog=new THREE.FogExp2(0x241a15,.025);
+  camera.position.set(0,2.3,6);
+  cameraLook.set(0,2,-2);
+  camera.lookAt(cameraLook);
+ });
+
+ moveCamera(
+  new THREE.Vector3(0,2.5,5.3),
+  new THREE.Vector3(0,2.2,-2),
+  3200
+ );
+
+ await wait(3200);
+ showSubtitle("Bên trong căn nhà nhỏ ấm áp...");
+ await wait(1300);
+
+ showDialogue(
+  "Ông già Noel",
+  "Ho... ho... ho! Chào cháu. Lại đây nào, hãy ngồi xuống bên cạnh ta một chút."
+ );
+
+ mode="conversation";
+ dialogueStep=1;
+ busy=false;
+}
+
+/* =====================================
+   DIALOGUE
+===================================== */
+
+nextBtn.onclick=async()=>{
+ if(busy)return;
+
+ if(mode==="door"){
+  enterCabin();
+  return;
+ }
+
+ if(mode!=="conversation")return;
+
+ if(dialogueStep===1){
+  showDialogue("Ông già Noel",
+   "Ta đã chuẩn bị rất nhiều món quà cho đêm Giáng Sinh này. Cháu có thích món quà đó không?");
+  dialogueStep=2;return;
+ }
+
+ if(dialogueStep===2){
+  showDialogue("Ông già Noel",
+   "Cháu biết không... Ta từng nghe kể về một cậu bé. Cậu ấy có một điều ước rất đặc biệt.");
+  dialogueStep=3;return;
+ }
+
+ if(dialogueStep===3){
+  showDialogue("Ông già Noel",
+   "Cậu bé ấy chẳng mong muốn những món quà đắt tiền, cũng không cần những thứ xa hoa. Cậu ấy chỉ mong một điều...");
+  dialogueStep=4;return;
+ }
+
+ if(dialogueStep===4){
+  showDialogue("Ông già Noel",
+   "Cậu chỉ mong cô gái mà mình yêu thương sẽ luôn được hạnh phúc và bình yên. Mong cô ấy luôn mỉm cười, luôn gặp những điều tốt đẹp, dù cậu có ở bên cạnh hay không.");
+  dialogueStep=5;return;
+ }
+
+ if(dialogueStep===5){
+  showDialogue("Ông già Noel",
+   "Ta nghĩ rằng... đó chính là một trong những điều ước đẹp nhất mà ta từng được nghe. Bởi vì có những người, chỉ cần người mình thương được bình yên, họ đã cảm thấy hạnh phúc rồi.");
+  dialogueStep=6;return;
+ }
+
+ if(dialogueStep===6){
+  showDialogue("Ông già Noel",
+   "Ho... ho... ho! Cháu hãy giữ lấy sự chân thành ấy nhé. Ta có một món quà cuối cùng dành cho cháu.",
+   "..."
+  );
+  dialogueStep=7;return;
+ }
+
+ if(dialogueStep===7){
+  hideDialogue();
+  finishMagic();
+ }
+};
+
+/* =====================================
+   MAGIC JOURNEY
+===================================== */
+
+async function finishMagic(){
+ if(busy)return;
+ busy=true;
+ mode="magic";
+
+ showSubtitle("Một phép màu Giáng Sinh đang bắt đầu...");
+
+ // Raise Santa's arms
+ arms[0].rotation.z=-.8;
+ arms[1].rotation.z=.8;
+
+ // Activate colorful magic
+ magicGroup.visible=true;
+ magicGroup.position.set(0,0,-1.6);
+ magicGlow.intensity=12;
+
+ await wait(1300);
+
+ // Camera moves toward magical light
+ moveCamera(
+  new THREE.Vector3(0,3.5,2),
+  new THREE.Vector3(0,2,-1),
+  1800
+ );
+
+ await wait(1500);
+
+ // Bright magical transition
+ await transition(()=>{
+  interior.visible=false;
+  finalRoom.visible=true;
+
+  scene.background=new THREE.Color(0x14233c);
+  scene.fog=new THREE.FogExp2(0x14233c,.018);
+
+  magicGroup.position.set(0,0,-1);
+  magicGroup.visible=true;
+
+  camera.position.set(0,3,13);
+  cameraLook.set(0,3,-5);
+  camera.lookAt(cameraLook);
+
+  roomLight.intensity=22;
+ });
+
+ showSubtitle("Một luồng ánh sáng nhiệm màu đưa bạn trở về...");
+
+ // Reveal room with cinematic camera
+ moveCamera(
+  new THREE.Vector3(0,3.6,11),
+  new THREE.Vector3(0,3,-5),
+  4800
+ );
+
+ await wait(3500);
+
+ // Light burst
+ magicGlow.intensity=25;
+ roomLight.intensity=30;
+
+ await wait(1200);
+
+ magicGroup.visible=false;
+
+ // Reveal Christmas tree
+ showSubtitle("Chào mừng trở về nhà...");
+
+ await wait(1200);
+
+ ending.style.display="flex";
+ await wait(100);
+ ending.style.opacity=1;
+
+ busy=false;
+ mode="ending";
+}
+
+/* =====================================
+   ANIMATIONS
+===================================== */
+
+function animateSnow(dt){
+ const p=snowGeo.attributes.position.array;
+
+ for(let i=0;i<snowCount;i++){
+  let j=i*3;
+  p[j+1]-=snowSpeeds[i]*dt;
+  p[j]+=.2*Math.sin(clock.elapsedTime+i)*dt;
+
+  if(p[j+1]<0){
+   p[j+1]=50;
+   p[j]=camera.position.x+(Math.random()-.5)*100;
+   p[j+2]=camera.position.z+(Math.random()-.5)*100;
+  }
+ }
+ snowGeo.attributes.position.needsUpdate=true;
+}
+
+function animateFire(t){
+ fireLight.intensity=10+Math.sin(t*13)*2+Math.sin(t*19);
+
+ fireObjects.forEach((f,i)=>{
+  f.scale.y=.8+Math.sin(t*9+i)*.25;
+  f.rotation.z=Math.sin(t*6+i)*.12;
+ });
+
+ finalFireLight.intensity=
+  11+Math.sin(t*11)*2+Math.sin(t*17);
+ finalFlames.forEach((f,i)=>{
+  f.scale.y=.8+Math.sin(t*8+i)*.25;
+  f.rotation.z=Math.sin(t*7+i)*.1;
+ });
+}
+
+function animateSmoke(t){
+ smokeParticles.forEach((p,i)=>{
+  p.position.y=7.2+i*.5+((t*.35+i*.6)%3);
+  p.position.x=2.7+Math.sin(t+i)*.25;
+ });
+}
+
+function animateSanta(t){
+ santa.position.y=.1+Math.sin(t*1.3)*.025;
+ santaHead.rotation.y=Math.sin(t*.6)*.035;
+ santaHead.rotation.x=Math.sin(t*1.1)*.02;
+}
+
+function animateLights(t){
+ animatedLights.forEach((item,i)=>{
+  let pulse=.65+.35*Math.sin(t*2+item.phase);
+  item.object.scale.setScalar(.8+pulse*.25);
+ });
+}
+
+function animateCandles(t){
+ candles.forEach((c,i)=>{
+  c.flame.scale.y=.85+Math.sin(t*9+i)*.2;
+  c.light.intensity=1.5+Math.sin(t*12+i)*.4;
+ });
+}
+
+function animateMagic(t,dt){
+ if(!magicGroup.visible)return;
+
+ magicRings.forEach((r,i)=>{
+  r.rotation.z=t*(i%2?-.45:.45);
+  r.scale.setScalar(1+Math.sin(t*2+i)*.08);
+ });
+
+ magicGlow.intensity=12+Math.sin(t*4)*7;
+
+ const p=magicGeo.attributes.position.array;
+
+ for(let i=0;i<magicCount;i++){
+  let j=i*3;
+  let x=p[j],y=p[j+1],z=p[j+2];
+
+  let a=Math.atan2(z,x)+dt*.35*magicSpeeds[i];
+  let r=Math.sqrt(x*x+z*z);
+
+  p[j]=Math.cos(a)*r;
+  p[j+2]=Math.sin(a)*r;
+  p[j+1]=y+dt*magicSpeeds[i]*.35;
+
+  if(p[j+1]>7)p[j+1]=0;
+ }
+ magicGeo.attributes.position.needsUpdate=true;
+}
+
+function animate(){
+ requestAnimationFrame(animate);
+
+ const dt=Math.min(clock.getDelta(),.04);
+ const t=clock.elapsedTime;
+
+ animateSnow(dt);
+ animateFire(t);
+ animateSmoke(t);
+ animateSanta(t);
+ animateLights(t);
+ animateCandles(t);
+ animateMagic(t,dt);
+
+ // Final tree star
+ updateCamera();
+
+ renderer.render(scene,camera);
+}
+animate();
+
+/* =====================================
+   RESIZE
+===================================== */
+
+window.addEventListener("resize",()=>{
+ camera.aspect=innerWidth/innerHeight;
+ camera.updateProjectionMatrix();
+ renderer.setSize(innerWidth,innerHeight);
+ renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<=768?1:1.35));
+});
+
+
+</script>
+
 <script type="module">
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
 
@@ -225,80 +3022,47 @@ let santaGroup=null,fallingGifts=[],snowParticles=null,snowSpeeds=[];
 let confettiParticles=[],explosionEffects=[];
 let giftDropClock=0,santaProgress=0,giftCollection=null;
 let finaleStarted=false,finaleFlightProgress=0,finaleFlightActive=false,finaleReplayShown=false;
-let santaVoicePlayed=false;
 
-/* HỆ THỐNG ÂM THANH */
-const musicFiles = {
-  santa: "./Music/Santa.mp3",
-  christmas: "./Music/Christmas.mp3",
-  ngot: "./Music/Ngot.mp3",
-  mariah: "./Music/Mariah.mp3"
-};
-
-const santaAudio = new Audio(musicFiles.santa);
-const christmasAudio = new Audio(musicFiles.christmas);
-const ngotAudio = new Audio(musicFiles.ngot);
-const mariahAudio = new Audio(musicFiles.mariah);
-
-const musicPlaylist = [christmasAudio, ngotAudio, mariahAudio];
+/* NHẠC GIÁNG SINH - CHỈ MỘT BÀI, TỰ ĐỘNG LẶP */
+const christmasAudio = new Audio("./Music/Christmas.mp3");
+christmasAudio.preload = "auto";
+christmasAudio.loop = true;
+// Âm thanh riêng của ông già Noel: chỉ phát ở cảnh cây thông phát nổ.
+const santaAudio = new Audio("./Music/Santa.mp3");
+santaAudio.preload = "auto";
+let santaVoicePlayed = false;
 let playlistStarted = false;
 let masterVolume = 0.70;
 let isMuted = false;
 
-[santaAudio, ...musicPlaylist].forEach(audio => {
-  audio.preload = "none";
-  audio.volume = masterVolume;
-});
-
 function setMasterVolume(value) {
   masterVolume = Math.max(0, Math.min(1, Number(value) / 100));
-  const effectiveVolume = isMuted ? 0 : masterVolume;
-  [santaAudio, ...musicPlaylist].forEach(audio => {
-    audio.volume = effectiveVolume;
-  });
-  if (masterGain) masterGain.gain.value = effectiveVolume;
+  christmasAudio.volume = isMuted ? 0 : masterVolume;
+  santaAudio.volume = isMuted ? 0 : masterVolume;
   const text = document.getElementById("volumeText");
   const button = document.getElementById("muteButton");
   if (text) text.textContent = Math.round(masterVolume * 100) + "%";
   if (button) button.textContent = isMuted || masterVolume === 0 ? "🔇" : "🔊";
 }
-
 function toggleMute() {
   isMuted = !isMuted;
   setMasterVolume(document.getElementById("volumeSlider").value);
 }
-
-function playPlaylist(index) {
-  if (index >= musicPlaylist.length) return;
-  const audio = musicPlaylist[index];
-  audio.volume = isMuted ? 0 : masterVolume;
-  audio.currentTime = 0;
-  audio.onended = () => {
-    audio.onended = null;
-    playPlaylist(index + 1);
-  };
-  audio.onerror = () => {
-    console.warn("Không thể tải file nhạc:", audio.src);
-    audio.onended = null;
-    playPlaylist(index + 1);
-  };
-  audio.play().catch(error => {
-    console.warn("Trình duyệt không thể phát nhạc:", error);
-  });
-}
-
-function startMusicPlaylist() {
-  if (playlistStarted) return;
-  playlistStarted = true;
-  playPlaylist(0);
-}
-
 function playSantaSound() {
   santaAudio.pause();
   santaAudio.currentTime = 0;
   santaAudio.volume = isMuted ? 0 : masterVolume;
   santaAudio.play().catch(error => {
-    console.warn("Không thể phát file Santa:", error);
+    console.warn("Không thể phát âm thanh Santa:", error);
+  });
+}
+function startMusicPlaylist() {
+  if (playlistStarted) return;
+  playlistStarted = true;
+  christmasAudio.volume = isMuted ? 0 : masterVolume;
+  christmasAudio.play().catch(error => {
+    console.warn("Trình duyệt chưa cho phép phát nhạc:", error);
+    playlistStarted = false;
   });
 }
 
@@ -774,53 +3538,6 @@ item.landed=true;fallingGifts.splice(i,1);
 }
 }
 
-/* ÂM THANH CHUÔNG TUẦN LỘC - KHÔNG CẦN FILE MP3 */
-let audioContext=null;
-let masterGain=null;
-function playSleighSound(){
-try{
-const AudioCtx=window.AudioContext||window.webkitAudioContext;
-if(!AudioCtx)return;
-if(!audioContext){
-audioContext=new AudioCtx();
-masterGain=audioContext.createGain();
-masterGain.gain.value=isMuted?0:masterVolume;
-masterGain.connect(audioContext.destination);
-}
-if(audioContext.state==="suspended")audioContext.resume();
-const now=audioContext.currentTime;
-const notes=[1046.5,1318.5,1568,2093,1568,1318.5,1760,2093,2349];
-notes.forEach((frequency,index)=>{
-const start=now+index*.19;
-const oscillator=audioContext.createOscillator();
-const gain=audioContext.createGain();
-oscillator.type="sine";
-oscillator.frequency.setValueAtTime(frequency,start);
-gain.gain.setValueAtTime(.0001,start);
-gain.gain.exponentialRampToValueAtTime(.12,start+.025);
-gain.gain.exponentialRampToValueAtTime(.0001,start+.55);
-oscillator.connect(gain);gain.connect(masterGain);
-oscillator.start(start);oscillator.stop(start+.58);
-});
-[880,1174,1396,1760,1396,1174].forEach((frequency,index)=>{
-const start=now+.35+index*.27;
-const oscillator=audioContext.createOscillator();
-const gain=audioContext.createGain();
-oscillator.type="triangle";oscillator.frequency.value=frequency;
-gain.gain.setValueAtTime(.0001,start);
-gain.gain.exponentialRampToValueAtTime(.045,start+.02);
-gain.gain.exponentialRampToValueAtTime(.0001,start+.42);
-oscillator.connect(gain);gain.connect(masterGain);
-oscillator.start(start);oscillator.stop(start+.45);
-});
-}catch(error){console.warn("Không thể phát âm thanh:",error)}
-}
-
-/* SOUND ÔNG GIÀ NOEL */
-function speakSanta(){
-playSantaSound();
-}
-
 /* HIỆU ỨNG CÂY THÔNG PHÁT NỔ VÀ ẢNH RƠI */
 function explodePhotoTree(){
 const tree=document.getElementById("photoTree");
@@ -858,11 +3575,12 @@ function startFinale(){
 if(finaleStarted||!built||!threeReady)return;
 finaleStarted=true;
 stopTreeLed();
-playSleighSound();
+// Giữ âm thanh Santa từ code gốc, phát một lần khi bắt đầu màn phát nổ.
 if(!santaVoicePlayed){
-santaVoicePlayed=true;
-speakSanta();
+  santaVoicePlayed=true;
+  playSantaSound();
 }
+
 const button=document.getElementById("finaleButton");
 button.style.display="none";
 document.getElementById("replayButton").style.display="none";
@@ -877,19 +3595,26 @@ document.getElementById("finaleTitle").classList.add("show");
 document.getElementById("finaleSubtitle").classList.add("show");
 },850);
 finaleFlightActive=true;
+setTimeout(()=>{
+  threeActive=false;
+  stopThreeLoop();
+  stopTreeLed();
+  document.querySelectorAll(".scene").forEach(item=>item.classList.remove("active"));
+  document.getElementById("volumePanel").style.display="none";
+  document.getElementById("fantasyPage").style.display="block";
+  window.dispatchEvent(new Event("fantasy-page-shown"));
+},6500);
 finaleFlightProgress=0;
 }
 
 /* XEM LẠI TỪ ĐẦU */
 function replayFromStart(){
-[santaAudio, ...musicPlaylist].forEach(audio=>{
-audio.pause();
-audio.currentTime=0;
-audio.onended=null;
-audio.onerror=null;
-});
-playlistStarted=false;
+christmasAudio.pause();
+christmasAudio.currentTime=0;
+santaAudio.pause();
+santaAudio.currentTime=0;
 santaVoicePlayed=false;
+playlistStarted=false;
 finaleStarted=false;
 finaleFlightActive=false;
 finaleFlightProgress=0;
