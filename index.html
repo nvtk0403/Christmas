@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#071426">
-<title> ❤️ Món Quà Nhỏ ❤️</title>
+<title>Giáng Sinh dành cho Yến Nhi ❤️</title>
 <style>
 :root{--night:#061426;--gold:#f6d99a;--red:#b82e48}
 *{box-sizing:border-box}
@@ -2456,6 +2456,53 @@ homeGiftBow2.position.x=.12;
 homeGiftLid.add(homeGiftBow2);
 const homeGiftGlow=pointLight(homeGift,0xffd36b,0,7,0,.8,0);
 
+// Trái tim 3D bay lên từ hộp quà khi nắp vừa mở.
+const giftHearts=[];
+let giftHeartsActive=false;
+function createGiftHeartBurst(){
+ if(giftHeartsActive)return;
+ giftHeartsActive=true;
+ const shape=new THREE.Shape();
+ shape.moveTo(0,.12);
+ shape.bezierCurveTo(-.08,.24,-.28,.22,-.29,.06);
+ shape.bezierCurveTo(-.31,-.12,-.12,-.25,0,-.36);
+ shape.bezierCurveTo(.12,-.25,.31,-.12,.29,.06);
+ shape.bezierCurveTo(.28,.22,.08,.24,0,.12);
+ const geometry=new THREE.ShapeGeometry(shape);
+ const palette=[0xff3158,0xff6b9a,0xffc0d2,0xffd36b,0xffffff];
+ for(let i=0;i<30;i++){
+  const material=new THREE.MeshBasicMaterial({
+   color:palette[i%palette.length],transparent:true,
+   opacity:1,side:THREE.DoubleSide,depthWrite:false
+  });
+  const heart=new THREE.Mesh(geometry,material);
+  heart.position.set(2.4+(Math.random()-.5)*.65,
+   1.28+Math.random()*.25,1.25+(Math.random()-.5)*.45);
+  heart.scale.setScalar(.45+Math.random()*.75);
+  heart.rotation.z=(Math.random()-.5)*.7;
+  finalRoom.add(heart);
+  giftHearts.push({object:heart,vx:(Math.random()-.5)*1.15,
+   vy:1.15+Math.random()*1.55,vz:.15+Math.random()*.55,
+   spin:(Math.random()-.5)*2.8,life:0,duration:2.8+Math.random()*1.4});
+ }
+}
+function animateGiftHearts(dt){
+ for(let i=giftHearts.length-1;i>=0;i--){
+  const item=giftHearts[i];item.life+=dt;
+  const h=item.object;
+  h.position.x+=item.vx*dt;h.position.y+=item.vy*dt;
+  h.position.z+=item.vz*dt;h.rotation.z+=item.spin*dt;
+  h.rotation.y+=dt*1.1;h.scale.multiplyScalar(1+dt*.12);
+  const fadeStart=item.duration*.55;
+  if(item.life>fadeStart)h.material.opacity=Math.max(0,1-(item.life-fadeStart)/(item.duration-fadeStart));
+  if(item.life>=item.duration){
+   finalRoom.remove(h);h.geometry.dispose();h.material.dispose();
+   giftHearts.splice(i,1);
+  }
+ }
+}
+
+
 // Second fireplace
 const finalFireplace=new THREE.Group();
 finalRoom.add(finalFireplace);
@@ -2975,20 +3022,30 @@ async function finishMagic(){
 
  magicGroup.visible=false;
 
- // Reveal the home and the gift Santa gave you.
+ // Reveal the home, then move the camera close to the gift box.
  showSubtitle("Chào mừng trở về nhà...");
  await wait(1200);
- showSubtitle("Bạn đặt món quà của ông già Noel lên bàn...");
- await wait(1600);
+ showSubtitle("Bạn đặt món quà Giáng Sinh lên bàn...");
+ await wait(1200);
+ moveCamera(
+  new THREE.Vector3(2.55,2.15,7.1),
+  new THREE.Vector3(2.4,1.35,1.75),
+  2600
+ );
+ await wait(2800);
 
- // The lid slowly opens and a warm light shines from inside.
- homeGiftGlow.intensity=18;
+ // The lid opens slowly; warm light and floating hearts emerge.
+ showSubtitle("Món quà Giáng Sinh đang được mở ra...");
+ homeGiftGlow.intensity=22;
+ magicGlow.intensity=22;
+ await wait(350);
  homeGiftLid.rotation.z=-1.18;
  homeGiftLid.rotation.x=-.18;
  homeGiftLid.position.y=.72;
- magicGlow.intensity=20;
- showSubtitle("Món quà Giáng Sinh đang được mở ra...");
- await wait(2200);
+ await wait(450);
+ createGiftHeartBurst();
+ showSubtitle("Những điều ấm áp nhất đang bay ra từ món quà ❤️");
+ await wait(3000);
 
  ending.style.display="flex";
  await wait(120);
@@ -3116,6 +3173,7 @@ function animate(){
  animateLights(t);
  animateCandles(t);
  animateMagic(t,dt);
+ animateGiftHearts(dt);
 
  // Final tree star
  updateCamera();
