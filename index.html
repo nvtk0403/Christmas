@@ -1,10 +1,10 @@
-a<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#071426">
-<title>❤️MÓN QUÀ NHỎ❤️</title>
+<title>❤️Gift❤️</title>
 <style>
 :root{--night:#061426;--gold:#f6d99a;--red:#b82e48}
 *{box-sizing:border-box}
@@ -758,6 +758,59 @@ for(let i=0;i<16;i++){
  let x=(i-8)*13;
  let h=15+Math.random()*16;
  cone(outdoor,x,h/2-1,-75,12,h,mat(0x28384a));
+}
+
+// Cinematic winter sky: stars, moon halo and soft northern-light ribbons.
+const skyGlow=new THREE.Group();
+outdoor.add(skyGlow);
+skyGlow.position.set(0,0,-58);
+const starMaterial=new THREE.MeshBasicMaterial({color:0xeaf4ff});
+for(let i=0;i<180;i++){
+ const star=ball(skyGlow,(Math.random()-.5)*125,18+Math.random()*35,
+  (Math.random()-.5)*12,.035+Math.random()*.045,starMaterial);
+}
+// Moon with a translucent halo for a dreamy Christmas-night silhouette.
+const moonHalo=mesh(new THREE.SphereGeometry(5.2,20,16),
+ new THREE.MeshBasicMaterial({color:0x9ebeff,transparent:true,opacity:.055,depthWrite:false}),
+ outdoor,-32,35,-65);
+const moonDisc=mesh(new THREE.SphereGeometry(2.4,24,20),
+ new THREE.MeshBasicMaterial({color:0xf3f4ff}),outdoor,-32,35,-64.5);
+// Aurora bands made from smooth glowing curves across the distant sky.
+for(let band=0;band<3;band++){
+ const pts=[];
+ for(let j=0;j<=60;j++){
+  const t=j/60;
+  pts.push(new THREE.Vector3(-62+t*124,29+band*2.4+Math.sin(t*Math.PI*3+band)*2.1,
+   -72-band*2));
+ }
+ const curve=new THREE.CatmullRomCurve3(pts);
+ outdoor.add(new THREE.Mesh(new THREE.TubeGeometry(curve,90,.16+band*.04,6,false),
+  new THREE.MeshBasicMaterial({color:[0x4ce6c4,0x62aaff,0xb56cff][band],
+   transparent:true,opacity:.18,depthWrite:false})));
+}
+// A winding snow path with warm lanterns guiding the visitor to Santa's cabin.
+for(let i=0;i<9;i++){
+ const t=i/8;
+ const x=Math.sin(t*Math.PI)*3.2;
+ const z=11-t*17;
+ ball(outdoor,x,-.05,z,.65,snowMat);
+ if(i%2===0){
+  const lantern=new THREE.Group();outdoor.add(lantern);
+  lantern.position.set(x+(i%4===0?-2.1:2.1),0,z);
+  cylinder(lantern,0,.55,0,.11,.13,1.1,darkWood);
+  cube(lantern,0,1.18,0,.42,.42,.42,mat(0x30251b));
+  const glow=ball(lantern,0,1.18,0,.19,
+   new THREE.MeshBasicMaterial({color:0xffc36d}));
+  pointLight(lantern,0xffb85e,2.2,7,0,1.2,0);
+ }
+}
+// Small evergreen clusters and snow mounds add depth around the approach.
+for(let i=0;i<22;i++){
+ const side=i%2===0?-1:1;
+ const x=side*(7+Math.random()*8);
+ const z=8-Math.random()*28;
+ createPineTree(outdoor,x,z,.45+Math.random()*.65);
+ ball(outdoor,x,-.25,z,1.1,snowMat);
 }
 
 /* =====================================
@@ -2944,7 +2997,7 @@ async function handSantaGift(){
  if(busy)return;
  busy=true;
  hideDialogue();
- showSubtitle("Ông già Noel đang trao cho bạn một món quà...");
+ showSubtitle("Ông già Noel đang trao cho cháu một món quà...");
  arms[0].rotation.z=-.9;
  arms[1].rotation.z=.9;
  santaGift.visible=true;
@@ -2960,7 +3013,7 @@ async function handSantaGift(){
  }
  await wait(500);
  showDialogue("Ông già Noel",
-  "Đây là món quà ta dành tặng cho bạn. Hãy mang nó về nhà, mở ra và đón nhận điều bất ngờ nhé!",
+  "Đây là món quà ta dành tặng cho cháu. Hãy mang nó về nhà, mở ra và đón nhận điều bất ngờ nhé!",
   "Về nhà thôi ✨");
  dialogueStep=8;
  busy=false;
